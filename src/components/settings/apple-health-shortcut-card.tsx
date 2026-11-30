@@ -27,14 +27,21 @@ export function AppleHealthShortcutCard() {
     null
   );
   const [origin, setOrigin] = useState('https://your-opencalory.vercel.app');
+  const [timeZone, setTimeZone] = useState('America/New_York');
 
   useEffect(() => {
     if (typeof window !== 'undefined' && window.location?.origin) {
       setOrigin(window.location.origin);
     }
+    try {
+      const detected = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (detected) setTimeZone(detected);
+    } catch {
+      // keep America/New_York fallback
+    }
   }, []);
 
-  const endpointUrl = `${origin}/api/weight/latest?tz=Asia/Manila`;
+  const endpointUrl = `${origin}/api/weight/latest?tz=${encodeURIComponent(timeZone)}`;
   const authHeaderSnippet = 'Authorization: Bearer YOUR_SHORTCUT_API_KEY';
 
   const latestEntry = useLiveQuery(async () => {

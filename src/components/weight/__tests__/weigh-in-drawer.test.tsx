@@ -202,7 +202,7 @@ describe('WeighInDrawer & AppleHealthShortcutCard', () => {
       expect(screen.getByText(/apple health ios shortcut/i)).toBeInTheDocument();
       expect(screen.getByText(/^awaiting shortcut setup$/i)).toBeInTheDocument();
       expect(
-        screen.getAllByText(/\/api\/weight\/latest\?tz=Asia\/Manila/i).length
+        screen.getAllByText(/\/api\/weight\/latest\?tz=/i).length
       ).toBeGreaterThan(0);
       expect(screen.getByText(/backfilled/i)).toBeInTheDocument();
       expect(screen.getAllByText(/168\.65/).length).toBeGreaterThan(0);
