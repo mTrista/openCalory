@@ -89,6 +89,7 @@ export type Messages = {
     remaining: string;
     surplus: string;
     target: string;
+    ofAmount: string;
     settings: string;
   };
   settings: {

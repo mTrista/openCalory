@@ -66,6 +66,7 @@ export const zhCN: Messages = {
     remaining: "剩余",
     surplus: "超量",
     target: "目标",
+    ofAmount: "目标 {count}",
     settings: "设置",
   },
   settings: {

@@ -66,6 +66,7 @@ export const en: Messages = {
     remaining: "Remaining",
     surplus: "Surplus",
     target: "Target",
+    ofAmount: "of {count}",
     settings: "Settings",
   },
   settings: {

@@ -1,3 +1,4 @@
+import { formatLocaleDate } from '@/i18n/format-date';
 import { create } from 'zustand';
 import type {
   CustomRecipeIngredient,
@@ -81,7 +82,7 @@ export function formatHumanDate(iso: string, dateLocale = 'en-US'): string {
   if (parts.length !== 3 || parts.some(isNaN)) return iso;
   const [y, m, day] = parts;
   const dateObj = new Date(y, m - 1, day);
-  const monthDay = dateObj.toLocaleDateString(dateLocale, {
+  const monthDay = formatLocaleDate(dateObj, dateLocale, {
     month: 'short',
     day: 'numeric',
   });
@@ -96,7 +97,7 @@ export function formatHumanDate(iso: string, dateLocale = 'en-US'): string {
   if (iso === yestIso) {
     return `${isZh ? '昨天' : 'Yesterday'}, ${monthDay}`;
   }
-  const dayName = dateObj.toLocaleDateString(dateLocale, { weekday: 'short' });
+  const dayName = formatLocaleDate(dateObj, dateLocale, { weekday: 'short' });
   return `${dayName}, ${monthDay}`;
 }
 

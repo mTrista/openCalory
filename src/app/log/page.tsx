@@ -9,6 +9,7 @@ import { PageStagger, StaggerItem } from '@/components/motion/motion-primitives'
 import { useLoggerStore } from '@/stores/logger-store';
 import { offsetIsoDate } from '@/lib/recipes/recipe-builder';
 import { runViewTransition, triggerHaptic } from '@/lib/motion';
+import { formatLocaleDate } from '@/i18n/format-date';
 import { useLocale, useT } from '@/i18n/provider';
 import { ChevronLeft, ChevronRight, Calendar, RotateCcw } from 'lucide-react';
 
@@ -39,8 +40,8 @@ function formatDisplayDate(
 
   const [y, m, day] = parts;
   const dateObj = new Date(y, m - 1, day);
-  const dayName = dateObj.toLocaleDateString(dateLocale, { weekday: 'short' });
-  const monthDay = dateObj.toLocaleDateString(dateLocale, {
+  const dayName = formatLocaleDate(dateObj, dateLocale, { weekday: 'short' });
+  const monthDay = formatLocaleDate(dateObj, dateLocale, {
     month: 'short',
     day: 'numeric',
   });

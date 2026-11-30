@@ -449,7 +449,9 @@ export function MacroBentoGrid({
                   <span className="text-[11px] font-normal text-muted-foreground">{t('common.kcal')}</span>
                 </div>
                 <div className="text-[11px] text-muted-foreground">
-                  of {calories.target.toLocaleString()}
+                  {t('common.ofAmount', {
+                    count: calories.target.toLocaleString(),
+                  })}
                 </div>
               </div>
               <div>
@@ -459,9 +461,15 @@ export function MacroBentoGrid({
                     : protein.overTarget
                     ? `+${protein.delta.toLocaleString()}`
                     : protein.remaining.toLocaleString()}{' '}
-                  <span className="text-[11px] font-semibold text-[var(--macro-protein)]">P</span>
+                  <span className="text-[11px] font-semibold text-[var(--macro-protein)]">
+                    {t('common.proteinLetter')}
+                  </span>
                 </div>
-                <div className="text-[11px] text-muted-foreground">of {protein.target.toLocaleString()}g</div>
+                <div className="text-[11px] text-muted-foreground">
+                  {t('common.ofAmount', {
+                    count: `${protein.target.toLocaleString()}g`,
+                  })}
+                </div>
               </div>
               <div>
                 <div className="text-xs font-bold text-foreground">
@@ -470,9 +478,15 @@ export function MacroBentoGrid({
                     : fat.overTarget
                     ? `+${fat.delta.toLocaleString()}`
                     : fat.remaining.toLocaleString()}{' '}
-                  <span className="text-[11px] font-semibold text-[var(--macro-fat)]">F</span>
+                  <span className="text-[11px] font-semibold text-[var(--macro-fat)]">
+                    {t('common.fatLetter')}
+                  </span>
                 </div>
-                <div className="text-[11px] text-muted-foreground">of {fat.target.toLocaleString()}g</div>
+                <div className="text-[11px] text-muted-foreground">
+                  {t('common.ofAmount', {
+                    count: `${fat.target.toLocaleString()}g`,
+                  })}
+                </div>
               </div>
               <div>
                 <div className="text-xs font-bold text-foreground">
@@ -481,9 +495,15 @@ export function MacroBentoGrid({
                     : carbs.overTarget
                     ? `+${carbs.delta.toLocaleString()}`
                     : carbs.remaining.toLocaleString()}{' '}
-                  <span className="text-[11px] font-semibold text-[var(--macro-carbs)]">C</span>
+                  <span className="text-[11px] font-semibold text-[var(--macro-carbs)]">
+                    {t('common.carbsLetter')}
+                  </span>
                 </div>
-                <div className="text-[11px] text-muted-foreground">of {carbs.target.toLocaleString()}g</div>
+                <div className="text-[11px] text-muted-foreground">
+                  {t('common.ofAmount', {
+                    count: `${carbs.target.toLocaleString()}g`,
+                  })}
+                </div>
               </div>
             </div>
           </div>

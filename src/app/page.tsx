@@ -33,6 +33,7 @@ import {
   triggerHaptic,
 } from '@/lib/motion';
 import type { FoodLogEntry, UserGoals } from '@/types/nutrition';
+import { formatLocaleDate } from '@/i18n/format-date';
 import { useLocale, useT } from '@/i18n/provider';
 import {
   Calendar,
@@ -77,13 +78,11 @@ function formatUpperHeaderDate(
   const isToday = iso === today;
   const [y, m, d] = iso.split('-').map(Number);
   const dateObj = new Date(y, m - 1, d);
-  const formatted = dateObj
-    .toLocaleDateString(dateLocale, {
-      weekday: 'long',
-      month: 'long',
-      day: 'numeric',
-    })
-    .toUpperCase();
+  const formatted = formatLocaleDate(dateObj, dateLocale, {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+  }).toUpperCase();
 
   return { kicker: formatted, isToday };
 }
@@ -270,9 +269,9 @@ export default function HomePage() {
       const dayEntries = logsByDate.get(iso) ?? [];
       const dayGoals = resolveGoalsForDate(activeGoals, iso);
       const [y, m, d] = iso.split('-').map(Number);
-      const dayLetter = new Date(y, m - 1, d)
-        .toLocaleDateString(dateLocale, { weekday: 'narrow' })
-        .toUpperCase();
+      const dayLetter = formatLocaleDate(new Date(y, m - 1, d), dateLocale, {
+        weekday: 'narrow',
+      }).toUpperCase();
 
       let cal = 0;
       let pro = 0;
