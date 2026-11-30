@@ -687,6 +687,54 @@ export const zhCN: Messages = {
     checkStatus: "检查状态",
     refreshShortcutAria: "刷新快捷指令 API 状态",
   },
+  settingsApple: {
+    setApiKeyBefore: "在服务器环境变量中设置",
+    setApiKeyAfter: "以启用此接口。",
+    serverKeyReadyBefore:
+      "服务器 API 密钥已就绪。请构建并运行一次 iOS 快捷指令以验证，并将此集成标记为",
+    serverKeyReadyConnected: "已连接",
+    serverKeyReadyAfter: "。",
+    lastSync: "上次快捷指令同步",
+    endpointUrl: "接口 URL",
+    copyUrl: "复制 URL",
+    copyHeader: "复制请求头",
+    copied: "已复制",
+    endpointHintBefore:
+      "仅返回今日记录的称重（忽略补录的历史条目）。若今日无记录，返回",
+    endpointHintAfter: "，以便「若 id 有值」条件可干净地跳过写入。",
+    requestHeader: "请求头",
+    sampleJson: "示例 JSON 响应",
+    latestJson: "最新称重 JSON 预览",
+    guideTitle: "五步 iOS 个人自动化指南",
+    copySteps: "复制步骤",
+    copiedGuide: "已复制指南",
+    step1Title: "获取 URL 内容：",
+    step1Body: "使用请求头 Authorization: Bearer <key> 调用 GET {url}。",
+    step2Title: "获取字典值并校验：",
+    step2GetId: "从「URL 内容」中获取 id。",
+    step2GetWeight: "从「URL 内容」中获取 weight_kg。",
+    step2IfStop:
+      "若 weight_kg（字典值）小于或等于 0 → 停止此快捷指令。（若今日无记录，也请确认 id 有值。）",
+    step2EndIf: "结束如果",
+    step3Title: "解析日期并检查去重文件：",
+    step3GetRecorded: "从「URL 内容」中获取 recorded_at。",
+    step3GetDates: "从 recorded_at（字典值）获取日期。",
+    step3GetFile:
+      "从「快捷指令」获取文件，路径为 opencalory-last-weight-id.txt（关闭「未找到时报错」）。",
+    step4Title: "记录健康样本并保存 ID：",
+    step4IfFile: "若「文件」不等于 id（字典值）：",
+    step4LogSample:
+      "记录健康样本：类型 = 体重，数值 = weight_kg（字典值）kg，日期 = 日期。",
+    step4Text: "文本：设为 id（字典值）。",
+    step4Save:
+      "将「文本」保存到「快捷指令」（路径：opencalory-last-weight-id.txt，开启「若文件已存在则覆盖」）。",
+    step4EndIf: "结束如果",
+    step5Title: "自动化每日同步：",
+    step5Body:
+      "打开「快捷指令」的「自动化」标签 → 点 + →「一天中的时间」→ 设置偏好的每日同步时间（如 23:30），选择「每天」和「立即运行」→ 点「下一步」并选择你的快捷指令（运行快捷指令 → 选择刚建好的快捷指令）。",
+    stepsClipboard:
+      '1. 获取 URL 内容：使用请求头 {header} 调用 GET {url}。\n\n2. 获取字典值并校验：\n   - 从「URL 内容」中获取 "id"。\n   - 从「URL 内容」中获取 "weight_kg"。\n   - 若 "weight_kg"（字典值）小于或等于 0 → 停止此快捷指令。（若今日无记录，也请确认 "id" 有值。）\n   - 结束如果\n\n3. 解析日期并检查去重文件：\n   - 从「URL 内容」中获取 "recorded_at"。\n   - 从 "recorded_at"（字典值）获取日期。\n   - 从「快捷指令」获取文件，路径为 "opencalory-last-weight-id.txt"（关闭「未找到时报错」）。\n\n4. 记录健康样本并保存 ID：\n   - 若「文件」不等于 "id"（字典值）：\n     - 记录健康样本：类型 = 体重，数值 = "weight_kg"（字典值）kg，日期 = 日期。\n     - 文本：设为 "id"（字典值）。\n     - 将「文本」保存到「快捷指令」（路径："opencalory-last-weight-id.txt"，开启「若文件已存在则覆盖」）。\n   - 结束如果\n\n5. 自动化每日同步：打开「快捷指令」的「自动化」标签 → 点 + →「一天中的时间」→ 设置偏好的每日同步时间（如 23:30），选择「每天」和「立即运行」→ 点「下一步」并选择你的快捷指令（运行快捷指令 → 选择刚建好的快捷指令）。',
+  },
   settingsBackup: {
     title: "数据备份与恢复",
     subtitle: "版本化 JSON 备份、CSV 导出与原子导入",

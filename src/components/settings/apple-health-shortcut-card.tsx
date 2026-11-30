@@ -120,13 +120,10 @@ export function AppleHealthShortcutCard() {
         recorded_at: `${fallbackDate}T08:00:00.000Z`,
       };
 
-  const shortcutStepsText = [
-    `1. Get Contents of URL: Call GET ${endpointUrl} with header ${authHeaderSnippet}.`,
-    `2. Get Dictionary Value & Validate:\n   - Get Value for "id" in Contents of URL.\n   - Get Value for "weight_kg" in Contents of URL.\n   - If "weight_kg" (Dictionary Value) is less than or equal to 0 -> Stop this shortcut. (Also verify "id" has a value if no entry exists today.)\n   - End If`,
-    `3. Parse Date & Check Deduplication File:\n   - Get Value for "recorded_at" in Contents of URL.\n   - Get dates from "recorded_at" (Dictionary Value).\n   - Get file from Shortcuts at path "opencalory-last-weight-id.txt" (with Error If Not Found turned off).`,
-    `4. Log Health Sample & Save ID:\n   - If File is not "id" (Dictionary Value):\n     - Log Health Sample: Type = Weight, Value = "weight_kg" (Dictionary Value) kg, Date = Dates.\n     - Text: Set to "id" (Dictionary Value).\n     - Save Text to Shortcuts (path: "opencalory-last-weight-id.txt", with Overwrite If File Already Exists turned on).\n   - End If`,
-    `5. Automate Daily Sync: Open the Automation tab in Shortcuts -> tap + -> Time of Day -> set your preferred daily sync time (e.g., 11:30 PM), select Daily and Run Immediately -> tap Next and choose your shortcut (Run Shortcut -> select the shortcut you built).`,
-  ].join('\n\n');
+  const shortcutStepsText = t('settingsApple.stepsClipboard', {
+    url: endpointUrl,
+    header: authHeaderSnippet,
+  });
 
   return (
     <section
@@ -201,17 +198,23 @@ export function AppleHealthShortcutCard() {
       <div className="bg-surface-sub rounded-xl p-3 space-y-2.5 text-xs mt-2.5">
         {configured === false && (
           <p className="text-[11px] text-[var(--neutral-over)]">
-            Set <code className="font-mono text-[10px]">SHORTCUT_API_KEY</code> in your server environment variables to enable this endpoint.
+            {t('settingsApple.setApiKeyBefore')}{' '}
+            <code className="font-mono text-[10px]">SHORTCUT_API_KEY</code>{' '}
+            {t('settingsApple.setApiKeyAfter')}
           </p>
         )}
         {configured === true && !connected && (
           <p className="text-[11px] text-muted-foreground">
-            Server API key is ready. Build and run your iOS Shortcut once to verify and mark this integration as <strong className="text-foreground font-medium">Connected</strong>.
+            {t('settingsApple.serverKeyReadyBefore')}{' '}
+            <strong className="text-foreground font-medium">
+              {t('settingsApple.serverKeyReadyConnected')}
+            </strong>
+            {t('settingsApple.serverKeyReadyAfter')}
           </p>
         )}
         {configured === true && connected && lastSyncedAt && (
           <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-            <span>Last Shortcut Sync</span>
+            <span>{t('settingsApple.lastSync')}</span>
             <span className="font-mono text-[10px] text-foreground tabular-nums">
               {new Date(lastSyncedAt).toLocaleString()}
             </span>
@@ -221,7 +224,9 @@ export function AppleHealthShortcutCard() {
         {/* Endpoint URL */}
         <div className="space-y-1">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] text-muted-foreground">Endpoint URL</span>
+            <span className="text-[11px] text-muted-foreground">
+              {t('settingsApple.endpointUrl')}
+            </span>
             <button
               type="button"
               onClick={() => void handleCopy('url', endpointUrl)}
@@ -230,12 +235,12 @@ export function AppleHealthShortcutCard() {
               {copiedField === 'url' ? (
                 <>
                   <Check className="w-3 h-3 text-[var(--macro-carbs)]" aria-hidden="true" />
-                  <span>Copied</span>
+                  <span>{t('settingsApple.copied')}</span>
                 </>
               ) : (
                 <>
                   <Copy className="w-3 h-3" aria-hidden="true" />
-                  <span>Copy URL</span>
+                  <span>{t('settingsApple.copyUrl')}</span>
                 </>
               )}
             </button>
@@ -244,17 +249,19 @@ export function AppleHealthShortcutCard() {
             {endpointUrl}
           </div>
           <p className="text-[11px] text-muted-foreground leading-relaxed">
-            Only returns weigh-ins logged for today&apos;s date (ignoring backfilled past entries). When no entry exists for today, returns{' '}
+            {t('settingsApple.endpointHintBefore')}{' '}
             <code className="font-mono text-[10px]">200 OK</code> with{' '}
-            <code className="font-mono text-[10px]">&quot;id&quot;: null</code> so{' '}
-            <em>If id has any value</em> cleanly skips logging.
+            <code className="font-mono text-[10px]">&quot;id&quot;: null</code>{' '}
+            {t('settingsApple.endpointHintAfter')}
           </p>
         </div>
 
         {/* Authorization Header */}
         <div className="space-y-1">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] text-muted-foreground">Request Header</span>
+            <span className="text-[11px] text-muted-foreground">
+              {t('settingsApple.requestHeader')}
+            </span>
             <button
               type="button"
               onClick={() => void handleCopy('header', authHeaderSnippet)}
@@ -263,12 +270,12 @@ export function AppleHealthShortcutCard() {
               {copiedField === 'header' ? (
                 <>
                   <Check className="w-3 h-3 text-[var(--macro-carbs)]" aria-hidden="true" />
-                  <span>Copied</span>
+                  <span>{t('settingsApple.copied')}</span>
                 </>
               ) : (
                 <>
                   <Copy className="w-3 h-3" aria-hidden="true" />
-                  <span>Copy Header</span>
+                  <span>{t('settingsApple.copyHeader')}</span>
                 </>
               )}
             </button>
@@ -283,10 +290,12 @@ export function AppleHealthShortcutCard() {
       <div className="bg-surface-sub rounded-xl p-3 space-y-1.5">
         <div className="flex items-center justify-between text-[11px]">
           <span className="font-semibold text-foreground">
-            {latestEntry ? 'Latest Weigh-In JSON Preview' : 'Sample JSON Response'}
+            {latestEntry
+              ? t('settingsApple.latestJson')
+              : t('settingsApple.sampleJson')}
           </span>
           <span className="text-muted-foreground tabular-nums">
-            {previewPayload.weight_kg} kg &middot; {previewPayload.weight_lb} lb
+            {previewPayload.weight_kg} kg · {previewPayload.weight_lb} lb
           </span>
         </div>
         <pre className="font-mono text-[11px] tabular-nums text-foreground bg-card border border-border rounded-lg p-2.5 overflow-x-auto leading-relaxed">
@@ -298,7 +307,7 @@ export function AppleHealthShortcutCard() {
       <div className="bg-surface-sub rounded-xl p-3 space-y-2.5 text-xs">
         <div className="flex items-center justify-between gap-2">
           <span className="font-semibold text-foreground">
-            5-Step iOS Personal Automation Guide
+            {t('settingsApple.guideTitle')}
           </span>
           <button
             type="button"
@@ -308,114 +317,73 @@ export function AppleHealthShortcutCard() {
             {copiedField === 'steps' ? (
               <>
                 <Check className="w-3 h-3 text-[var(--macro-carbs)]" aria-hidden="true" />
-                <span>Copied Guide</span>
+                <span>{t('settingsApple.copiedGuide')}</span>
               </>
             ) : (
               <>
                 <Copy className="w-3 h-3" aria-hidden="true" />
-                <span>Copy Steps</span>
+                <span>{t('settingsApple.copySteps')}</span>
               </>
             )}
           </button>
         </div>
         <ol className="list-decimal list-inside space-y-2.5 text-[11px] text-muted-foreground leading-relaxed">
           <li>
-            <span className="text-foreground font-medium">Get Contents of URL:</span>{' '}
-            Call <code className="font-mono text-[10px]">GET {endpointUrl}</code> with header{' '}
-            <code className="font-mono text-[10px]">Authorization: Bearer &lt;key&gt;</code>.
+            <span className="text-foreground font-medium">
+              {t('settingsApple.step1Title')}
+            </span>{' '}
+            {t('settingsApple.step1Body', { url: endpointUrl })}
           </li>
           <li>
-            <span className="text-foreground font-medium">Get Dictionary Value &amp; Validate:</span>
+            <span className="text-foreground font-medium">
+              {t('settingsApple.step2Title')}
+            </span>
             <ul className="list-disc list-inside pl-3 mt-1 space-y-1">
+              <li>{t('settingsApple.step2GetId')}</li>
+              <li>{t('settingsApple.step2GetWeight')}</li>
+              <li>{t('settingsApple.step2IfStop')}</li>
               <li>
-                Get Value for <code className="font-mono text-[10px]">id</code> in{' '}
-                <code className="font-mono text-[10px]">Contents of URL</code>.
-              </li>
-              <li>
-                Get Value for <code className="font-mono text-[10px]">weight_kg</code> in{' '}
-                <code className="font-mono text-[10px]">Contents of URL</code>.
-              </li>
-              <li>
-                <strong className="text-foreground font-medium">If</strong>{' '}
-                <code className="font-mono text-[10px]">weight_kg</code> (
-                <code className="font-mono text-[10px]">Dictionary Value</code>) is less than or equal to{' '}
-                <code className="font-mono text-[10px]">0</code> &rarr;{' '}
-                <strong className="text-foreground font-medium">Stop this shortcut</strong>. (Also verify{' '}
-                <code className="font-mono text-[10px]">id</code> has a value if no entry exists today.)
-              </li>
-              <li>
-                <strong className="text-foreground font-medium">End If</strong>
+                <strong className="text-foreground font-medium">
+                  {t('settingsApple.step2EndIf')}
+                </strong>
               </li>
             </ul>
           </li>
           <li>
             <span className="text-foreground font-medium">
-              Parse Date &amp; Check Deduplication File:
+              {t('settingsApple.step3Title')}
+            </span>
+            <ul className="list-disc list-inside pl-3 mt-1 space-y-1">
+              <li>{t('settingsApple.step3GetRecorded')}</li>
+              <li>{t('settingsApple.step3GetDates')}</li>
+              <li>{t('settingsApple.step3GetFile')}</li>
+            </ul>
+          </li>
+          <li>
+            <span className="text-foreground font-medium">
+              {t('settingsApple.step4Title')}
             </span>
             <ul className="list-disc list-inside pl-3 mt-1 space-y-1">
               <li>
-                Get Value for <code className="font-mono text-[10px]">recorded_at</code> in{' '}
-                <code className="font-mono text-[10px]">Contents of URL</code>.
-              </li>
-              <li>
-                <strong className="text-foreground font-medium">Get dates from</strong>{' '}
-                <code className="font-mono text-[10px]">recorded_at</code> (
-                <code className="font-mono text-[10px]">Dictionary Value</code>).
-              </li>
-              <li>
-                <strong className="text-foreground font-medium">Get file from</strong>{' '}
-                <code className="font-mono text-[10px]">Shortcuts</code> at path{' '}
-                <code className="font-mono text-[10px]">opencalory-last-weight-id.txt</code> (with{' '}
-                <em>Error If Not Found</em> turned off).
-              </li>
-            </ul>
-          </li>
-          <li>
-            <span className="text-foreground font-medium">Log Health Sample &amp; Save ID:</span>
-            <ul className="list-disc list-inside pl-3 mt-1 space-y-1">
-              <li>
-                <strong className="text-foreground font-medium">If</strong>{' '}
-                <code className="font-mono text-[10px]">File</code> is not{' '}
-                <code className="font-mono text-[10px]">id</code> (
-                <code className="font-mono text-[10px]">Dictionary Value</code>):
+                {t('settingsApple.step4IfFile')}
                 <ul className="list-disc list-inside pl-3.5 mt-1 space-y-1">
-                  <li>
-                    <strong className="text-foreground font-medium">Log Health Sample:</strong> Type ={' '}
-                    <code className="font-mono text-[10px]">Weight</code>, Value ={' '}
-                    <code className="font-mono text-[10px]">weight_kg</code> (
-                    <code className="font-mono text-[10px]">Dictionary Value</code>){' '}
-                    <code className="font-mono text-[10px]">kg</code>, Date ={' '}
-                    <code className="font-mono text-[10px]">Dates</code>.
-                  </li>
-                  <li>
-                    <strong className="text-foreground font-medium">Text:</strong> Set to{' '}
-                    <code className="font-mono text-[10px]">id</code> (
-                    <code className="font-mono text-[10px]">Dictionary Value</code>).
-                  </li>
-                  <li>
-                    <strong className="text-foreground font-medium">Save</strong>{' '}
-                    <code className="font-mono text-[10px]">Text</code> to{' '}
-                    <code className="font-mono text-[10px]">Shortcuts</code> (path:{' '}
-                    <code className="font-mono text-[10px]">opencalory-last-weight-id.txt</code>, with{' '}
-                    <em>Overwrite If File Already Exists</em> turned on).
-                  </li>
+                  <li>{t('settingsApple.step4LogSample')}</li>
+                  <li>{t('settingsApple.step4Text')}</li>
+                  <li>{t('settingsApple.step4Save')}</li>
                 </ul>
               </li>
               <li>
-                <strong className="text-foreground font-medium">End If</strong>
+                <strong className="text-foreground font-medium">
+                  {t('settingsApple.step4EndIf')}
+                </strong>
               </li>
             </ul>
           </li>
           <li>
-            <span className="text-foreground font-medium">Automate Daily Sync:</span>{' '}
-            Open the <strong className="text-foreground font-medium">Automation</strong> tab in Shortcuts &rarr; tap{' '}
-            <strong className="text-foreground font-medium">+</strong> &rarr;{' '}
-            <strong className="text-foreground font-medium">Time of Day</strong> &rarr; set your preferred daily sync time (e.g.,{' '}
-            <code className="font-mono text-[10px]">11:30 PM</code>), select{' '}
-            <strong className="text-foreground font-medium">Daily</strong> and{' '}
-            <strong className="text-foreground font-medium">Run Immediately</strong> &rarr; tap{' '}
-            <strong className="text-foreground font-medium">Next</strong> and choose your shortcut (
-            <code className="font-mono text-[10px]">Run Shortcut</code> &rarr; select the shortcut you built).
+            <span className="text-foreground font-medium">
+              {t('settingsApple.step5Title')}
+            </span>{' '}
+            {t('settingsApple.step5Body')}
           </li>
         </ol>
       </div>

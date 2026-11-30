@@ -711,6 +711,55 @@ export const en: Messages = {
     checkStatus: "Check Status",
     refreshShortcutAria: "Refresh shortcut API status",
   },
+  settingsApple: {
+    setApiKeyBefore: "Set",
+    setApiKeyAfter:
+      "in your server environment variables to enable this endpoint.",
+    serverKeyReadyBefore: "Server API key is ready. Build and run your iOS Shortcut once to verify and mark this integration as",
+    serverKeyReadyConnected: "Connected",
+    serverKeyReadyAfter: ".",
+    lastSync: "Last Shortcut Sync",
+    endpointUrl: "Endpoint URL",
+    copyUrl: "Copy URL",
+    copyHeader: "Copy Header",
+    copied: "Copied",
+    endpointHintBefore:
+      "Only returns weigh-ins logged for today's date (ignoring backfilled past entries). When no entry exists for today, returns",
+    endpointHintAfter:
+      'so If id has any value cleanly skips logging.',
+    requestHeader: "Request Header",
+    sampleJson: "Sample JSON Response",
+    latestJson: "Latest Weigh-In JSON Preview",
+    guideTitle: "5-Step iOS Personal Automation Guide",
+    copySteps: "Copy Steps",
+    copiedGuide: "Copied Guide",
+    step1Title: "Get Contents of URL:",
+    step1Body: "Call GET {url} with header Authorization: Bearer <key>.",
+    step2Title: "Get Dictionary Value & Validate:",
+    step2GetId: 'Get Value for id in Contents of URL.',
+    step2GetWeight: 'Get Value for weight_kg in Contents of URL.',
+    step2IfStop:
+      'If weight_kg (Dictionary Value) is less than or equal to 0 → Stop this shortcut. (Also verify id has a value if no entry exists today.)',
+    step2EndIf: "End If",
+    step3Title: "Parse Date & Check Deduplication File:",
+    step3GetRecorded: 'Get Value for recorded_at in Contents of URL.',
+    step3GetDates: 'Get dates from recorded_at (Dictionary Value).',
+    step3GetFile:
+      'Get file from Shortcuts at path opencalory-last-weight-id.txt (with Error If Not Found turned off).',
+    step4Title: "Log Health Sample & Save ID:",
+    step4IfFile: 'If File is not id (Dictionary Value):',
+    step4LogSample:
+      'Log Health Sample: Type = Weight, Value = weight_kg (Dictionary Value) kg, Date = Dates.',
+    step4Text: 'Text: Set to id (Dictionary Value).',
+    step4Save:
+      'Save Text to Shortcuts (path: opencalory-last-weight-id.txt, with Overwrite If File Already Exists turned on).',
+    step4EndIf: "End If",
+    step5Title: "Automate Daily Sync:",
+    step5Body:
+      "Open the Automation tab in Shortcuts → tap + → Time of Day → set your preferred daily sync time (e.g., 11:30 PM), select Daily and Run Immediately → tap Next and choose your shortcut (Run Shortcut → select the shortcut you built).",
+    stepsClipboard:
+      '1. Get Contents of URL: Call GET {url} with header {header}.\n\n2. Get Dictionary Value & Validate:\n   - Get Value for "id" in Contents of URL.\n   - Get Value for "weight_kg" in Contents of URL.\n   - If "weight_kg" (Dictionary Value) is less than or equal to 0 -> Stop this shortcut. (Also verify "id" has a value if no entry exists today.)\n   - End If\n\n3. Parse Date & Check Deduplication File:\n   - Get Value for "recorded_at" in Contents of URL.\n   - Get dates from "recorded_at" (Dictionary Value).\n   - Get file from Shortcuts at path "opencalory-last-weight-id.txt" (with Error If Not Found turned off).\n\n4. Log Health Sample & Save ID:\n   - If File is not "id" (Dictionary Value):\n     - Log Health Sample: Type = Weight, Value = "weight_kg" (Dictionary Value) kg, Date = Dates.\n     - Text: Set to "id" (Dictionary Value).\n     - Save Text to Shortcuts (path: "opencalory-last-weight-id.txt", with Overwrite If File Already Exists turned on).\n   - End If\n\n5. Automate Daily Sync: Open the Automation tab in Shortcuts -> tap + -> Time of Day -> set your preferred daily sync time (e.g., 11:30 PM), select Daily and Run Immediately -> tap Next and choose your shortcut (Run Shortcut -> select the shortcut you built).',
+  },
   settingsBackup: {
     title: "Data Backup & Restore",
     subtitle: "Versioned JSON backup, CSV exports & atomic import",
