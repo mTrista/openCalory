@@ -137,31 +137,41 @@ export function CentralDbStatusCard() {
 
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-1">
                 <div className="bg-card rounded-lg px-2.5 py-1.5 text-center">
-                  <div className="text-[10px] text-muted-foreground">Logs</div>
+                  <div className="text-[10px] text-muted-foreground">
+                    {t('settingsCards.countLogs')}
+                  </div>
                   <div className="text-xs font-semibold tabular-nums text-foreground">
                     {status.counts.foodLogs}
                   </div>
                 </div>
                 <div className="bg-card rounded-lg px-2.5 py-1.5 text-center">
-                  <div className="text-[10px] text-muted-foreground">Recipes</div>
+                  <div className="text-[10px] text-muted-foreground">
+                    {t('settingsCards.countRecipes')}
+                  </div>
                   <div className="text-xs font-semibold tabular-nums text-foreground">
                     {status.counts.customRecipes}
                   </div>
                 </div>
                 <div className="bg-card rounded-lg px-2.5 py-1.5 text-center">
-                  <div className="text-[10px] text-muted-foreground">Cached Foods</div>
+                  <div className="text-[10px] text-muted-foreground">
+                    {t('settingsCards.countCachedFoods')}
+                  </div>
                   <div className="text-xs font-semibold tabular-nums text-foreground">
                     {status.counts.foodsCache}
                   </div>
                 </div>
                 <div className="bg-card rounded-lg px-2.5 py-1.5 text-center">
-                  <div className="text-[10px] text-muted-foreground">Weigh-Ins</div>
+                  <div className="text-[10px] text-muted-foreground">
+                    {t('settingsCards.countWeighIns')}
+                  </div>
                   <div className="text-xs font-semibold tabular-nums text-foreground">
                     {status.counts.weightLogs ?? 0}
                   </div>
                 </div>
                 <div className="bg-card rounded-lg px-2.5 py-1.5 text-center col-span-2 sm:col-span-1">
-                  <div className="text-[10px] text-muted-foreground">Pinned</div>
+                  <div className="text-[10px] text-muted-foreground">
+                    {t('settingsCards.countPinned')}
+                  </div>
                   <div className="text-xs font-semibold tabular-nums text-foreground">
                     {status.counts.pinnedFoods ?? 0}
                   </div>
@@ -174,7 +184,7 @@ export function CentralDbStatusCard() {
             <div className="pt-1 text-[11px] text-[var(--neutral-over)] bg-card p-2.5 rounded-xl space-y-1">
               <p className="break-all">{error}</p>
               <p className="text-muted-foreground">
-                Verify your Turso database URL and auth token, or restart the local server before retrying.
+                {t('settingsCards.verifyTurso')}
               </p>
             </div>
           )}
@@ -189,10 +199,14 @@ export function CentralDbStatusCard() {
               className="w-3.5 h-3.5 text-[var(--macro-carbs)] shrink-0"
               aria-hidden="true"
             />
-            <span>Developer / Self-Hosting Setup</span>
+            <span>{t('settingsCards.developerSetup')}</span>
           </span>
-          <span className="text-[10px] text-muted-foreground group-open:hidden">Show</span>
-          <span className="text-[10px] text-muted-foreground hidden group-open:inline">Hide</span>
+          <span className="text-[10px] text-muted-foreground group-open:hidden">
+            {t('settingsCards.show')}
+          </span>
+          <span className="text-[10px] text-muted-foreground hidden group-open:inline">
+            {t('settingsCards.hide')}
+          </span>
         </summary>
         <p className="pt-2 leading-relaxed">
           For persistent Vercel hosting, add free-tier Turso env vars in Vercel or{' '}

@@ -625,6 +625,17 @@ export type Messages = {
     syncFailed: string;
     tursoCloud: string;
     localSqlite: string;
+    countLogs: string;
+    countRecipes: string;
+    countCachedFoods: string;
+    countWeighIns: string;
+    countPinned: string;
+    developerSetup: string;
+    setupGuide: string;
+    show: string;
+    hide: string;
+    verifyTurso: string;
+    verifyAiEnv: string;
     aiTitle: string;
     aiSubtitle: string;
     configuredInServer: string;

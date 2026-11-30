@@ -168,7 +168,9 @@ export function AppleHealthShortcutCard() {
       <details className="group rounded-xl bg-surface-sub/60 border border-border/50 p-3 space-y-2.5 text-xs">
         <summary className="cursor-pointer select-none list-none flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="font-semibold text-foreground">Setup Guide &amp; Endpoint Details</span>
+            <span className="font-semibold text-foreground">
+              {t('settingsCards.setupGuide')}
+            </span>
             {configured === true && connected ? (
               <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--macro-carbs)]">
                 <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -188,8 +190,12 @@ export function AppleHealthShortcutCard() {
               <span className="text-[11px] text-muted-foreground">{t('settingsCards.checking')}</span>
             )}
           </div>
-          <span className="text-[10px] text-muted-foreground group-open:hidden shrink-0">Show</span>
-          <span className="text-[10px] text-muted-foreground hidden group-open:inline shrink-0">Hide</span>
+          <span className="text-[10px] text-muted-foreground group-open:hidden shrink-0">
+            {t('settingsCards.show')}
+          </span>
+          <span className="text-[10px] text-muted-foreground hidden group-open:inline shrink-0">
+            {t('settingsCards.hide')}
+          </span>
         </summary>
 
       <div className="bg-surface-sub rounded-xl p-3 space-y-2.5 text-xs mt-2.5">

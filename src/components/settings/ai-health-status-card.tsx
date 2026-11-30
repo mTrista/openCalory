@@ -165,7 +165,7 @@ export function AiHealthStatusCard() {
             <div className="pt-1 text-[11px] text-[var(--neutral-over)] bg-card p-2.5 rounded-xl space-y-1">
               <p className="break-all">{status.error}</p>
               <p className="text-muted-foreground">
-                Verify <span className="font-mono">AI_BASE_URL</span>, <span className="font-mono">AI_API_KEY</span>, and <span className="font-mono">AI_MODEL</span> on your server, then retry Test Connection.
+                {t('settingsCards.verifyAiEnv')}
               </p>
             </div>
           )}
@@ -177,10 +177,14 @@ export function AiHealthStatusCard() {
         <summary className="cursor-pointer font-semibold text-foreground select-none list-none flex items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5">
             <ShieldCheck className="w-3.5 h-3.5 text-[var(--macro-carbs)] shrink-0" aria-hidden="true" />
-            <span>Developer / Self-Hosting Setup</span>
+            <span>{t('settingsCards.developerSetup')}</span>
           </span>
-          <span className="text-[10px] text-muted-foreground group-open:hidden">Show</span>
-          <span className="text-[10px] text-muted-foreground hidden group-open:inline">Hide</span>
+          <span className="text-[10px] text-muted-foreground group-open:hidden">
+            {t('settingsCards.show')}
+          </span>
+          <span className="text-[10px] text-muted-foreground hidden group-open:inline">
+            {t('settingsCards.hide')}
+          </span>
         </summary>
         <p className="pt-2 leading-relaxed">
           Configured safely via server environment variables (<code className="text-[10px] bg-card px-1.5 py-0.5 rounded font-mono">.env.local</code>):{' '}
