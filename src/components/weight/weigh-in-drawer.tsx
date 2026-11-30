@@ -12,6 +12,7 @@ import {
   triggerHaptic,
 } from '@/lib/motion';
 import { useFocusTrap } from '@/hooks/use-focus-trap';
+import { useT } from '@/i18n/provider';
 import type { WeightLogEntry } from '@/types/nutrition';
 
 export const KG_TO_LB = 2.20462;
@@ -76,6 +77,7 @@ function WeighInContent({
   onClose,
   onSaved,
 }: WeighInContentProps) {
+  const t = useT();
   const storeDate = useLoggerStore((s) => s.activeDate);
   const showUndoToast = useLoggerStore((s) => s.showUndoToast);
 
@@ -291,7 +293,7 @@ function WeighInContent({
     <motion.div
       role="dialog"
       aria-modal="true"
-      aria-label={initialEntry ? 'Edit Weigh-In' : 'Log Weigh-In'}
+      aria-label={initialEntry ? t('weighIn.editTitle') : t('weighIn.title')}
       data-testid="weigh-in-drawer"
       initial={isTest ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -322,10 +324,10 @@ function WeighInContent({
             </div>
             <div>
               <h2 className="text-sm font-semibold text-foreground">
-                {initialEntry ? 'Edit Weigh-In' : 'Log Weigh-In'}
+                {initialEntry ? t('weighIn.editTitle') : t('weighIn.title')}
               </h2>
               <p className="text-[11px] text-muted-foreground">
-                Scale telemetry &amp; EMA trend calibration
+                {t('weighIn.subtitle')}
               </p>
             </div>
           </div>
@@ -333,7 +335,7 @@ function WeighInContent({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close weigh-in drawer"
+            aria-label={t('weighIn.closeAria')}
             className="touch-target tactile-press p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub"
           >
             <X className="w-5 h-5" aria-hidden="true" />
@@ -352,13 +354,13 @@ function WeighInContent({
                 htmlFor="weigh-in-weight-input"
                 className="text-xs font-semibold text-foreground"
               >
-                Body Weight ({unit})
+                {t('weighIn.bodyWeight', { unit })}
               </label>
 
               {/* Segmented kg / lb toggle */}
               <div
                 role="group"
-                aria-label="Unit selector"
+                aria-label={t('weighIn.unitAria')}
                 className="inline-flex items-center p-0.5 rounded-full bg-card border border-border"
               >
                 <button
@@ -391,7 +393,7 @@ function WeighInContent({
             <div className="relative flex items-center">
               <input
                 id="weigh-in-weight-input"
-                aria-label="Weight"
+                aria-label={t('weighIn.weightAria')}
                 type="number"
                 step="0.01"
                 inputMode="decimal"
@@ -436,11 +438,11 @@ function WeighInContent({
                 htmlFor="weigh-in-date-input"
                 className="block text-[11px] font-medium text-muted-foreground mb-1"
               >
-                Date
+                {t('weighIn.date')}
               </label>
               <input
                 id="weigh-in-date-input"
-                aria-label="Date"
+                aria-label={t('weighIn.date')}
                 type="date"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
@@ -453,11 +455,11 @@ function WeighInContent({
                 htmlFor="weigh-in-bf-input"
                 className="block text-[11px] font-medium text-muted-foreground mb-1"
               >
-                Body Fat % (Optional)
+                {t('weighIn.bodyFat')}
               </label>
               <input
                 id="weigh-in-bf-input"
-                aria-label="Body Fat % (Optional)"
+                aria-label={t('weighIn.bodyFat')}
                 type="number"
                 step="0.1"
                 inputMode="decimal"
@@ -475,15 +477,15 @@ function WeighInContent({
               htmlFor="weigh-in-note-input"
               className="block text-[11px] font-medium text-muted-foreground mb-1"
             >
-              Note (Optional)
+              {t('weighIn.note')}
             </label>
             <input
               id="weigh-in-note-input"
-              aria-label="Note"
+              aria-label={t('weighIn.note')}
               type="text"
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              placeholder="e.g. Fasted morning weigh-in, post-travel"
+              placeholder={t('weighIn.notePlaceholder')}
               className="w-full px-3 py-2 text-base sm:text-sm rounded-xl bg-surface-sub border border-border focus:outline-none focus:ring-2 focus:ring-ring text-foreground placeholder:text-muted-foreground/50"
             />
           </div>
@@ -506,7 +508,7 @@ function WeighInContent({
             className="tactile-press w-full py-2.5 px-4 rounded-full bg-foreground text-background font-semibold text-xs hover:opacity-90 disabled:opacity-50 flex items-center justify-center gap-1.5 shadow-xs"
           >
             <Check className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>{initialEntry ? 'Update Weigh-In' : 'Save Weigh-In'}</span>
+            <span>{initialEntry ? t('weighIn.update') : t('weighIn.save')}</span>
           </button>
         </form>
       </motion.div>

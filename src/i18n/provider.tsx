@@ -123,20 +123,18 @@ export function LocaleProvider({
   );
 }
 
-function fallbackLocaleValue(): LocaleContextValue {
-  // Outside LocaleProvider (unit tests), keep English so existing assertions stay stable.
-  const messages = messagesByLocale.en;
-  return {
-    locale: "en",
-    setLocale: () => {},
-    messages,
-    t: (path, vars) => readPath(messages, path, vars),
-    dateLocale: localeToBcp47("en"),
-  };
-}
+// Stable singleton so hooks that depend on `t` (e.g. boot gate effects) do not
+// re-fire every render when components are mounted outside LocaleProvider.
+const FALLBACK_LOCALE_VALUE: LocaleContextValue = {
+  locale: "en",
+  setLocale: () => {},
+  messages: messagesByLocale.en,
+  t: (path, vars) => readPath(messagesByLocale.en, path, vars),
+  dateLocale: localeToBcp47("en"),
+};
 
 export function useLocale(): LocaleContextValue {
-  return useContext(LocaleContext) ?? fallbackLocaleValue();
+  return useContext(LocaleContext) ?? FALLBACK_LOCALE_VALUE;
 }
 
 export function useOptionalLocale(): LocaleContextValue | null {

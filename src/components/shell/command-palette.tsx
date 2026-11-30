@@ -26,6 +26,7 @@ import {
 import { useLoggerStore, formatHumanDate } from "@/stores/logger-store";
 import { useOptionalTheme } from "@/components/theme/theme-provider";
 import { useFocusTrap } from "@/hooks/use-focus-trap";
+import { useT } from "@/i18n/provider";
 import { db } from "@/lib/db/opencalory-db";
 import { copyLogsFromDate, offsetIsoDate } from "@/lib/recipes/recipe-builder";
 import { searchStaples } from "@/lib/foods/staples-search";
@@ -95,6 +96,7 @@ function CommandPaletteDialog() {
   const openSheet = useLoggerStore((s) => s.openSheet);
   const setSearchInitialQuery = useLoggerStore((s) => s.setSearchInitialQuery);
   const showUndoToast = useLoggerStore((s) => s.showUndoToast);
+  const t = useT();
 
   const themeCtx = useOptionalTheme();
   const [query, setQuery] = useState("");
@@ -164,7 +166,7 @@ function CommandPaletteDialog() {
       {
         id: "action-search-food",
         section: "Log & Actions",
-        label: "Search Food Database",
+        label: t("commands.searchFoodDb"),
         hint: "2,500+ offline staples & USDA",
         icon: Search,
         onSelect: closeAnd(() => openSheet("search")),
@@ -172,7 +174,7 @@ function CommandPaletteDialog() {
       {
         id: "action-quick-add",
         section: "Log & Actions",
-        label: "Quick Add Macros",
+        label: t("commands.quickAdd"),
         hint: "Direct calories, protein, carbs, fat",
         icon: Zap,
         onSelect: closeAnd(() => openSheet("quick-add")),
@@ -180,7 +182,7 @@ function CommandPaletteDialog() {
       {
         id: "action-barcode",
         section: "Log & Actions",
-        label: "Scan Barcode",
+        label: t("commands.scanBarcode"),
         hint: "Packaged food lookup & OCR",
         icon: ScanBarcode,
         onSelect: closeAnd(() => openSheet("barcode")),
@@ -188,7 +190,7 @@ function CommandPaletteDialog() {
       {
         id: "action-ai-scan",
         section: "Log & Actions",
-        label: "AI Meal Photo Scan",
+        label: t("commands.aiPhotoScan"),
         hint: "Estimate portions from meal photo",
         icon: Sparkles,
         onSelect: closeAnd(() => openSheet("ai-scan")),
@@ -196,7 +198,7 @@ function CommandPaletteDialog() {
       {
         id: "action-meal-ideas",
         section: "Log & Actions",
-        label: "AI Meal Ideas",
+        label: t("commands.aiMealIdeas"),
         hint: "Fill My Remaining Macros",
         icon: Sparkles,
         onSelect: closeAnd(() => openSheet("meal-ideas")),
@@ -204,7 +206,7 @@ function CommandPaletteDialog() {
       {
         id: "action-log-weight",
         section: "Log & Actions",
-        label: "Log Weight",
+        label: t("commands.logWeight"),
         hint: "Record daily weigh-in",
         icon: Scale,
         onSelect: closeAnd(() => openSheet("weight")),
@@ -212,7 +214,7 @@ function CommandPaletteDialog() {
       {
         id: "action-copy-yesterday",
         section: "Log & Actions",
-        label: "Copy Yesterday's Logs",
+        label: t("commands.copyYesterday"),
         hint: `Duplicate previous day into ${formatHumanDate(activeDate)}`,
         icon: RotateCcw,
         onSelect: closeAnd(async () => {
@@ -238,7 +240,7 @@ function CommandPaletteDialog() {
       {
         id: "nav-dashboard",
         section: "Navigate",
-        label: "Go to Dashboard",
+        label: t("commands.goDashboard"),
         hint: "/",
         href: "/",
         icon: LayoutGrid,
@@ -247,7 +249,7 @@ function CommandPaletteDialog() {
       {
         id: "nav-log",
         section: "Navigate",
-        label: "Go to Food Log",
+        label: t("commands.goFoodLog"),
         hint: "/log",
         href: "/log",
         icon: Apple,
@@ -256,7 +258,7 @@ function CommandPaletteDialog() {
       {
         id: "nav-trends",
         section: "Navigate",
-        label: "Go to Trends",
+        label: t("commands.goTrends"),
         hint: "/trends",
         href: "/trends",
         icon: TrendingUp,
@@ -265,7 +267,7 @@ function CommandPaletteDialog() {
       {
         id: "nav-recipes",
         section: "Navigate",
-        label: "Go to Recipes",
+        label: t("commands.goRecipes"),
         hint: "/recipes",
         href: "/recipes",
         icon: UtensilsCrossed,
@@ -274,7 +276,7 @@ function CommandPaletteDialog() {
       {
         id: "nav-settings",
         section: "Navigate",
-        label: "Go to Settings",
+        label: t("commands.goSettings"),
         hint: "/settings",
         href: "/settings",
         icon: Settings,
@@ -283,7 +285,7 @@ function CommandPaletteDialog() {
       {
         id: "date-prev",
         section: "Navigate",
-        label: "Previous Day",
+        label: t("commands.previousDay"),
         hint: offsetIsoDate(activeDate, -1),
         icon: ChevronLeft,
         onSelect: closeAnd(() =>
@@ -296,7 +298,7 @@ function CommandPaletteDialog() {
       {
         id: "date-next",
         section: "Navigate",
-        label: "Next Day",
+        label: t("commands.nextDay"),
         hint: offsetIsoDate(activeDate, 1),
         icon: ChevronRight,
         onSelect: closeAnd(() =>
@@ -309,7 +311,7 @@ function CommandPaletteDialog() {
       {
         id: "date-today",
         section: "Navigate",
-        label: "Jump to Today",
+        label: t("commands.jumpToday"),
         hint: getTodayIsoDate(),
         icon: Calendar,
         onSelect: closeAnd(() =>
@@ -319,7 +321,7 @@ function CommandPaletteDialog() {
       {
         id: "theme-toggle",
         section: "Navigate",
-        label: isDark ? "Switch to Light Mode" : "Switch to Dark Mode",
+        label: isDark ? t("commands.switchLight") : t("commands.switchDark"),
         hint: "Appearance",
         icon: isDark ? Sun : Moon,
         onSelect: closeAnd(() => {
@@ -380,6 +382,7 @@ function CommandPaletteDialog() {
     setOpen,
     setSearchInitialQuery,
     showUndoToast,
+    t,
     themeCtx,
   ]);
 
@@ -416,7 +419,7 @@ function CommandPaletteDialog() {
     <motion.div
       role="dialog"
       aria-modal="true"
-      aria-label="Command Palette"
+      aria-label={t("commands.aria")}
       data-testid="command-palette"
       initial={isTest ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -452,8 +455,8 @@ function CommandPaletteDialog() {
                   ? `cmd-opt-${actions[safeActiveIndex].id}`
                   : undefined
               }
-              aria-label="Search commands or staple foods"
-              placeholder="Type a command, route, or food..."
+              aria-label={t("commands.searchAria")}
+              placeholder={t("commands.placeholder")}
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
@@ -468,7 +471,7 @@ function CommandPaletteDialog() {
             <button
               type="button"
               onClick={() => setOpen(false)}
-              aria-label="Close command palette"
+              aria-label={t("commands.closeAria")}
               className="touch-target tactile-press p-1 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub"
             >
               <X className="w-4 h-4" aria-hidden="true" />
@@ -574,7 +577,7 @@ function CommandPaletteDialog() {
         {/* Footer Shortcut Legend */}
         <div className="hidden sm:flex items-center justify-between px-4 py-2 border-t border-border bg-surface-sub/40 text-[10px] text-muted-foreground">
           <span>Use &uarr; &darr; to navigate, Enter to run</span>
-          <span>Cmd / Ctrl + K</span>
+          <span>{t("commands.footerHint")}</span>
         </div>
       </motion.div>
     </motion.div>

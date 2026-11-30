@@ -33,6 +33,7 @@ import {
   triggerHaptic,
 } from '@/lib/motion';
 import type { FoodLogEntry, UserGoals } from '@/types/nutrition';
+import { useLocale, useT } from '@/i18n/provider';
 import {
   Calendar,
   ChevronDown,
@@ -68,13 +69,16 @@ function offsetIsoDate(iso: string, dayOffset: number): string {
   return `${nextY}-${nextM}-${nextD}`;
 }
 
-function formatUpperHeaderDate(iso: string): { kicker: string; isToday: boolean } {
+function formatUpperHeaderDate(
+  iso: string,
+  dateLocale: string
+): { kicker: string; isToday: boolean } {
   const today = getTodayIsoDate();
   const isToday = iso === today;
   const [y, m, d] = iso.split('-').map(Number);
   const dateObj = new Date(y, m - 1, d);
   const formatted = dateObj
-    .toLocaleDateString('en-US', {
+    .toLocaleDateString(dateLocale, {
       weekday: 'long',
       month: 'long',
       day: 'numeric',
@@ -84,9 +88,12 @@ function formatUpperHeaderDate(iso: string): { kicker: string; isToday: boolean 
   return { kicker: formatted, isToday };
 }
 
-function formatEntryTime(timestamp: number): string | null {
+function formatEntryTime(timestamp: number, dateLocale: string): string | null {
   if (!Number.isFinite(timestamp) || timestamp <= 0) return null;
-  return new Date(timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  return new Date(timestamp).toLocaleTimeString(dateLocale, {
+    hour: '2-digit',
+    minute: '2-digit',
+  });
 }
 
 function formatEntryAmount(amount: number): string {
@@ -126,6 +133,8 @@ function computeRollingWeeklySummary(logs: FoodLogEntry[], goals: UserGoals) {
 }
 
 export default function HomePage() {
+  const t = useT();
+  const { dateLocale } = useLocale();
   const activeDate = useLoggerStore((s) => s.activeDate);
   const dateDirection = useLoggerStore((s) => s.dateDirection);
   const setActiveDate = useLoggerStore((s) => s.setActiveDate);
@@ -262,7 +271,7 @@ export default function HomePage() {
       const dayGoals = resolveGoalsForDate(activeGoals, iso);
       const [y, m, d] = iso.split('-').map(Number);
       const dayLetter = new Date(y, m - 1, d)
-        .toLocaleDateString('en-US', { weekday: 'narrow' })
+        .toLocaleDateString(dateLocale, { weekday: 'narrow' })
         .toUpperCase();
 
       let cal = 0;
@@ -291,7 +300,7 @@ export default function HomePage() {
       });
     }
     return days;
-  }, [activeDate, logsByDate, activeGoals]);
+  }, [activeDate, logsByDate, activeGoals, dateLocale]);
 
   // Build 30-day logging dots ending on activeDate (Pic 1 Habits)
   const thirtyDayDots: LoggedDayDot[] = useMemo(() => {
@@ -343,7 +352,7 @@ export default function HomePage() {
       triggerHaptic(12);
       setExpandedEntryId((prev) => (prev === entry.id ? null : prev));
       showUndoToast({
-        message: `Removed ${entry.name}`,
+        message: t('home.removedEntry', { name: entry.name }),
         onUndo: async () => {
           await db.foodLogs.put(snapshot);
         },
@@ -367,7 +376,7 @@ export default function HomePage() {
     }
   };
 
-  const dateInfo = formatUpperHeaderDate(activeDate);
+  const dateInfo = formatUpperHeaderDate(activeDate, dateLocale);
 
   const handlePrevDay = () => {
     triggerHaptic(8);
@@ -430,7 +439,7 @@ export default function HomePage() {
           <div className="min-w-0 flex-1">
             <div className="flex items-baseline gap-2.5">
               <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground truncate">
-                Dashboard
+                {t('home.title')}
               </h1>
               <span className="text-xs font-medium text-muted-foreground hidden sm:inline">
                 openCalory
@@ -444,7 +453,7 @@ export default function HomePage() {
                 trigger={
                   <button
                     type="button"
-                    title="Choose date"
+                    title={t('home.chooseDate')}
                     className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full liquid-pill-glass text-[11px] font-medium text-muted-foreground hover:text-foreground max-w-full"
                   >
                     <Calendar
@@ -464,7 +473,7 @@ export default function HomePage() {
                   className="touch-target inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold liquid-pill-glass text-foreground shrink-0"
                 >
                   <RotateCcw className="w-2.5 h-2.5" aria-hidden="true" />
-                  <span>Today</span>
+                  <span>{t('common.today')}</span>
                 </button>
               )}
             </div>
@@ -474,7 +483,7 @@ export default function HomePage() {
             <button
               type="button"
               onClick={handlePrevDay}
-              aria-label="Previous day"
+              aria-label={t('common.previousDay')}
               className="touch-target w-11 h-11 sm:w-9 sm:h-9 rounded-full flex items-center justify-center liquid-pill-glass text-muted-foreground hover:text-foreground"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -482,7 +491,7 @@ export default function HomePage() {
             <button
               type="button"
               onClick={handleNextDay}
-              aria-label="Next day"
+              aria-label={t('common.nextDay')}
               className="touch-target w-11 h-11 sm:w-9 sm:h-9 rounded-full flex items-center justify-center liquid-pill-glass text-muted-foreground hover:text-foreground"
             >
               <ChevronRight className="w-4 h-4" />
@@ -510,10 +519,10 @@ export default function HomePage() {
               </div>
               <div className="min-w-0">
                 <p className="text-xs font-bold text-foreground">
-                  Calibrate your daily targets
+                  {t('home.calibrateTitle')}
                 </p>
                 <p className="text-[11px] text-muted-foreground leading-snug">
-                  You&apos;re starting on the 2,000 kcal default. Personalize your calories &amp; macros in 10 seconds.
+                  {t('home.calibrateBody')}
                 </p>
               </div>
             </div>
@@ -523,11 +532,11 @@ export default function HomePage() {
                 onClick={() => triggerHaptic(8)}
                 className="touch-target px-4 py-2 rounded-full liquid-pill-primary text-xs font-semibold"
               >
-                Set My Targets
+                {t('home.setMyTargets')}
               </Link>
               <button
                 type="button"
-                aria-label="Dismiss target calibration prompt"
+                aria-label={t('home.dismissCalibrate')}
                 onClick={() => {
                   triggerHaptic(6);
                   setTargetsPromptDismissed(true);
@@ -595,12 +604,14 @@ export default function HomePage() {
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-xs sm:text-sm font-bold text-foreground truncate">
-                      AI Meal Ideas
+                      {t('home.aiMealIdeas')}
                     </span>
                     <span className="block text-[11px] text-muted-foreground truncate tabular-nums">
                       {summary.calories.remaining > 0
-                        ? `${Math.round(summary.calories.remaining).toLocaleString('en-US')} kcal left`
-                        : 'Fill remaining macros'}
+                        ? t('home.kcalLeft', {
+                            count: Math.round(summary.calories.remaining).toLocaleString(dateLocale),
+                          })
+                        : t('home.fillRemainingMacros')}
                     </span>
                   </span>
                 </button>
@@ -611,8 +622,10 @@ export default function HomePage() {
                     onClick={() => triggerHaptic(8)}
                     title={
                       rolling7d.rolling7dSummary.loggedDays > 0
-                        ? `7D avg ${Math.round(rolling7d.avgCalories).toLocaleString('en-US')} kcal â€” Open Trends`
-                        : 'Open Trends'
+                        ? t('home.avgKcalOpenTrends', {
+                            count: Math.round(rolling7d.avgCalories).toLocaleString(dateLocale),
+                          })
+                        : t('home.openTrends')
                     }
                     className="touch-target tactile-press flex items-center gap-2 sm:gap-3 min-w-0 flex-1"
                   >
@@ -625,14 +638,14 @@ export default function HomePage() {
                           ? formatWeight(adaptive.latestTrendKg, weightUnit)
                           : adaptive.latestScaleKg !== null
                             ? formatWeight(adaptive.latestScaleKg, weightUnit)
-                            : 'Weight'}
+                            : t('home.weight')}
                       </span>
                       <span className="block text-[11px] text-muted-foreground whitespace-nowrap">
                         {adaptive.latestTrendKg !== null
-                          ? 'EMA trend'
+                          ? t('home.emaTrend')
                           : adaptive.latestScaleKg !== null
-                            ? 'Latest scale'
-                            : 'Trends'}
+                            ? t('home.latestScale')
+                            : t('home.openTrends')}
                       </span>
                     </span>
                   </Link>
@@ -642,8 +655,8 @@ export default function HomePage() {
                       triggerHaptic(8);
                       openSheet('weight');
                     }}
-                    aria-label="Log weigh-in"
-                    title="Log weigh-in"
+                    aria-label={t('home.logWeighIn')}
+                    title={t('home.logWeighIn')}
                     className="touch-target w-7 h-7 sm:w-9 sm:h-9 rounded-full liquid-pill-glass text-muted-foreground hover:text-foreground inline-flex items-center justify-center shrink-0"
                   >
                     <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
@@ -659,11 +672,12 @@ export default function HomePage() {
                     id="logged-entries-heading"
                     className="text-base font-bold tracking-tight text-foreground"
                   >
-                    Logged Entries
+                    {t('home.loggedEntries')}
                   </h2>
                   {sortedLogs.length > 0 && (
                     <span className="text-xs font-medium text-muted-foreground tabular-nums">
-                      {sortedLogs.length} {sortedLogs.length === 1 ? 'item' : 'items'}
+                      {sortedLogs.length}{' '}
+                      {sortedLogs.length === 1 ? t('home.item') : t('home.items')}
                     </span>
                   )}
                 </div>
@@ -672,17 +686,17 @@ export default function HomePage() {
                   <button
                     type="button"
                     onClick={() => openSheet('search')}
-                    aria-label="Add food"
+                    aria-label={t('log.addFood')}
                     className="touch-target flex items-center gap-1 px-3 py-1 rounded-full liquid-pill-glass text-xs font-semibold text-foreground"
                   >
                     <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Add</span>
+                    <span>{t('log.add')}</span>
                   </button>
                   <Link
                     href="/log"
                     className="touch-target py-1 px-1.5 -mr-1.5 rounded-lg text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
                   >
-                    See All
+                    {t('home.seeAll')}
                   </Link>
                 </div>
               </div>
@@ -693,7 +707,7 @@ export default function HomePage() {
                 <ul className="rounded-2xl bg-card border border-border/50 overflow-hidden divide-y divide-border/60">
                   <AnimatePresence initial={false}>
                   {sortedLogs.map((log, idx) => {
-                    const entryTime = formatEntryTime(log.createdAt);
+                    const entryTime = formatEntryTime(log.createdAt, dateLocale);
                     const isExpanded = expandedEntryId === log.id;
                     const micros = log.nutritionSnapshot?.micros;
                     const trimmedNote = log.note?.trim();
@@ -741,7 +755,7 @@ export default function HomePage() {
                             </div>
                             <div className="text-xs text-muted-foreground tabular-nums mt-0.5 truncate">
                               {formatEntryAmount(log.amount)} {log.unit}
-                              {entryTime ? ` Â· ${entryTime}` : ''}
+                              {entryTime ? ` · ${entryTime}` : ''}
                             </div>
                           </button>
 
@@ -751,19 +765,19 @@ export default function HomePage() {
                                 className="text-sm font-bold"
                                 style={{ color: 'var(--macro-calories)' }}
                               >
-                                {Math.round(log.nutritionSnapshot?.calories ?? 0).toLocaleString()} kcal
+                                {Math.round(log.nutritionSnapshot?.calories ?? 0).toLocaleString(dateLocale)} kcal
                               </div>
                               <div className="text-[11px] text-muted-foreground">
                                 <span className="text-[var(--macro-protein)]">
-                                  {Math.round(log.nutritionSnapshot?.protein ?? 0).toLocaleString()}P
-                                </span>{' '}
-                                Â·{' '}
+                                  {Math.round(log.nutritionSnapshot?.protein ?? 0).toLocaleString(dateLocale)}P
+                                </span>
+                                {' · '}
                                 <span className="text-[var(--macro-carbs)]">
-                                  {Math.round(log.nutritionSnapshot?.carbs ?? 0).toLocaleString()}C
-                                </span>{' '}
-                                Â·{' '}
+                                  {Math.round(log.nutritionSnapshot?.carbs ?? 0).toLocaleString(dateLocale)}C
+                                </span>
+                                {' · '}
                                 <span className="text-[var(--macro-fat)]">
-                                  {Math.round(log.nutritionSnapshot?.fat ?? 0).toLocaleString()}F
+                                  {Math.round(log.nutritionSnapshot?.fat ?? 0).toLocaleString(dateLocale)}F
                                 </span>
                               </div>
                             </div>
@@ -789,14 +803,14 @@ export default function HomePage() {
                               <div className="flex flex-wrap items-center justify-between gap-2">
                                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 tabular-nums">
                                   <span>
-                                    Fiber:{' '}
+                                    {t('common.fiber')}:{' '}
                                     <strong className="text-foreground">
                                       {Math.round((log.nutritionSnapshot?.fiber ?? 0) * 10) / 10}g
                                     </strong>
                                   </span>
                                   {micros?.sodiumMg !== undefined && (
                                     <span>
-                                      Sodium:{' '}
+                                      {t('home.sodium')}:{' '}
                                       <strong className="text-foreground">
                                         {Math.round(micros.sodiumMg)}mg
                                       </strong>
@@ -804,7 +818,7 @@ export default function HomePage() {
                                   )}
                                   {micros?.potassiumMg !== undefined && (
                                     <span>
-                                      Potassium:{' '}
+                                      {t('home.potassium')}:{' '}
                                       <strong className="text-foreground">
                                         {Math.round(micros.potassiumMg)}mg
                                       </strong>
@@ -826,7 +840,7 @@ export default function HomePage() {
                                     className="touch-target inline-flex items-center gap-1 px-2.5 py-1 rounded-full liquid-pill-glass text-foreground font-medium"
                                   >
                                     <Pencil className="w-3 h-3" aria-hidden="true" />
-                                    <span>Edit</span>
+                                    <span>{t('common.edit')}</span>
                                   </button>
                                   <button
                                     type="button"
@@ -835,7 +849,7 @@ export default function HomePage() {
                                     className="touch-target inline-flex items-center gap-1 px-2.5 py-1 rounded-full liquid-pill-glass text-foreground font-medium"
                                   >
                                     <CopyPlus className="w-3 h-3" aria-hidden="true" />
-                                    <span>Log Again</span>
+                                    <span>{t('log.logAgain')}</span>
                                   </button>
                                 </div>
                               </div>
@@ -888,9 +902,9 @@ export default function HomePage() {
                     />
                     <circle cx="32" cy="34" r="2.5" fill="var(--macro-calories)" />
                   </svg>
-                  <p className="text-sm font-semibold text-foreground">No entries logged yet</p>
+                  <p className="text-sm font-semibold text-foreground">{t('home.emptyTitle')}</p>
                   <p className="text-xs text-muted-foreground mt-1 max-w-[34ch] mx-auto">
-                    Search offline staples, scan a barcode, or snap a meal photo to log your day.
+                    {t('home.emptyBody')}
                   </p>
                   <button
                     type="button"
@@ -898,7 +912,7 @@ export default function HomePage() {
                     className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-full liquid-pill-primary text-xs font-semibold"
                   >
                     <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Log Food</span>
+                    <span>{t('nav.logFood')}</span>
                   </button>
                 </div>
               )}

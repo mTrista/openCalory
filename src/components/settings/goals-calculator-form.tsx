@@ -30,6 +30,7 @@ import {
   DEFAULT_EXTENDED_TARGETS,
 } from '@/lib/nutrition/daily-summary';
 import { triggerHaptic } from '@/lib/motion';
+import { useT } from '@/i18n/provider';
 import type {
   DailyMacroTargets,
   UserGoals,
@@ -45,14 +46,38 @@ const GOAL_RATE_PRESETS = [
   { value: 500, label: '+500' },
 ];
 
-const WEEKDAY_LABELS: Record<WeekdayKey, string> = {
-  mon: 'Mon',
-  tue: 'Tue',
-  wed: 'Wed',
-  thu: 'Thu',
-  fri: 'Fri',
-  sat: 'Sat',
-  sun: 'Sun',
+const ACTIVITY_LABEL_KEYS: Record<
+  number,
+  | 'goals.activitySedentary'
+  | 'goals.activityLight'
+  | 'goals.activityModerate'
+  | 'goals.activityVery'
+  | 'goals.activityExtreme'
+> = {
+  1.2: 'goals.activitySedentary',
+  1.375: 'goals.activityLight',
+  1.55: 'goals.activityModerate',
+  1.725: 'goals.activityVery',
+  1.9: 'goals.activityExtreme',
+};
+
+const WEEKDAY_KEYS_I18N: Record<
+  WeekdayKey,
+  | 'goals.mon'
+  | 'goals.tue'
+  | 'goals.wed'
+  | 'goals.thu'
+  | 'goals.fri'
+  | 'goals.sat'
+  | 'goals.sun'
+> = {
+  mon: 'goals.mon',
+  tue: 'goals.tue',
+  wed: 'goals.wed',
+  thu: 'goals.thu',
+  fri: 'goals.fri',
+  sat: 'goals.sat',
+  sun: 'goals.sun',
 };
 
 const EXTENDED_BOUND_KEYS = [
@@ -89,6 +114,7 @@ function toDailyMacroTargets(t: {
 }
 
 export function GoalsCalculatorForm() {
+  const t = useT();
   const [targetMode, setTargetMode] = useState<'calculator' | 'custom'>('calculator');
   const [weightUnit, setWeightUnit] = useState<'kg' | 'lb'>('kg');
 
@@ -418,10 +444,10 @@ export function GoalsCalculatorForm() {
           </div>
           <div>
             <h2 className="text-base font-bold text-foreground tracking-tight">
-              Goals &amp; TDEE Calculator
+              {t('goals.title')}
             </h2>
             <p className="text-xs text-muted-foreground">
-              Calculator, direct overrides, weekly cycling &amp; micro targets
+              {t('goals.subtitle')}
             </p>
           </div>
         </div>
@@ -429,7 +455,7 @@ export function GoalsCalculatorForm() {
         {/* Mode Toggle: Calculator | Custom Targets */}
         <div
           role="tablist"
-          aria-label="Target calculation mode"
+          aria-label={t('goals.modeAria')}
           className="inline-flex items-center p-1 rounded-full bg-surface-sub border border-border/40"
         >
           <button
@@ -443,7 +469,7 @@ export function GoalsCalculatorForm() {
                 : 'text-muted-foreground hover:text-foreground'
             }`}
           >
-            Calculator
+            {t('goals.calculator')}
           </button>
           <button
             type="button"
@@ -456,7 +482,7 @@ export function GoalsCalculatorForm() {
                 : 'text-muted-foreground hover:text-foreground'
             }`}
           >
-            Custom Targets
+            {t('goals.customTargets')}
           </button>
         </div>
       </div>
@@ -467,22 +493,24 @@ export function GoalsCalculatorForm() {
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-medium text-muted-foreground">
               {!hasSavedGoals && targetMode === 'calculator'
-                ? 'Calculator Preview'
-                : 'Active Daily Targets'}
+                ? t('goals.preview')
+                : t('goals.activeTargets')}
             </span>
             {!hasSavedGoals && targetMode === 'calculator' && (
               <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-card text-muted-foreground border border-border/60">
-                Unsaved Â· Dashboard is on {activeTargets.calories.toLocaleString()} kcal default
+                {t('goals.unsavedDefault', {
+                  kcal: activeTargets.calories.toLocaleString(),
+                })}
               </span>
             )}
             {hasSavedGoals && lastCheckInAt && (
               <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[var(--macro-calories)]/15 text-[var(--macro-calories)]">
-                Coached
+                {t('goals.coached')}
               </span>
             )}
             {weeklyCyclingEnabled && (
               <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-card text-muted-foreground border border-border/50">
-                Cycling
+                {t('goals.cycling')}
               </span>
             )}
           </div>
@@ -502,7 +530,7 @@ export function GoalsCalculatorForm() {
           <div className="p-2.5 rounded-xl bg-card text-center">
             <div className="flex items-center justify-center gap-1 text-[11px] text-[var(--macro-protein)] font-semibold">
               <Dumbbell className="w-3 h-3" aria-hidden="true" />
-              <span>Protein</span>
+              <span>{t('common.protein')}</span>
             </div>
             <p className="text-sm font-bold text-foreground tabular-nums mt-0.5">
               {effectiveTargets.proteinG}g
@@ -512,7 +540,7 @@ export function GoalsCalculatorForm() {
           <div className="p-2.5 rounded-xl bg-card text-center">
             <div className="flex items-center justify-center gap-1 text-[11px] text-[var(--macro-fat)] font-semibold">
               <Droplets className="w-3 h-3" aria-hidden="true" />
-              <span>Fat</span>
+              <span>{t('common.fat')}</span>
             </div>
             <p className="text-sm font-bold text-foreground tabular-nums mt-0.5">
               {effectiveTargets.fatG}g
@@ -522,7 +550,7 @@ export function GoalsCalculatorForm() {
           <div className="p-2.5 rounded-xl bg-card text-center">
             <div className="flex items-center justify-center gap-1 text-[11px] text-[var(--macro-carbs)] font-semibold">
               <Wheat className="w-3 h-3" aria-hidden="true" />
-              <span>Carbs</span>
+              <span>{t('common.carbs')}</span>
             </div>
             <p className="text-sm font-bold text-foreground tabular-nums mt-0.5">
               {effectiveTargets.carbsG}g
@@ -532,7 +560,7 @@ export function GoalsCalculatorForm() {
           <div className="p-2.5 rounded-xl bg-card text-center">
             <div className="flex items-center justify-center gap-1 text-[11px] text-[var(--macro-fiber)] font-semibold">
               <Leaf className="w-3 h-3" aria-hidden="true" />
-              <span>Fiber</span>
+              <span>{t('common.fiber')}</span>
             </div>
             <p className="text-sm font-bold text-foreground tabular-nums mt-0.5">
               {effectiveTargets.fiberG}g
@@ -550,10 +578,10 @@ export function GoalsCalculatorForm() {
                 htmlFor="goals-rate-delta"
                 className="text-xs font-medium text-muted-foreground"
               >
-                Goal Rate (kcal/day)
+                {t('goals.goalRate')}
               </label>
               <span className="text-[11px] text-muted-foreground tabular-nums">
-                Used by Adaptive Check-Ins
+                {t('goals.usedByCheckIns')}
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
@@ -579,7 +607,7 @@ export function GoalsCalculatorForm() {
               })}
               <input
                 id="goals-rate-delta"
-                aria-label="Goal Rate (kcal/day)"
+                aria-label={t('goals.goalRate')}
                 type="number"
                 step={50}
                 min={-1500}
@@ -596,11 +624,11 @@ export function GoalsCalculatorForm() {
 
           <div className="sm:col-span-4 space-y-2">
             <span className="block text-xs font-medium text-muted-foreground">
-              Display Unit
+              {t('goals.displayUnit')}
             </span>
             <div
               role="group"
-              aria-label="Display unit"
+              aria-label={t('goals.displayUnitAria')}
               className="inline-flex w-full p-1 rounded-xl bg-card border border-border/50"
             >
               <button
@@ -647,17 +675,17 @@ export function GoalsCalculatorForm() {
                   htmlFor="goals-sex"
                   className="block text-xs font-medium text-muted-foreground mb-1.5"
                 >
-                  Biological Sex
+                  {t('goals.sex')}
                 </label>
                 <select
                   id="goals-sex"
-                  aria-label="Biological Sex"
+                  aria-label={t('goals.sex')}
                   value={sex}
                   onChange={(e) => setSex(e.target.value as 'male' | 'female')}
                   className="w-full h-10 px-3.5 text-base sm:text-sm rounded-xl bg-surface-sub focus:outline-none focus:ring-2 focus:ring-ring text-foreground transition-shadow"
                 >
-                  <option value="male">Male</option>
-                  <option value="female">Female</option>
+                  <option value="male">{t('goals.male')}</option>
+                  <option value="female">{t('goals.female')}</option>
                 </select>
               </div>
 
@@ -666,11 +694,11 @@ export function GoalsCalculatorForm() {
                   htmlFor="goals-age"
                   className="block text-xs font-medium text-muted-foreground mb-1.5"
                 >
-                  Age (years)
+                  {t('goals.age')}
                 </label>
                 <input
                   id="goals-age"
-                  aria-label="Age"
+                  aria-label={t('goals.age')}
                   type="number"
                   min={12}
                   max={120}
@@ -683,7 +711,7 @@ export function GoalsCalculatorForm() {
                 />
                 {touched.age && (age < 12 || age > 120) && (
                   <p className="text-[11px] text-[var(--neutral-over)] mt-1">
-                    Typical adult range: 12â€“120 years.
+                    {t('goals.ageHint')}
                   </p>
                 )}
               </div>
@@ -693,11 +721,11 @@ export function GoalsCalculatorForm() {
                   htmlFor="goals-weight"
                   className="block text-xs font-medium text-muted-foreground mb-1.5"
                 >
-                  Weight (kg)
+                  {t('goals.weight')}
                 </label>
                 <input
                   id="goals-weight"
-                  aria-label="Weight"
+                  aria-label={t('goals.weight')}
                   type="number"
                   step="0.5"
                   min={30}
@@ -713,7 +741,7 @@ export function GoalsCalculatorForm() {
                 />
                 {touched.weightKg && (weightKg < 30 || weightKg > 300) && (
                   <p className="text-[11px] text-[var(--neutral-over)] mt-1">
-                    Typical range: 30â€“300 kg.
+                    {t('goals.weightHint')}
                   </p>
                 )}
               </div>
@@ -723,11 +751,11 @@ export function GoalsCalculatorForm() {
                   htmlFor="goals-height"
                   className="block text-xs font-medium text-muted-foreground mb-1.5"
                 >
-                  Height (cm)
+                  {t('goals.height')}
                 </label>
                 <input
                   id="goals-height"
-                  aria-label="Height"
+                  aria-label={t('goals.height')}
                   type="number"
                   min={100}
                   max={250}
@@ -742,7 +770,7 @@ export function GoalsCalculatorForm() {
                 />
                 {touched.heightCm && (heightCm < 100 || heightCm > 250) && (
                   <p className="text-[11px] text-[var(--neutral-over)] mt-1">
-                    Typical range: 100â€“250 cm.
+                    {t('goals.heightHint')}
                   </p>
                 )}
               </div>
@@ -755,11 +783,11 @@ export function GoalsCalculatorForm() {
                   htmlFor="goals-activity"
                   className="block text-xs font-medium text-muted-foreground mb-1.5"
                 >
-                  Activity Level
+                  {t('goals.activity')}
                 </label>
                 <select
                   id="goals-activity"
-                  aria-label="Activity Level"
+                  aria-label={t('goals.activity')}
                   value={activityMultiplier}
                   onChange={(e) =>
                     setActivityMultiplier(parseFloat(e.target.value))
@@ -768,7 +796,7 @@ export function GoalsCalculatorForm() {
                 >
                   {ACTIVITY_LEVELS.map((act) => (
                     <option key={act.value} value={act.value}>
-                      {act.label}
+                      {t(ACTIVITY_LABEL_KEYS[act.value] ?? 'goals.activityModerate')}
                     </option>
                   ))}
                 </select>
@@ -780,7 +808,7 @@ export function GoalsCalculatorForm() {
                     htmlFor="goals-protein-per-kg"
                     className="text-xs font-medium text-muted-foreground"
                   >
-                    Protein per kg
+                    {t('goals.proteinPerKg')}
                   </label>
                   <span className="text-xs text-muted-foreground tabular-nums">
                     {proteinPerKg.toFixed(1)} g/kg
@@ -788,7 +816,7 @@ export function GoalsCalculatorForm() {
                 </div>
                 <input
                   id="goals-protein-per-kg"
-                  aria-label="Protein per kg"
+                  aria-label={t('goals.proteinPerKg')}
                   type="number"
                   step="0.1"
                   min={1.0}
@@ -807,7 +835,7 @@ export function GoalsCalculatorForm() {
                 {touched.proteinPerKg &&
                   (proteinPerKg < 1.0 || proteinPerKg > 3.5) && (
                     <p className="text-[11px] text-[var(--neutral-over)] mt-1">
-                      Recommended protein calibration band: 1.0â€“3.5 g/kg.
+                      {t('goals.proteinHint')}
                     </p>
                   )}
               </div>
@@ -816,18 +844,21 @@ export function GoalsCalculatorForm() {
             {/* Explicit Recalculate from Mifflin-St Jeor Strip */}
             <div className="flex flex-wrap items-center justify-between gap-2.5 p-3 rounded-xl bg-surface-sub/60 border border-border/40">
               <div className="text-xs text-muted-foreground tabular-nums">
-                <span>Formula estimate: </span>
+                <span>{t('goals.formulaEstimate')} </span>
                 <strong className="text-foreground">
                   {calculatedTargets.dailyCalories.toLocaleString()} kcal
                 </strong>{' '}
                 <span>
-                  ({calculatedTargets.proteinG}P Â· {calculatedTargets.carbsG}C Â·{' '}
-                  {calculatedTargets.fatG}F Â· {calculatedTargets.fiberG}g fiber)
+                  {t('goals.formulaMacros', {
+                    protein: calculatedTargets.proteinG,
+                    carbs: calculatedTargets.carbsG,
+                    fat: calculatedTargets.fatG,
+                    fiber: calculatedTargets.fiberG,
+                  })}
                 </span>
                 {formulaDiffersFromActive && (
                   <p className="text-[11px] text-[var(--neutral-over)] mt-0.5">
-                    Saving preferences preserves your current active targets
-                    unless you recalculate.
+                    {t('goals.preserveNotice')}
                   </p>
                 )}
               </div>
@@ -840,8 +871,8 @@ export function GoalsCalculatorForm() {
                 <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>
                   {recalcNotice
-                    ? 'Applied Formula Targets'
-                    : 'Recalculate from Mifflin-St Jeor'}
+                    ? t('goals.appliedFormula')
+                    : t('goals.recalculate')}
                 </span>
               </button>
             </div>
@@ -855,11 +886,11 @@ export function GoalsCalculatorForm() {
                   htmlFor="custom-calories"
                   className="block text-xs font-medium text-muted-foreground mb-1.5"
                 >
-                  Daily Calories (kcal)
+                  {t('goals.dailyCalories')}
                 </label>
                 <input
                   id="custom-calories"
-                  aria-label="Daily Calories (kcal)"
+                  aria-label={t('goals.dailyCalories')}
                   type="number"
                   min={500}
                   max={10000}
@@ -876,11 +907,11 @@ export function GoalsCalculatorForm() {
                   htmlFor="custom-protein"
                   className="block text-xs font-medium text-[var(--macro-protein)] mb-1.5"
                 >
-                  Protein (g)
+                  {t('goals.proteinG')}
                 </label>
                 <input
                   id="custom-protein"
-                  aria-label="Protein (g)"
+                  aria-label={t('goals.proteinG')}
                   type="number"
                   min={0}
                   max={600}
@@ -897,11 +928,11 @@ export function GoalsCalculatorForm() {
                   htmlFor="custom-carbs"
                   className="block text-xs font-medium text-[var(--macro-carbs)] mb-1.5"
                 >
-                  Carbs (g)
+                  {t('goals.carbsG')}
                 </label>
                 <input
                   id="custom-carbs"
-                  aria-label="Carbs (g)"
+                  aria-label={t('goals.carbsG')}
                   type="number"
                   min={0}
                   max={1200}
@@ -918,11 +949,11 @@ export function GoalsCalculatorForm() {
                   htmlFor="custom-fat"
                   className="block text-xs font-medium text-[var(--macro-fat)] mb-1.5"
                 >
-                  Fat (g)
+                  {t('goals.fatG')}
                 </label>
                 <input
                   id="custom-fat"
-                  aria-label="Fat (g)"
+                  aria-label={t('goals.fatG')}
                   type="number"
                   min={0}
                   max={400}
@@ -939,11 +970,11 @@ export function GoalsCalculatorForm() {
                   htmlFor="custom-fiber"
                   className="block text-xs font-medium text-[var(--macro-fiber)] mb-1.5"
                 >
-                  Fiber (g)
+                  {t('goals.fiberG')}
                 </label>
                 <input
                   id="custom-fiber"
-                  aria-label="Fiber (g)"
+                  aria-label={t('goals.fiberG')}
                   type="number"
                   min={0}
                   max={150}
@@ -958,13 +989,14 @@ export function GoalsCalculatorForm() {
 
             {/* Non-blocking 4-4-9 macro energy readout */}
             <div className="flex items-center justify-between px-3.5 py-2 rounded-xl bg-surface-sub/60 text-xs text-muted-foreground tabular-nums">
-              <span>4-4-9 Macro Energy Sum</span>
+              <span>{t('goals.macroEnergySum')}</span>
               <span className="font-semibold text-foreground">
                 {macroEnergySum.toLocaleString()} kcal
                 {macroEnergySum !== effectiveTargets.calories && (
                   <span className="text-[var(--neutral-over)] font-normal ml-1.5">
-                    ({macroEnergySum - effectiveTargets.calories > 0 ? '+' : ''}
-                    {macroEnergySum - effectiveTargets.calories} vs target)
+                    {t('goals.vsTarget', {
+                      diff: `${macroEnergySum - effectiveTargets.calories > 0 ? '+' : ''}${macroEnergySum - effectiveTargets.calories}`,
+                    })}
                   </span>
                 )}
               </span>
@@ -987,12 +1019,14 @@ export function GoalsCalculatorForm() {
               />
               <div>
                 <span className="text-xs font-semibold text-foreground">
-                  Weekly Calorie Cycling
+                  {t('goals.weeklyCycling')}
                 </span>
                 <span className="block text-[11px] text-muted-foreground tabular-nums">
                   {weeklyCyclingEnabled
-                    ? `Enabled Â· 7-day avg ${weeklyAverage.calories.toLocaleString()} kcal`
-                    : 'Optional Monâ€“Sun daily target schedule'}
+                    ? t('goals.cyclingEnabledAvg', {
+                        kcal: weeklyAverage.calories.toLocaleString(),
+                      })
+                    : t('goals.cyclingOptional')}
                 </span>
               </div>
             </div>
@@ -1015,7 +1049,7 @@ export function GoalsCalculatorForm() {
                     onChange={(e) => handleToggleCycling(e.target.checked)}
                     className="w-4 h-4 rounded accent-[var(--macro-calories)] cursor-pointer"
                   />
-                  <span>Enable Weekly Calorie Cycling</span>
+                  <span>{t('goals.enableCycling')}</span>
                 </label>
 
                 <div className="flex flex-wrap items-center gap-1.5">
@@ -1024,21 +1058,21 @@ export function GoalsCalculatorForm() {
                     onClick={() => handleApplyCyclingPreset('even')}
                     className="px-2.5 py-1 rounded-full bg-card border border-border/50 hover:bg-surface-elevated text-[11px] font-medium text-foreground"
                   >
-                    Even
+                    {t('goals.even')}
                   </button>
                   <button
                     type="button"
                     onClick={() => handleApplyCyclingPreset('weekend_plus_250')}
                     className="px-2.5 py-1 rounded-full bg-card border border-border/50 hover:bg-surface-elevated text-[11px] font-medium text-foreground"
                   >
-                    Higher Weekend (+250 Fri/Sat)
+                    {t('goals.higherWeekend')}
                   </button>
                   <button
                     type="button"
                     onClick={() => handleApplyCyclingPreset('training_split')}
                     className="px-2.5 py-1 rounded-full bg-card border border-border/50 hover:bg-surface-elevated text-[11px] font-medium text-foreground"
                   >
-                    Training Split
+                    {t('goals.trainingSplit')}
                   </button>
                 </div>
               </div>
@@ -1046,7 +1080,7 @@ export function GoalsCalculatorForm() {
               {/* Live Weekly Average Banner */}
               <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-card border border-border/40 text-xs tabular-nums">
                 <span className="font-medium text-muted-foreground">
-                  Weekly Average
+                  {t('goals.weeklyAverage')}
                 </span>
                 <div className="flex flex-wrap items-center gap-2.5 font-semibold">
                   <span className="text-[var(--macro-calories)]">
@@ -1070,16 +1104,16 @@ export function GoalsCalculatorForm() {
               {/* Mon-Sun Editable Rows */}
               <div className="space-y-1.5">
                 <div className="grid grid-cols-6 gap-1.5 px-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                  <span>Day</span>
-                  <span>kcal</span>
-                  <span>P (g)</span>
-                  <span>C (g)</span>
-                  <span>F (g)</span>
-                  <span>Fib (g)</span>
+                  <span>{t('goals.day')}</span>
+                  <span>{t('goals.colKcal')}</span>
+                  <span>{t('goals.colP')}</span>
+                  <span>{t('goals.colC')}</span>
+                  <span>{t('goals.colF')}</span>
+                  <span>{t('goals.colFib')}</span>
                 </div>
                 {WEEKDAY_KEYS.map((day) => {
                   const row = resolvedWeeklySchedule[day];
-                  const label = WEEKDAY_LABELS[day];
+                  const label = t(WEEKDAY_KEYS_I18N[day]);
                   return (
                     <div
                       key={day}
@@ -1161,10 +1195,10 @@ export function GoalsCalculatorForm() {
               />
               <div>
                 <span className="text-xs font-semibold text-foreground">
-                  Custom Micronutrient Targets
+                  {t('goals.microTargets')}
                 </span>
                 <span className="block text-[11px] text-muted-foreground">
-                  12 Adult RDAs + 4 extended reference bounds
+                  {t('goals.microSubtitle')}
                 </span>
               </div>
             </div>
@@ -1180,7 +1214,7 @@ export function GoalsCalculatorForm() {
             <div className="px-3.5 pb-3.5 pt-2.5 border-t border-border/40 space-y-3.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                  Core Vitamins &amp; Minerals (12 RDAs)
+                  {t('goals.coreMicros')}
                 </span>
                 <button
                   type="button"
@@ -1188,7 +1222,7 @@ export function GoalsCalculatorForm() {
                   className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-card border border-border/50 hover:bg-surface-elevated text-[11px] font-medium text-foreground"
                 >
                   <RotateCcw className="w-3 h-3" aria-hidden="true" />
-                  <span>Reset to Adult RDA Defaults</span>
+                  <span>{t('goals.resetRda')}</span>
                 </button>
               </div>
 
@@ -1219,7 +1253,7 @@ export function GoalsCalculatorForm() {
 
               <div className="pt-2 border-t border-border/40 space-y-2">
                 <span className="block text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                  Extended Nutrient Reference Bounds
+                  {t('goals.extendedBounds')}
                 </span>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                   {EXTENDED_BOUND_KEYS.map((key) => {
@@ -1267,10 +1301,10 @@ export function GoalsCalculatorForm() {
                 className="w-3.5 h-3.5 text-[var(--macro-carbs)]"
                 aria-hidden="true"
               />
-              <span>Goals &amp; Preferences Saved!</span>
+              <span>{t('goals.saved')}</span>
             </span>
           ) : (
-            <span>Save Nutrition Goals &amp; Preferences</span>
+            <span>{t('goals.save')}</span>
           )}
         </button>
       </form>

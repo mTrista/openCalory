@@ -25,6 +25,7 @@ import { isCloudSyncEnabled, syncWithCentralDb } from "@/lib/db/cloud-sync";
 import { initClientCatalogIfCached } from "@/lib/foods/client-catalog";
 import { isTestEnvironment, triggerHaptic } from "@/lib/motion";
 import { useFocusTrap } from "@/hooks/use-focus-trap";
+import { useT } from "@/i18n/provider";
 
 const EditLogEntryDrawer = dynamic(
   () =>
@@ -71,6 +72,7 @@ export interface AppShellProps {
 }
 
 function SyncAuthModal() {
+  const t = useT();
   const [isDismissed, setIsDismissed] = useState(false);
   const modalRef = useRef<HTMLDivElement | null>(null);
   useFocusTrap(modalRef, !isDismissed);
@@ -96,7 +98,7 @@ function SyncAuthModal() {
     <MotionModalOverlay
       open={!isDismissed}
       onClose={handleContinueLocal}
-      ariaLabel="Sign in to Cloud Sync & AI"
+      ariaLabel={t("boot.signInAria")}
       dataTestId="sync-auth-modal"
       align="center"
       panelRef={modalRef}
@@ -110,7 +112,7 @@ function SyncAuthModal() {
           </div>
           <div className="min-w-0">
             <h2 className="text-base font-bold tracking-tight text-foreground">
-              Sign in to Cloud Sync
+              {t("boot.signInTitle")}
             </h2>
             <p className="text-xs text-muted-foreground">
               Optional cross-device sync &amp; AI meal scanning

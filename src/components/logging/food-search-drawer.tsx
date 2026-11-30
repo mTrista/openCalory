@@ -55,6 +55,7 @@ import type {
   FoodServingOption,
   PinnedFood,
 } from '@/types/nutrition';
+import { useT } from '@/i18n/provider';
 
 const onlineQueryCache = new Map<string, FoodItem[]>();
 const EMPTY_LEGACY_FOODS_MAP = new Map<string, FoodItem>();
@@ -106,6 +107,7 @@ function FoodSearchContent({
   onClose,
   searchDebounceMs,
 }: FoodSearchContentProps) {
+  const t = useT();
   const storeDate = useLoggerStore((s) => s.activeDate);
   const storeMealSlot = useLoggerStore((s) => s.activeMealSlot);
   const searchInitialQuery = useLoggerStore((s) => s.searchInitialQuery);
@@ -979,7 +981,7 @@ function FoodSearchContent({
     <motion.div
       role="dialog"
       aria-modal="true"
-      aria-label="Food Search"
+      aria-label={t('foodSearch.aria')}
       data-testid="food-search-drawer"
       initial={isTestEnvironment() ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -1008,7 +1010,7 @@ function FoodSearchContent({
               <button
                 type="button"
                 onClick={handleBackToResults}
-                aria-label="Back to search results"
+                aria-label={t('foodSearch.backAria')}
                 className="touch-target tactile-press p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub mr-0.5"
               >
                 <ArrowLeft className="w-4 h-4" aria-hidden="true" />
@@ -1023,7 +1025,7 @@ function FoodSearchContent({
                 style={{ viewTransitionName: 'selected-food-header' }}
                 className="text-sm font-semibold text-foreground line-clamp-1"
               >
-                {selectedFood ? selectedFood.name : 'Search Foods'}
+                {selectedFood ? selectedFood.name : t('foodSearch.title')}
               </h2>
               <p className="text-[11px] text-muted-foreground">
                 Logging for {effectiveDate}
@@ -1033,7 +1035,7 @@ function FoodSearchContent({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close food search"
+            aria-label={t('foodSearch.closeAria')}
             className="touch-target tactile-press p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub"
           >
             <X className="w-5 h-5" aria-hidden="true" />
@@ -1069,8 +1071,8 @@ function FoodSearchContent({
               />
               <input
                 type="text"
-                aria-label="Search foods"
-                placeholder="Search foods, brands, or staples..."
+                aria-label={t('foodSearch.title')}
+                placeholder={t('foodSearch.placeholder')}
                 value={query}
                 onChange={(e) => handleQueryChange(e.target.value)}
                 autoFocus
@@ -1080,7 +1082,7 @@ function FoodSearchContent({
                 <button
                   type="button"
                   onClick={() => handleQueryChange('')}
-                  aria-label="Clear search query"
+                  aria-label={t('foodSearch.clearAria')}
                   className="touch-target absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground p-0.5"
                 >
                   <X className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1092,15 +1094,15 @@ function FoodSearchContent({
             {!query.trim() && (
               <div
                 role="tablist"
-                aria-label="Food history tabs"
+                aria-label={t('foodSearch.tabsAria')}
                 className="shrink-0 grid grid-cols-3 gap-1 p-1 rounded-xl bg-surface-sub border border-border"
               >
                 {(
                   [
-                    { id: 'recents', label: 'Recents' },
-                    { id: 'frequent', label: 'Frequent' },
-                    { id: 'pinned', label: 'Pinned' },
-                  ] as const
+                    { id: 'recents' as const, label: t('foodSearch.recents') },
+                    { id: 'frequent' as const, label: t('foodSearch.frequent') },
+                    { id: 'pinned' as const, label: t('foodSearch.pinned') },
+                  ]
                 ).map((tab) => {
                   const isActive = activeTab === tab.id;
                   return (
@@ -1140,7 +1142,7 @@ function FoodSearchContent({
                       aria-hidden="true"
                     />
                     <span className="text-muted-foreground">
-                      Searching online food databases...
+                      {t('foodSearch.searchingOnline')}
                     </span>
                   </>
                 ) : (
@@ -1206,7 +1208,7 @@ function FoodSearchContent({
                             className="w-3.5 h-3.5 text-[var(--macro-calories)]"
                             aria-hidden="true"
                           />
-                          <span>Search online</span>
+                          <span>{t('foodSearch.searchOnline')}</span>
                         </button>
                       </div>
                     )}
@@ -1239,12 +1241,12 @@ function FoodSearchContent({
                   </svg>
                   <p>
                     {query.trim()
-                      ? 'No matching foods found.'
+                      ? t('foodSearch.noResults')
                       : activeTab === 'pinned'
                         ? 'No pinned foods or recipes yet. Tap the pin button on any item to save it here.'
                         : activeTab === 'frequent'
                           ? 'No frequent logs in the last 60 days yet.'
-                          : 'Search offline catalog, regional foods, or online databases above.'}
+                          : t('foodSearch.emptyHint')}
                   </p>
                   {query.trim() &&
                     !onlineQueryCache.has(query.trim().toLowerCase()) && (
@@ -1262,7 +1264,7 @@ function FoodSearchContent({
                           className="w-3.5 h-3.5 text-[var(--macro-calories)]"
                           aria-hidden="true"
                         />
-                        <span>Search online</span>
+                        <span>{t('foodSearch.searchOnline')}</span>
                       </button>
                     )}
                 </div>

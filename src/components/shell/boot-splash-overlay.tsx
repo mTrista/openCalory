@@ -3,6 +3,7 @@
 import React from "react";
 import { Check, Lock, ShieldCheck } from "lucide-react";
 import { SyncUnlockCard } from "@/components/auth/sync-unlock-modal";
+import { useT } from "@/i18n/provider";
 
 export type BootOverlayMode = "checking" | "confirmed" | "locked";
 
@@ -27,6 +28,7 @@ export function BootSplashOverlay({
   mode = "checking",
   onUnlocked,
 }: BootSplashOverlayProps) {
+  const t = useT();
   if (!visible) return null;
 
   const size = 84;
@@ -43,7 +45,7 @@ export function BootSplashOverlay({
       role={isLocked ? "dialog" : "status"}
       aria-modal={isLocked ? "true" : undefined}
       aria-live={isLocked ? undefined : "polite"}
-      aria-label={isLocked ? "Cloud Sync Access Required" : statusLabel}
+      aria-label={isLocked ? t("boot.cloudAccessRequired") : statusLabel}
       data-testid="boot-splash-overlay"
       data-boot-mode={mode}
       className={`fixed inset-0 z-[90] flex flex-col items-center justify-center px-5 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] bg-background overflow-y-auto ${
@@ -176,7 +178,7 @@ export function BootSplashOverlay({
               </div>
               <div className="min-w-0">
                 <h1 className="text-sm font-bold text-foreground tracking-tight">
-                  Cloud Sync Passphrase Required
+                  {t("boot.passphraseRequired")}
                 </h1>
                 <p className="text-[11px] text-muted-foreground">
                   Verify access to load your nutrition workspace

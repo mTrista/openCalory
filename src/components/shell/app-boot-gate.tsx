@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { BootSplashOverlay, type BootOverlayMode } from "./boot-splash-overlay";
 import { useLoggerStore } from "@/stores/logger-store";
+import { useT } from "@/i18n/provider";
 import { db } from "@/lib/db/opencalory-db";
 import { isCloudSyncEnabled, syncWithCentralDb } from "@/lib/db/cloud-sync";
 
@@ -25,11 +26,12 @@ function isJsdomEnvironment(): boolean {
  * with an authored dissolve transition.
  */
 export function AppBootGate({ children, forceGate = false }: AppBootGateProps) {
+  const t = useT();
   const bypassInTests = !forceGate && isJsdomEnvironment();
   const [phase, setPhase] = useState<BootPhase>(
     bypassInTests ? "ready" : "checking"
   );
-  const [statusLabel, setStatusLabel] = useState("Checking Cloud Sync...");
+  const [statusLabel, setStatusLabel] = useState(() => t("boot.checkingSync"));
   const timersRef = useRef<Array<ReturnType<typeof setTimeout>>>([]);
   const isMountedRef = useRef(true);
 
@@ -127,13 +129,15 @@ export function AppBootGate({ children, forceGate = false }: AppBootGateProps) {
 
         if (data.authRequired && !data.authenticated) {
           useLoggerStore.getState().setSyncAuthLocked(true);
-          setStatusLabel("Passphrase Required");
+          setStatusLabel(t("boot.passphraseRequired"));
           setPhase("locked");
           return;
         }
 
         useLoggerStore.getState().setSyncAuthLocked(false);
-        revealApp(data.authRequired ? "Cloud Sync Verified" : "Ready");
+        revealApp(
+          data.authRequired ? "Cloud Sync Verified" : t("boot.ready")
+        );
       } catch {
         clearTimeout(timeoutId);
         await waitMinHold();
@@ -148,12 +152,12 @@ export function AppBootGate({ children, forceGate = false }: AppBootGateProps) {
     return () => {
       isMountedRef.current = false;
       controller.abort();
-      for (const t of timers) {
-        clearTimeout(t);
+      for (const timer of timers) {
+        clearTimeout(timer);
       }
       timers.length = 0;
     };
-  }, [bypassInTests, prefersReducedMotion, revealApp, scheduleTimer]);
+  }, [bypassInTests, prefersReducedMotion, revealApp, scheduleTimer, t]);
 
   const handleUnlocked = useCallback(() => {
     useLoggerStore.getState().setSyncAuthLocked(false);
