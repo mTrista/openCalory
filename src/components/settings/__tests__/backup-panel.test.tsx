@@ -9,14 +9,26 @@ import { db } from '@/lib/db/opencalory-db';
 describe('BackupPanel', () => {
   beforeEach(async () => {
     vi.restoreAllMocks();
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          configured: false,
+          mode: 'pending',
+          databaseUrl: 'https://app.notion.com/p/42894d41b5d9819facc9e172c2a13cf4',
+        }),
+      })
+    );
     await db.delete();
     await db.open();
   });
 
-  it('renders backup export, CSV export, and import controls', () => {
+  it('renders backup export, CSV export, Notion export, and import controls', () => {
     render(<BackupPanel />);
 
     expect(screen.getByRole('button', { name: /export backup/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /export to notion/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /food logs csv/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /daily summary csv/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /weigh-ins csv/i })).toBeInTheDocument();

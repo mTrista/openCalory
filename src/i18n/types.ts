@@ -769,6 +769,15 @@ export type Messages = {
     csvDailySummarySuccess: string;
     csvWeighInsSuccess: string;
     csvFailed: string;
+    notionTitle: string;
+    notionHint: string;
+    notionButton: string;
+    notionExporting: string;
+    notionSuccess: string;
+    notionQueued: string;
+    notionEmpty: string;
+    notionFailed: string;
+    notionOpenDb: string;
     importTitle: string;
     importHint: string;
     importModeAria: string;

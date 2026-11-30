@@ -10,6 +10,8 @@ import {
   ShieldAlert,
   FileSpreadsheet,
   X,
+  BookOpen,
+  ExternalLink,
 } from "lucide-react";
 import { exportBackupJson, importBackupJson } from "@/lib/db/backup";
 import {
@@ -19,10 +21,14 @@ import {
 } from "@/lib/db/csv-export";
 import { db } from "@/lib/db/opencalory-db";
 import { DEFAULT_RDA_MICROS } from "@/lib/nutrition/goals";
+import { buildNotionExportPayload } from "@/lib/notion/build-export";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { triggerHaptic } from "@/lib/motion";
 import type { UserGoals } from "@/types/nutrition";
 import { useT } from "@/i18n/provider";
+
+const NOTION_DB_FALLBACK_URL =
+  "https://app.notion.com/p/42894d41b5d9819facc9e172c2a13cf4";
 
 type CsvExportKind = "food-logs" | "daily-summary" | "weight-logs";
 
@@ -71,9 +77,11 @@ export function BackupPanel({ className }: BackupPanelProps) {
   const [importMode, setImportMode] = useState<"merge" | "replace">("merge");
   const [isExporting, setIsExporting] = useState(false);
   const [exportingCsvKind, setExportingCsvKind] = useState<CsvExportKind | null>(null);
+  const [isExportingNotion, setIsExportingNotion] = useState(false);
   const [isImporting, setIsImporting] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [statusType, setStatusType] = useState<"success" | "error" | null>(null);
+  const [notionDbUrl, setNotionDbUrl] = useState<string | null>(NOTION_DB_FALLBACK_URL);
   const [pendingReplaceFile, setPendingReplaceFile] = useState<File | null>(null);
   const [localRecordCounts, setLocalRecordCounts] = useState<{
     foodLogs: number;
@@ -83,6 +91,23 @@ export function BackupPanel({ className }: BackupPanelProps) {
   } | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetch("/api/notion/export", { method: "GET" });
+        if (!res.ok || cancelled) return;
+        const data = (await res.json()) as { databaseUrl?: string | null };
+        if (!cancelled && data.databaseUrl) setNotionDbUrl(data.databaseUrl);
+      } catch {
+        // offline / not configured — keep fallback URL
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const csvExportOptions: CsvExportOption[] = [
     {
@@ -197,6 +222,90 @@ export function BackupPanel({ className }: BackupPanelProps) {
       setExportingCsvKind(null);
     }
   };
+
+  const handleNotionExport = async () => {
+    try {
+      setIsExportingNotion(true);
+      setStatusMessage(null);
+      setStatusType(null);
+      triggerHaptic(8);
+
+      const [logs, weights, goals] = await Promise.all([
+        db.foodLogs.toArray(),
+        db.weightLogs.toArray(),
+        db.userGoals.get("active"),
+      ]);
+
+      const timeZone =
+        typeof Intl !== "undefined"
+          ? Intl.DateTimeFormat().resolvedOptions().timeZone
+          : undefined;
+
+      const payload = buildNotionExportPayload(logs, weights, {
+        days: 7,
+        timeZone,
+        goals: goals ?? FALLBACK_USER_GOALS,
+      });
+
+      if (payload.rows.length === 0) {
+        setStatusType("error");
+        setStatusMessage(t("settingsBackup.notionEmpty"));
+        return;
+      }
+
+      const res = await fetch("/api/notion/export", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        mode?: string;
+        createdCount?: number;
+        queuedCount?: number;
+        databaseUrl?: string | null;
+        error?: string;
+        message?: string;
+        errors?: string[];
+      };
+
+      if (data.databaseUrl) setNotionDbUrl(data.databaseUrl);
+
+      if (!res.ok || data.ok === false) {
+        setStatusType("error");
+        setStatusMessage(
+          data.error ||
+            data.errors?.[0] ||
+            data.message ||
+            t("settingsBackup.notionFailed")
+        );
+        return;
+      }
+
+      setStatusType("success");
+      if (data.mode === "api" && (data.createdCount ?? 0) > 0) {
+        setStatusMessage(
+          t("settingsBackup.notionSuccess", { count: data.createdCount ?? 0 })
+        );
+      } else {
+        setStatusMessage(
+          t("settingsBackup.notionQueued", {
+            count: data.queuedCount ?? payload.rows.length,
+          })
+        );
+      }
+    } catch (err) {
+      setStatusType("error");
+      setStatusMessage(
+        err instanceof Error ? err.message : t("settingsBackup.notionFailed")
+      );
+    } finally {
+      setIsExportingNotion(false);
+    }
+  };
+
+  const anyExportBusy =
+    isExporting || exportingCsvKind !== null || isExportingNotion;
 
   const executeImportFile = async (file: File, mode: "merge" | "replace") => {
     try {
@@ -318,7 +427,7 @@ export function BackupPanel({ className }: BackupPanelProps) {
         <button
           type="button"
           onClick={handleExport}
-          disabled={isExporting || exportingCsvKind !== null}
+          disabled={anyExportBusy}
           className="touch-target tactile-press w-full sm:w-auto justify-center bg-foreground text-background hover:opacity-90 font-semibold px-3.5 py-2 rounded-full text-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50 shrink-0 shadow-xs"
         >
           <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -326,6 +435,43 @@ export function BackupPanel({ className }: BackupPanelProps) {
             {isExporting
               ? t("settingsBackup.exporting")
               : t("settingsBackup.exportButton")}
+          </span>
+        </button>
+      </div>
+
+      {/* Export to Notion */}
+      <div className="bg-surface-sub rounded-xl p-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div className="space-y-0.5 min-w-0">
+          <div className="text-xs font-semibold text-foreground">
+            {t("settingsBackup.notionTitle")}
+          </div>
+          <div className="text-[11px] text-muted-foreground">
+            {t("settingsBackup.notionHint")}
+          </div>
+          {notionDbUrl && (
+            <a
+              href={notionDbUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground mt-1"
+            >
+              <ExternalLink className="w-3 h-3" aria-hidden="true" />
+              {t("settingsBackup.notionOpenDb")}
+            </a>
+          )}
+        </div>
+        <button
+          type="button"
+          onClick={() => void handleNotionExport()}
+          disabled={anyExportBusy}
+          data-testid="notion-export-button"
+          className="touch-target tactile-press w-full sm:w-auto justify-center bg-card hover:bg-surface-elevated border border-border/50 text-foreground font-semibold px-3.5 py-2 rounded-full text-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50 shrink-0"
+        >
+          <BookOpen className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
+          <span>
+            {isExportingNotion
+              ? t("settingsBackup.notionExporting")
+              : t("settingsBackup.notionButton")}
           </span>
         </button>
       </div>
@@ -348,7 +494,7 @@ export function BackupPanel({ className }: BackupPanelProps) {
                 key={option.kind}
                 type="button"
                 onClick={() => void handleCsvExport(option)}
-                disabled={isExporting || exportingCsvKind !== null}
+                disabled={anyExportBusy}
                 className="touch-target tactile-press w-full bg-card hover:bg-surface-elevated border border-border/50 text-foreground font-semibold px-3 py-2 rounded-full text-xs flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 <FileSpreadsheet className="w-3.5 h-3.5 text-muted-foreground shrink-0" aria-hidden="true" />

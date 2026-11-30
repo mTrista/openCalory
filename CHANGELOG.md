@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- **Export to Notion:** Settings backup panel can push the last 7 days of daily summaries, food entries, and weigh-ins via `POST /api/notion/export` (`NOTION_TOKEN` + `NOTION_DATABASE_ID`), with a disk queue fallback when the token is unset.
+- **Simplified Chinese usage guide:** [docs/使用教程.md](./docs/使用教程.md) covering local install, backup/CSV/Notion, Apple Health, AI, and sharing (Vercel / tunnel / Docker).
+- **Apple Health import API:** `POST /api/weight/import` for Shortcuts that write Health body-mass samples back into openCalory.
+
+### Changed
+- README documents Notion env vars, sharing options, and links the Chinese usage tutorial; Apple Health section covers both export and import endpoints.
+
 ## [v0.2.6] - 2026-11-25
 
 ### Added

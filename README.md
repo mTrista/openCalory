@@ -4,7 +4,9 @@
 
 It stores your nutrition data locally in your browser (`IndexedDB`) for instant offline speed, optionally syncs across devices via SQLite or [Turso](https://turso.tech), and integrates with any OpenAI-compatible vision API for meal photo scanning, nutrition label OCR, and macro-fitting meal ideas—with zero subscriptions or third-party account lock-in.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FNathanP278%2FopenCalory&env=USDA_API_KEY,AI_BASE_URL,AI_API_KEY,AI_MODEL,TURSO_DATABASE_URL,TURSO_AUTH_TOKEN,SYNC_ACCESS_KEY,SHORTCUT_API_KEY&envDescription=All%20environment%20variables%20are%20optional.%20Add%20Turso%20for%20cloud%20sync%20and%20an%20OpenAI-compatible%20vision%20API%20for%20AI%20meal%20scanning.&project-name=opencalory&repository-name=opencalory)
+**简体中文使用教程：** [docs/使用教程.md](./docs/使用教程.md)（本地安装、备份、Notion 导出、Apple Health、分享给朋友）
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FNathanP278%2FopenCalory&env=USDA_API_KEY,AI_BASE_URL,AI_API_KEY,AI_MODEL,TURSO_DATABASE_URL,TURSO_AUTH_TOKEN,SYNC_ACCESS_KEY,SHORTCUT_API_KEY,NOTION_TOKEN,NOTION_DATABASE_ID&envDescription=All%20environment%20variables%20are%20optional.%20Add%20Turso%20for%20cloud%20sync%20and%20an%20OpenAI-compatible%20vision%20API%20for%20AI%20meal%20scanning.&project-name=opencalory&repository-name=opencalory)
 
 <p align="center">
   <img src="docs/images/hero-ecosystem.png" alt="openCalory cross-device ecosystem showcase across Desktop Dashboard, Tablet Trends and Adaptive TDEE, and Mobile Dashboard" width="100%" />
@@ -57,7 +59,9 @@ Built mobile-first for effortless one-handed logging throughout the day, expandi
   - **Multi-Provider Failover:** Works with any OpenAI-compatible API (OpenRouter, OpenAI, Gemini OpenAI-compat, Ollama, etc.) with optional fallback keys and models.
 - **Trends & Adaptive TDEE:** Weight trend smoothing, intake trends, weekly calorie bank, estimated adaptive TDEE, and weekly target check-ins.
 - **Optional Cross-Device Sync & Auth Gate:** Hybrid IndexedDB + SQLite/Turso sync with tombstone deletion tracking and an optional passphrase lock (`SYNC_ACCESS_KEY`).
-- **Apple Health iOS Shortcut Endpoint:** Optional authenticated `/api/weight/latest` endpoint to automate syncing daily weigh-ins to Apple Health via iOS Shortcuts.
+- **Apple Health iOS Shortcut Endpoint:** Optional authenticated `/api/weight/latest` and `/api/weight/import` endpoints to automate syncing daily weigh-ins with Apple Health via iOS Shortcuts.
+- **Export to Notion:** Settings → Backup can push the last 7 days of daily summaries, food entries, and weigh-ins into a Notion database (`NOTION_TOKEN` + `NOTION_DATABASE_ID`).
+- **Simplified Chinese UI:** In-app locale toggle for 简体中文 / English (see [docs/使用教程.md](./docs/使用教程.md)).
 - **Full Data Portability:** Export/import complete JSON backups (`opencalory-backup.json`) and export nutrition logs to CSV at any time.
 - **PWA & Theme Support:** Installable on iOS, Android, and desktop with dark, light, and system themes.
 
@@ -242,7 +246,20 @@ All variables are **server-side only** and **optional**. Copy `.env.example` to 
 | `TURSO_DATABASE_URL` | No | `file:./opencalory.db` | libSQL/SQLite connection URL (`libsql://...` for Turso Cloud or `file:...` for local SQLite). Also accepts `DATABASE_URL`. |
 | `TURSO_AUTH_TOKEN` | No | — | Auth token for Turso Cloud. Also accepts `DATABASE_AUTH_TOKEN`. |
 | `SYNC_ACCESS_KEY` | No | — | Passphrase protecting `/api/db/sync` and `/api/ai/*`. Strongly recommended on public deployments. |
-| `SHORTCUT_API_KEY` | No | — | Bearer token enabling `GET /api/weight/latest` for Apple Health iOS Shortcut automation. |
+| `SHORTCUT_API_KEY` | No | — | Bearer token enabling `GET /api/weight/latest` and `POST /api/weight/import` for Apple Health iOS Shortcut automation. |
+| `NOTION_TOKEN` | No | — | Notion Internal Integration secret for **Settings → Export to Notion**. Share the target database with the integration. Also accepts `NOTION_API_KEY`. |
+| `NOTION_DATABASE_ID` | No | — | Notion database ID that receives export rows. Also accepts `NOTION_FOOD_LOG_DATABASE_ID`. |
+| `NOTION_DATABASE_URL` | No | — | Optional convenience link shown in Settings after export. |
+
+---
+
+## Sharing the App
+
+- **Public URL (recommended):** Deploy this repo (or your fork) on [Vercel](#option-3-vercel--turso-free-tier-cloud-hosting) and send the `*.vercel.app` link. Each visitor keeps their own IndexedDB data unless you configure Turso sync.
+- **Temporary demo:** Run locally, then `cloudflared tunnel --url http://127.0.0.1:3000` and share the temporary HTTPS URL (your machine must stay online).
+- **Self-host for a friend:** Send the GitHub URL; they follow the Node.js or Docker steps above.
+
+Never commit `.env.local`. On any public host, set `SYNC_ACCESS_KEY`. Step-by-step Chinese walkthrough: [docs/使用教程.md](./docs/使用教程.md).
 
 ---
 
@@ -259,7 +276,7 @@ openCalory works with any OpenAI-compatible `/chat/completions` endpoint that su
 
 ### Apple Health iOS Shortcut Sync
 
-If you set `SHORTCUT_API_KEY`, open **Settings → Apple Health iOS Shortcut** in the app for a copy-paste 5-step iOS Personal Automation guide. The endpoint:
+If you set `SHORTCUT_API_KEY`, open **Settings → Apple Health** in the app for copy-paste iOS Shortcut guides (export to Health and import from Health).
 
 ```http
 GET /api/weight/latest?tz=America/New_York
@@ -267,6 +284,24 @@ Authorization: Bearer <SHORTCUT_API_KEY>
 ```
 
 returns today's latest weigh-in (`id`, `date`, `weight_kg`, `weight_lb`, `recorded_at`), or `null` fields if no weigh-in was logged today.
+
+```http
+POST /api/weight/import
+Authorization: Bearer <SHORTCUT_API_KEY>
+Content-Type: application/json
+
+{"weight_kg": 62.5, "tz": "America/New_York"}
+```
+
+imports a weigh-in into the sync database (open the app and tap **Sync Now** afterward).
+
+### Export to Notion
+
+1. Create a Notion [Internal Integration](https://www.notion.so/my-integrations) and share your nutrition database with it.
+2. Set `NOTION_TOKEN` and `NOTION_DATABASE_ID` in `.env.local` (see `.env.example`).
+3. In the app: **Settings → Export to Notion** (last 7 days of summaries, food rows, and weigh-ins).
+
+Without `NOTION_TOKEN`, the same button queues rows to `data/notion-pending-export.json` for a later API push or Cursor Notion MCP flush.
 
 ### Built-In Food Database Catalog
 
