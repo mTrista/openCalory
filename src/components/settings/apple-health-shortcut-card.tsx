@@ -15,8 +15,10 @@ import { db } from '@/lib/db/opencalory-db';
 import { getTodayIsoDate } from '@/stores/logger-store';
 import { KG_TO_LB } from '@/components/weight/weigh-in-drawer';
 import { triggerHaptic } from '@/lib/motion';
+import { useT } from '@/i18n/provider';
 
 export function AppleHealthShortcutCard() {
+  const t = useT();
   const [configured, setConfigured] = useState<boolean | null>(null);
   const [connected, setConnected] = useState(false);
   const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
@@ -128,7 +130,7 @@ export function AppleHealthShortcutCard() {
 
   return (
     <section
-      aria-label="Apple Health iOS Shortcut"
+      aria-label={t('settingsCards.appleTitle')}
       className="bg-card border border-border/50 rounded-2xl p-4 sm:p-5 space-y-3.5"
     >
       {/* Header */}
@@ -139,10 +141,10 @@ export function AppleHealthShortcutCard() {
           </div>
           <div className="min-w-0">
             <h2 className="text-base font-bold text-foreground tracking-tight">
-              Apple Health iOS Shortcut
+              {t('settingsCards.appleTitle')}
             </h2>
             <p className="text-xs text-muted-foreground">
-              Optional weigh-in sync to Apple Health via iOS Shortcuts
+              {t('settingsCards.appleSubtitle')}
             </p>
           </div>
         </div>
@@ -151,14 +153,14 @@ export function AppleHealthShortcutCard() {
           type="button"
           onClick={() => void checkShortcutStatus()}
           disabled={isChecking}
-          aria-label="Refresh shortcut API status"
+          aria-label={t('settingsCards.refreshShortcutAria')}
           className="touch-target tactile-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-surface-sub text-foreground hover:bg-surface-elevated disabled:opacity-50 shrink-0"
         >
           <RefreshCw
             className={`w-3.5 h-3.5 ${isChecking ? 'animate-spin' : ''}`}
             aria-hidden="true"
           />
-          <span>{isChecking ? 'Checking...' : 'Check Status'}</span>
+          <span>{isChecking ? t('settingsCards.checking') : t('settingsCards.checkStatus')}</span>
         </button>
       </div>
 
@@ -170,20 +172,20 @@ export function AppleHealthShortcutCard() {
             {configured === true && connected ? (
               <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--macro-carbs)]">
                 <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Connected</span>
+                <span>{t('settingsCards.connected')}</span>
               </span>
             ) : configured === true ? (
               <span className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground">
                 <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>Awaiting Shortcut Setup</span>
+                <span>{t('settingsCards.awaitingSetup')}</span>
               </span>
             ) : configured === false ? (
               <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--neutral-over)]">
                 <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>Not Configured</span>
+                <span>{t('settingsCards.notConfiguredStatus')}</span>
               </span>
             ) : (
-              <span className="text-[11px] text-muted-foreground">Checking...</span>
+              <span className="text-[11px] text-muted-foreground">{t('settingsCards.checking')}</span>
             )}
           </div>
           <span className="text-[10px] text-muted-foreground group-open:hidden shrink-0">Show</span>

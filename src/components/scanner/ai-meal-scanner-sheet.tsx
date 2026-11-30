@@ -25,6 +25,7 @@ import { compressImageToJpeg } from '@/lib/media/image-compress';
 import { loadStaples } from '@/lib/foods/staples-search';
 import { SyncUnlockCard } from '@/components/auth/sync-unlock-modal';
 import { RecipeBuilderModal } from '@/components/recipes/recipe-builder-modal';
+import { useT } from '@/i18n/provider';
 import { HitlIngredientRow } from './hitl-ingredient-row';
 import { HitlVerificationSwapModal } from './hitl-verification-swap-modal';
 import type {
@@ -209,6 +210,7 @@ export function AiMealScannerSheet({
   enableSpeculativeScan,
   onClose,
 }: AiMealScannerSheetProps) {
+  const t = useT();
   const storeDate = useLoggerStore((s) => s.activeDate);
   const storeMealSlot = useLoggerStore((s) => s.activeMealSlot);
   const effectiveDate = date ?? storeDate ?? getTodayIsoDate();
@@ -402,9 +404,7 @@ export function AiMealScannerSheet({
 
           if (res.status === 401) {
             useLoggerStore.getState().setSyncAuthLocked(true);
-            throw new Error(
-              data.error || 'Sync & AI locked. Enter your passphrase below to unlock and retry.'
-            );
+            throw new Error(data.error || t('scanner.syncLocked'));
           }
 
           if (!res.ok) {
@@ -480,7 +480,7 @@ export function AiMealScannerSheet({
       const items = await promise;
       return cloneDraftItems(items);
     },
-    []
+    [t]
   );
 
   // Abort in-flight requests when sheet closes or unmounts
@@ -775,9 +775,7 @@ export function AiMealScannerSheet({
 
       if (res.status === 401) {
         useLoggerStore.getState().setSyncAuthLocked(true);
-        throw new Error(
-          data.error || 'Sync & AI locked. Enter your passphrase below to unlock and retry.'
-        );
+        throw new Error(data.error || t('scanner.syncLocked'));
       }
 
       if (!res.ok) {
@@ -927,7 +925,7 @@ export function AiMealScannerSheet({
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="AI Meal Scanner"
+        aria-label={t('scanner.title')}
         data-testid="ai-meal-scanner-sheet"
         className="modal-viewport-overlay z-50 flex flex-col justify-end sm:items-center sm:justify-center sm:p-6 bg-black/72 animate-backdrop-in"
         onClick={onClose}
@@ -964,7 +962,7 @@ export function AiMealScannerSheet({
                     ? 'Review AI Meal'
                     : showPreScanHitl
                       ? "What's in this meal?"
-                      : 'AI Meal Scanner'}
+                      : t('scanner.title')}
                 </h2>
                 <p className="text-[11px] text-muted-foreground">
                   Logging for {effectiveDate}
@@ -991,7 +989,7 @@ export function AiMealScannerSheet({
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close AI scanner"
+                aria-label={t('common.close')}
                 className="touch-target tactile-press p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
@@ -1024,7 +1022,7 @@ export function AiMealScannerSheet({
                   }`}
                 >
                   <Camera className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Photo</span>
+                  <span>{t('scanner.photo')}</span>
                 </button>
                 <button
                   type="button"
@@ -1042,7 +1040,7 @@ export function AiMealScannerSheet({
                   }`}
                 >
                   <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Describe Meal</span>
+                  <span>{t('scanner.describe')}</span>
                 </button>
               </div>
 
@@ -1061,7 +1059,7 @@ export function AiMealScannerSheet({
                   <div className="flex-1 space-y-1">
                     <p>{scanError}</p>
                     <p className="text-[11px] text-muted-foreground">
-                      Check your AI configuration in Settings, retry with a clearer description or photo, or log items manually below.
+                      {t('scanner.checkAiConfig')}
                     </p>
                   </div>
                 </div>
@@ -1093,7 +1091,7 @@ export function AiMealScannerSheet({
                         className="tactile-press py-2.5 px-3 rounded-full bg-foreground text-background font-semibold text-xs hover:opacity-90 flex items-center justify-center gap-1.5 shadow-xs"
                       >
                         <Camera className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>Take Photo</span>
+                        <span>{t('scanner.takePhoto')}</span>
                       </button>
                       <button
                         type="button"
@@ -1101,7 +1099,7 @@ export function AiMealScannerSheet({
                         className="tactile-press py-2.5 px-3 rounded-full bg-card border border-border text-foreground hover:bg-surface-sub font-semibold text-xs flex items-center justify-center gap-1.5 shadow-xs"
                       >
                         <Upload className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>Upload Photo</span>
+                        <span>{t('scanner.uploadPhoto')}</span>
                       </button>
                     </div>
                   </div>
@@ -1138,7 +1136,7 @@ export function AiMealScannerSheet({
                       htmlFor="meal-text-description"
                       className="text-xs font-semibold text-foreground flex items-center justify-between"
                     >
-                      <span>Describe what you ate</span>
+                      <span>{t('scanner.describeWhat')}</span>
                       <span className="text-[10px] font-medium text-muted-foreground">
                         Text-only AI estimate
                       </span>
@@ -1194,7 +1192,7 @@ export function AiMealScannerSheet({
                     ) : (
                       <>
                         <Sparkles className="w-4 h-4" />
-                        <span>Analyze Meal</span>
+                        <span>{t('scanner.analyzeMeal')}</span>
                       </>
                     )}
                   </button>
@@ -1229,7 +1227,7 @@ export function AiMealScannerSheet({
                   <div className="flex-1 space-y-1">
                     <p>{scanError}</p>
                     <p className="text-[11px] text-muted-foreground">
-                      Check your AI configuration in Settings, retry with a clearer photo, or skip to manual entry below.
+                      {t('scanner.checkAiConfig')}
                     </p>
                   </div>
                 </div>
@@ -1250,7 +1248,7 @@ export function AiMealScannerSheet({
                     />
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white text-xs font-medium">
                       <Upload className="w-4 h-4" />
-                      <span>Change Photo</span>
+                      <span>{t('scanner.changePhoto')}</span>
                     </div>
                   </div>
                   <input
@@ -1270,7 +1268,7 @@ export function AiMealScannerSheet({
                   htmlFor="meal-context-prompt"
                   className="text-xs font-semibold text-foreground flex items-center justify-between"
                 >
-                  <span>Tell AI what&apos;s in the meal</span>
+                  <span>{t('scanner.tellAi')}</span>
                   <span className="text-[10px] font-medium text-primary">
                     Before vision scan
                   </span>
@@ -1309,7 +1307,7 @@ export function AiMealScannerSheet({
                   ) : (
                     <>
                       <Sparkles className="w-4 h-4" />
-                      <span>Analyze Meal</span>
+                      <span>{t('scanner.analyzeMeal')}</span>
                     </>
                   )}
                 </button>
@@ -1348,26 +1346,26 @@ export function AiMealScannerSheet({
                       </span>
                       <span className="text-xs font-semibold text-muted-foreground">kcal</span>
                     </div>
-                    <p className="text-[10px] text-muted-foreground">Total estimated meal nutrition</p>
+                    <p className="text-[10px] text-muted-foreground">{t('scanner.totalEstimated')}</p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-4 sm:flex sm:items-center gap-2 sm:gap-2.5 text-center sm:text-right text-xs tabular-nums text-muted-foreground border-t sm:border-t-0 border-border/50 pt-2 sm:pt-0">
                   <div>
                     <span className="block font-bold text-[var(--macro-protein)]">{Math.round(totalProtein * 10) / 10}g</span>
-                    <span className="text-[10px] uppercase">Prot</span>
+                    <span className="text-[10px] uppercase">{t('common.protein')}</span>
                   </div>
                   <div>
                     <span className="block font-bold text-[var(--macro-carbs)]">{Math.round(totalCarbs * 10) / 10}g</span>
-                    <span className="text-[10px] uppercase">Carb</span>
+                    <span className="text-[10px] uppercase">{t('common.carbs')}</span>
                   </div>
                   <div>
                     <span className="block font-bold text-[var(--macro-fat)]">{Math.round(totalFat * 10) / 10}g</span>
-                    <span className="text-[10px] uppercase">Fat</span>
+                    <span className="text-[10px] uppercase">{t('common.fat')}</span>
                   </div>
                   <div>
                     <span className="block font-bold text-[var(--macro-fiber)]" data-testid="hitl-total-fiber">{Math.round(totalFiber * 10) / 10}g</span>
-                    <span className="text-[10px] uppercase">Fib</span>
+                    <span className="text-[10px] uppercase">{t('common.fiber')}</span>
                   </div>
                 </div>
               </div>
@@ -1380,7 +1378,7 @@ export function AiMealScannerSheet({
                   aria-expanded={showMicros}
                   className="w-full px-3 py-2 flex items-center justify-between text-[11px] font-medium text-muted-foreground hover:text-foreground"
                 >
-                  <span>Estimated Micronutrients &amp; Extended (18)</span>
+                  <span>{t('scanner.estimatedMicros')} (18)</span>
                   <ChevronDown
                     className={`w-3.5 h-3.5 transition-transform duration-200 ${
                       showMicros ? 'rotate-180 text-foreground' : ''
@@ -1472,7 +1470,7 @@ export function AiMealScannerSheet({
                   className="tactile-press w-full py-2.5 px-3 rounded-xl border border-dashed border-border hover:border-[var(--macro-calories)]/60 bg-surface-sub/40 hover:bg-surface-sub text-xs font-semibold text-muted-foreground hover:text-foreground flex items-center justify-center gap-2"
                 >
                   <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Add Missing Ingredient</span>
+                  <span>{t('scanner.addMissing')}</span>
                 </button>
               </div>
 
@@ -1498,7 +1496,7 @@ export function AiMealScannerSheet({
                     ) : (
                       <Send className="w-3.5 h-3.5 text-[var(--macro-calories)]" aria-hidden="true" />
                     )}
-                    <span>Refine</span>
+                    <span>{t('scanner.refine')}</span>
                   </button>
                 </form>
 
@@ -1511,7 +1509,7 @@ export function AiMealScannerSheet({
                     className="tactile-press py-2.5 px-4 rounded-full bg-surface-sub border border-border text-foreground hover:bg-card font-semibold text-xs disabled:opacity-50 flex items-center justify-center gap-1.5 shrink-0"
                   >
                     <ChefHat className="w-3.5 h-3.5 text-[var(--macro-calories)]" aria-hidden="true" />
-                    <span>Save as Recipe</span>
+                    <span>{t('scanner.saveAsRecipe')}</span>
                   </button>
 
                   <button
@@ -1528,7 +1526,7 @@ export function AiMealScannerSheet({
                     ) : (
                       <>
                         <CheckCircle2 className="w-4 h-4" />
-                        <span>Confirm &amp; Log</span>
+                        <span>{t('scanner.confirmLog')}</span>
                       </>
                     )}
                   </button>

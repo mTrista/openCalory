@@ -18,6 +18,7 @@ import { aggregateDailySummary } from '@/lib/nutrition/daily-summary';
 import { scaleNutrition } from '@/lib/nutrition/scaling';
 import { SyncUnlockCard } from '@/components/auth/sync-unlock-modal';
 import { triggerHaptic } from '@/lib/motion';
+import { useT } from '@/i18n/provider';
 import type { AiMealIdea } from '@/lib/ai/schemas';
 import type { UserGoals } from '@/types/nutrition';
 
@@ -65,6 +66,7 @@ function computeIdeaTotals(idea: AiMealIdea) {
 }
 
 export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProps) {
+  const t = useT();
   const storeDate = useLoggerStore((s) => s.activeDate);
   const syncAuthLocked = useLoggerStore((s) => s.syncAuthLocked);
   const effectiveDate = date || storeDate;
@@ -163,26 +165,21 @@ export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProp
 
       if (res.status === 401) {
         useLoggerStore.getState().setSyncAuthLocked(true);
-        throw new Error(
-          data.error ||
-            'Sync & AI locked. Enter your passphrase below to unlock and retry.'
-        );
+        throw new Error(data.error || t('scanner.syncLocked'));
       }
 
       if (!res.ok) {
-        throw new Error(
-          data.error || `Failed to generate meal ideas (status ${res.status})`
-        );
+        throw new Error(data.error || t('scanner.failedIdeas'));
       }
 
       if (!Array.isArray(data.ideas) || data.ideas.length === 0) {
-        throw new Error('No meal ideas returned. Please try again.');
+        throw new Error(t('scanner.noIdeas'));
       }
 
       setIdeas(data.ideas as AiMealIdea[]);
     } catch (err: unknown) {
       const msg =
-        err instanceof Error ? err.message : 'Failed to generate meal ideas';
+        err instanceof Error ? err.message : t('scanner.failedIdeas');
       setErrorMsg(msg);
     } finally {
       setIsGenerating(false);
@@ -221,7 +218,7 @@ export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProp
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="AI Meal Ideas"
+      aria-label={t('scanner.mealIdeas')}
       data-testid="ai-meal-ideas-drawer"
       className="modal-viewport-overlay z-50 flex flex-col justify-end sm:items-center sm:justify-center sm:p-6 bg-black/72 animate-backdrop-in"
       onClick={onClose}
@@ -243,7 +240,7 @@ export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProp
             </div>
             <div>
               <h2 className="text-sm font-semibold text-foreground">
-                AI Meal Ideas
+                {t('scanner.mealIdeas')}
               </h2>
               <p className="text-[11px] text-muted-foreground">
                 Fill remaining macros for {formatHumanDate(effectiveDate)}
@@ -254,7 +251,7 @@ export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProp
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close AI meal ideas"
+            aria-label={t('scanner.closeIdeas')}
             className="touch-target tactile-press p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub"
           >
             <X className="w-5 h-5" aria-hidden="true" />
@@ -270,7 +267,7 @@ export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProp
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                Remaining Budget
+                {t('scanner.remainingBudget')}
               </span>
               {calories.overTarget ? (
                 <span className="text-[11px] font-medium text-[var(--neutral-over)] tabular-nums">
@@ -304,7 +301,7 @@ export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProp
                   {protein.remaining}g
                 </span>
                 <span className="text-[10px] text-muted-foreground uppercase">
-                  Prot
+                  {t('common.protein')}
                 </span>
               </div>
 
@@ -316,7 +313,7 @@ export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProp
                   {carbs.remaining}g
                 </span>
                 <span className="text-[10px] text-muted-foreground uppercase">
-                  Carb
+                  {t('common.carbs')}
                 </span>
               </div>
 
@@ -328,7 +325,7 @@ export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProp
                   {fat.remaining}g
                 </span>
                 <span className="text-[10px] text-muted-foreground uppercase">
-                  Fat
+                  {t('common.fat')}
                 </span>
               </div>
 
@@ -340,7 +337,7 @@ export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProp
                   {fiber.remaining}g
                 </span>
                 <span className="text-[10px] text-muted-foreground uppercase">
-                  Fib
+                  {t('common.fiber')}
                 </span>
               </div>
             </div>
@@ -353,9 +350,9 @@ export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProp
                 htmlFor="meal-ideas-preference"
                 className="text-xs font-semibold text-foreground flex items-center justify-between"
               >
-                <span>Preferences or pantry ingredients</span>
+                <span>{t('scanner.preferences')}</span>
                 <span className="text-[10px] font-medium text-muted-foreground">
-                  Optional
+                  {t('barcode.optional')}
                 </span>
               </label>
               <input
@@ -363,7 +360,7 @@ export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProp
                 type="text"
                 value={preferencePrompt}
                 onChange={(e) => setPreferencePrompt(e.target.value)}
-                placeholder="High protein, 10 min prep, use eggs and rice"
+                placeholder={t('scanner.preferencesPlaceholder')}
                 disabled={isGenerating}
                 className="w-full px-3 py-2.5 text-base sm:text-xs rounded-xl bg-surface-sub border border-border focus:outline-none focus:border-border-focus text-foreground placeholder:text-muted-foreground/60"
               />
@@ -391,12 +388,12 @@ export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProp
               {isGenerating ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-                  <span>Generating meal ideas...</span>
+                  <span>{t('scanner.generating')}</span>
                 </>
               ) : (
                 <>
                   <Sparkles className="w-4 h-4" aria-hidden="true" />
-                  <span>Generate Meal Ideas</span>
+                  <span>{t('scanner.generate')}</span>
                 </>
               )}
             </button>
@@ -422,7 +419,7 @@ export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProp
               <div className="flex-1 space-y-1">
                 <p>{errorMsg}</p>
                 <p className="text-[11px] text-muted-foreground">
-                  Check your AI configuration in Settings or try again with a different preference prompt.
+                  {t('scanner.checkAiConfig')}
                 </p>
               </div>
             </div>
@@ -530,7 +527,7 @@ export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProp
                       onClick={() => handleReviewAndLog(idea)}
                       className="tactile-press w-full py-2.5 px-3.5 rounded-full bg-foreground text-background font-semibold text-xs hover:opacity-90 flex items-center justify-center gap-1.5 shadow-xs"
                     >
-                      <span>Review &amp; Log</span>
+                      <span>{t('scanner.reviewLog')}</span>
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
                   </div>

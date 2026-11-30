@@ -13,6 +13,7 @@ import {
   isTestEnvironment,
   triggerHaptic,
 } from '@/lib/motion';
+import { useT } from '@/i18n/provider';
 
 export interface CopyFromDateDrawerProps {
   open: boolean;
@@ -32,6 +33,7 @@ function CopyFromDateContent({
   targetDate: string;
   onClose: () => void;
 }) {
+  const t = useT();
   const yesterdayIso = useMemo(() => offsetIsoDate(targetDate, -1), [targetDate]);
   const twoDaysAgoIso = useMemo(() => offsetIsoDate(targetDate, -2), [targetDate]);
   const lastWeekIso = useMemo(() => offsetIsoDate(targetDate, -7), [targetDate]);
@@ -123,7 +125,7 @@ function CopyFromDateContent({
 
       if (count > 0) {
         showUndoToast({
-          message: `Copied ${count} ${count === 1 ? 'entry' : 'entries'} from ${sourceDate}`,
+          message: t('copyDate.copied', { count }),
           onUndo: async () => {
             if (insertedIds.length > 0) {
               await db.foodLogs.bulkDelete(insertedIds);
@@ -135,7 +137,7 @@ function CopyFromDateContent({
       onClose();
     } catch (err) {
       console.error('Failed to copy logs from date:', err);
-      setErrorMessage('Unable to copy entries offline. Please try again.');
+      setErrorMessage(t('copyDate.copyFailed'));
     } finally {
       setIsCopying(false);
     }
@@ -145,7 +147,7 @@ function CopyFromDateContent({
     <motion.div
       role="dialog"
       aria-modal="true"
-      aria-label="Copy From Date"
+      aria-label={t('copyDate.title')}
       data-testid="copy-from-date-drawer"
       initial={isTestEnvironment() ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -175,10 +177,10 @@ function CopyFromDateContent({
             </div>
             <div className="min-w-0">
               <h2 className="text-sm font-semibold text-foreground truncate">
-                Copy From Date
+                {t('copyDate.title')}
               </h2>
               <p className="text-[11px] text-muted-foreground tabular-nums truncate">
-                Copy logged meals into {formatHumanDate(targetDate)}
+                {t('copyDate.copyInto')} {formatHumanDate(targetDate)}
               </p>
             </div>
           </div>
@@ -186,7 +188,7 @@ function CopyFromDateContent({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close copy drawer"
+            aria-label={t('copyDate.closeAria')}
             className="touch-target tactile-press p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub shrink-0"
           >
             <X className="w-5 h-5" aria-hidden="true" />
@@ -202,7 +204,7 @@ function CopyFromDateContent({
                 className="flex items-center gap-2 text-xs font-semibold text-foreground shrink-0"
               >
                 <Calendar className="w-3.5 h-3.5 text-[var(--macro-calories)]" aria-hidden="true" />
-                <span>Source Date</span>
+                <span>{t('copyDate.sourceDate')}</span>
               </label>
               <input
                 id="copy-source-date"
@@ -216,9 +218,9 @@ function CopyFromDateContent({
 
             <div className="flex flex-wrap items-center gap-1.5">
               {[
-                { label: 'Yesterday', iso: yesterdayIso },
-                { label: '2 days ago', iso: twoDaysAgoIso },
-                { label: 'Last week', iso: lastWeekIso },
+                { label: t('copyDate.yesterday'), iso: yesterdayIso },
+                { label: t('copyDate.twoDaysAgo'), iso: twoDaysAgoIso },
+                { label: t('copyDate.lastWeek'), iso: lastWeekIso },
               ].map((preset) => {
                 const active = sourceDate === preset.iso;
                 return (
@@ -257,7 +259,7 @@ function CopyFromDateContent({
                 onClick={handleToggleSelectAll}
                 className="tactile-press text-[11px] font-semibold text-foreground hover:opacity-80 px-2.5 py-1 rounded-full bg-surface-sub border border-border/60"
               >
-                {allSelected ? 'Deselect All' : 'Select All'}
+                {allSelected ? t('copyDate.deselectAll') : t('copyDate.selectAll')}
               </button>
             </div>
           )}
@@ -267,7 +269,7 @@ function CopyFromDateContent({
         <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain py-3 space-y-2">
           {rawEntries === undefined ? (
             <div className="py-8 text-center text-xs text-muted-foreground">
-              Loading entries...
+              {t('copyDate.loading')}
             </div>
           ) : entries.length === 0 ? (
             <div className="rounded-2xl bg-surface-sub/60 border border-border/50 p-6 text-center space-y-1">
@@ -275,7 +277,7 @@ function CopyFromDateContent({
                 No logged entries on {sourceDate}
               </p>
               <p className="text-[11px] text-muted-foreground">
-                Pick another past date to preview and copy meals.
+                {t('copyDate.pickPast')}
               </p>
             </div>
           ) : (

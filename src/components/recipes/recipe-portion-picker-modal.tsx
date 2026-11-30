@@ -8,6 +8,7 @@ import { logCustomRecipe } from '@/lib/recipes/recipe-builder';
 import { scaleNutrition } from '@/lib/nutrition/scaling';
 import { useLoggerStore } from '@/stores/logger-store';
 import { triggerHaptic } from '@/lib/motion';
+import { useT } from '@/i18n/provider';
 import type { CustomRecipe, FoodLogEntry } from '@/types/nutrition';
 
 export interface RecipePortionPickerModalProps {
@@ -28,6 +29,7 @@ export function RecipePortionPickerModal({
   onClose,
   onLogged,
 }: RecipePortionPickerModalProps) {
+  const t = useT();
   const showUndoToast = useLoggerStore((s) => s.showUndoToast);
   const activeMealSlot = useLoggerStore((s) => s.activeMealSlot);
 
@@ -222,7 +224,7 @@ export function RecipePortionPickerModal({
               Log {recipe.name}
             </h2>
             <p className="text-[11px] text-muted-foreground tabular-nums">
-              {recipe.basis === 'perServing' ? 'Per serving' : 'Per 100g'} Â·{' '}
+              {recipe.basis === 'perServing' ? t('recipeModal.perServing') : t('recipeModal.per100g')} ·{' '}
               {recipe.cookedWeightGrams && recipe.cookedWeightGrams > 0
                 ? `${recipe.cookedWeightGrams}g cooked (${recipe.totalGrams}g raw)`
                 : `${recipe.totalGrams}g batch`}{' '}
@@ -232,7 +234,7 @@ export function RecipePortionPickerModal({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close portion picker"
+            aria-label={t('recipeModal.closePortion')}
             className="touch-target tactile-press p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub"
           >
             <X className="w-5 h-5" aria-hidden="true" />
@@ -243,7 +245,7 @@ export function RecipePortionPickerModal({
         <form onSubmit={handleLog} className="p-5 space-y-4 text-xs">
           {/* Portion Mode Toggle */}
           <div className="space-y-1.5">
-            <span className="font-semibold text-foreground block">Portion Mode</span>
+            <span className="font-semibold text-foreground block">{t('recipeModal.portionMode')}</span>
             <div className="grid grid-cols-2 gap-1.5 p-1 bg-surface-sub rounded-full">
               <button
                 type="button"
@@ -255,7 +257,7 @@ export function RecipePortionPickerModal({
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
-                Servings
+                {t('recipeModal.servings')}
               </button>
               <button
                 type="button"
@@ -267,7 +269,7 @@ export function RecipePortionPickerModal({
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
-                Grams (g)
+                {t('recipeModal.grams')}
               </button>
             </div>
           </div>
@@ -276,7 +278,7 @@ export function RecipePortionPickerModal({
           <div className="space-y-2">
             <div className="space-y-1">
               <span className="text-[11px] text-muted-foreground font-medium block">
-                Servings Presets
+                {t('recipeModal.servingsPresets')}
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {SERVING_PRESETS.map((mult) => {
@@ -301,7 +303,7 @@ export function RecipePortionPickerModal({
 
             <div className="space-y-1">
               <span className="text-[11px] text-muted-foreground font-medium block">
-                Gram Presets
+                {t('recipeModal.gramPresets')}
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {GRAM_PRESETS.map((g) => {
@@ -343,7 +345,7 @@ export function RecipePortionPickerModal({
               className="font-semibold text-foreground flex items-center justify-between"
             >
               <span>
-                Custom {mode === 'servings' ? 'Servings' : 'Weight (g)'}
+                Custom {mode === 'servings' ? t('recipeModal.servings') : t('recipeModal.grams')}
               </span>
               <span className="text-[11px] font-normal text-muted-foreground tabular-nums">
                 1 serving â‰ˆ {roundedPerServingGrams}g
@@ -394,25 +396,25 @@ export function RecipePortionPickerModal({
                 <div className="text-[var(--macro-protein)] font-semibold">
                   {liveScaled.protein}g
                 </div>
-                <div className="text-[10px] text-muted-foreground">Pro</div>
+                <div className="text-[10px] text-muted-foreground">{t('common.protein')}</div>
               </div>
               <div>
                 <div className="text-[var(--macro-carbs)] font-semibold">
                   {liveScaled.carbs}g
                 </div>
-                <div className="text-[10px] text-muted-foreground">Carb</div>
+                <div className="text-[10px] text-muted-foreground">{t('common.carbs')}</div>
               </div>
               <div>
                 <div className="text-[var(--macro-fat)] font-semibold">
                   {liveScaled.fat}g
                 </div>
-                <div className="text-[10px] text-muted-foreground">Fat</div>
+                <div className="text-[10px] text-muted-foreground">{t('common.fat')}</div>
               </div>
               <div>
                 <div className="text-[var(--macro-fiber)] font-semibold">
                   {liveScaled.fiber}g
                 </div>
-                <div className="text-[10px] text-muted-foreground">Fib</div>
+                <div className="text-[10px] text-muted-foreground">{t('common.fiber')}</div>
               </div>
             </div>
           </div>
@@ -420,13 +422,13 @@ export function RecipePortionPickerModal({
           {/* Optional Note Input */}
           <div className="space-y-1">
             <label htmlFor="recipe-portion-note" className="font-semibold text-foreground">
-              Note (optional)
+              {t('recipeModal.noteOptional')}
             </label>
             <input
               id="recipe-portion-note"
-              aria-label="Note"
+              aria-label={t('recipeModal.noteOptional')}
               type="text"
-              placeholder="Add a note (optional)..."
+              placeholder={t('recipeModal.notePlaceholder')}
               value={note}
               onChange={(e) => setNote(e.target.value)}
               className="w-full bg-surface-sub rounded-xl px-3 py-2 text-base sm:text-xs text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-ring"
@@ -440,7 +442,7 @@ export function RecipePortionPickerModal({
               onClick={onClose}
               className="tactile-press px-4 py-2 rounded-full text-xs font-semibold text-muted-foreground hover:text-foreground hover:bg-surface-sub"
             >
-              Cancel
+              {t('common.cancel')}
             </button>
             <button
               type="submit"
@@ -448,7 +450,7 @@ export function RecipePortionPickerModal({
               className="tactile-press flex items-center gap-1.5 px-5 py-2 rounded-full bg-foreground hover:opacity-90 disabled:opacity-45 text-background text-xs font-semibold shadow-xs"
             >
               <Utensils className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Log Recipe</span>
+              <span>{t('recipeModal.logRecipe')}</span>
               <Check className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>

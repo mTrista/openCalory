@@ -5,6 +5,7 @@ import { Search, X, Check, Plus, Loader2 } from 'lucide-react';
 import { db, generateId } from '@/lib/db/opencalory-db';
 import { loadStaples, searchStaples } from '@/lib/foods/staples-search';
 import { searchUsdaFoods } from '@/lib/foods/usda-adapter';
+import { useT } from '@/i18n/provider';
 import type { FoodItem, MacroNutrients, Micronutrients } from '@/types/nutrition';
 import type { AiDraftItem } from '@/stores/logger-store';
 
@@ -32,6 +33,7 @@ export function HitlVerificationSwapModal({
   onSwapItem,
   onAddCustomItem,
 }: HitlVerificationSwapModalProps) {
+  const t = useT();
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<FoodItem[]>([]);
   const [isSearching, setIsSearching] = useState(false);
@@ -302,7 +304,7 @@ export function HitlVerificationSwapModal({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={targetItem ? 'Verify or swap food' : 'Add ingredient'}
+      aria-label={targetItem ? t('scanner.verifySwap') : t('scanner.addMissing')}
       className="modal-viewport-overlay z-50 flex flex-col justify-end sm:items-center sm:justify-center sm:p-6 bg-black/72 animate-backdrop-in"
       onClick={onClose}
     >
@@ -315,18 +317,18 @@ export function HitlVerificationSwapModal({
         <div className="flex items-center justify-between pb-3 border-b border-border shrink-0">
           <div>
             <h2 className="text-sm font-semibold text-foreground">
-              {targetItem ? `Verify or Swap "${targetItem.name}"` : 'Add Missing Ingredient'}
+              {targetItem
+                ? `${t('scanner.verifySwap')} "${targetItem.name}"`
+                : t('scanner.addMissing')}
             </h2>
             <p className="text-[11px] text-muted-foreground">
-              {targetItem
-                ? 'Preserves current grams while updating nutrition facts'
-                : 'Search verified database or enter manually'}
+              {targetItem ? t('scanner.preservesGrams') : t('scanner.searchOrManual')}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close modal"
+            aria-label={t('scanner.closeModal')}
             className="touch-target macro-spring active:scale-90 p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub"
           >
             <X className="w-5 h-5" aria-hidden="true" />
@@ -342,7 +344,7 @@ export function HitlVerificationSwapModal({
               type="text"
               value={query}
               onChange={(e) => handleQueryChange(e.target.value)}
-              placeholder="Search staples, USDA, or saved foods..."
+              placeholder={t('scanner.searchStaples')}
               className="w-full pl-9 pr-9 py-2 text-base sm:text-xs rounded-xl bg-surface-sub border border-border focus:outline-none focus:ring-2 focus:ring-ring text-foreground placeholder:text-muted-foreground/60"
               autoFocus
             />
@@ -355,7 +357,7 @@ export function HitlVerificationSwapModal({
           {results.length > 0 && (
             <div className="space-y-2">
               <span className="text-[11px] font-semibold text-muted-foreground block">
-                Search Results:
+                {t('scanner.searchResults')}
               </span>
               {results.map((food) => (
                 <button
@@ -411,16 +413,16 @@ export function HitlVerificationSwapModal({
           {!targetItem && (
             <div className="pt-2 border-t border-border">
               <span className="text-[11px] font-semibold text-muted-foreground block mb-2">
-                Or enter ingredient manually:
+                {t('scanner.orManual')}
               </span>
               <form onSubmit={handleAddManualIngredient} className="space-y-3">
                 <div>
                   <label className="text-[11px] font-semibold text-muted-foreground block mb-1">
-                    Ingredient Name
+                    {t('scanner.ingredientName')}
                   </label>
                   <input
                     type="text"
-                    placeholder="Ingredient Name"
+                    placeholder={t('scanner.ingredientName')}
                     value={manualName}
                     onChange={(e) => setManualName(e.target.value)}
                     required
@@ -431,11 +433,11 @@ export function HitlVerificationSwapModal({
                 <div className="grid grid-cols-2 gap-2">
                   <div>
                     <label className="text-[11px] font-semibold text-muted-foreground block mb-1">
-                      Portion (grams)
+                      {t('scanner.portionGrams')}
                     </label>
                     <input
                       type="number"
-                      placeholder="Grams"
+                      placeholder={t('scanner.portionGrams')}
                       value={manualGrams}
                       onChange={(e) => setManualGrams(e.target.value)}
                       min="1"
@@ -445,11 +447,11 @@ export function HitlVerificationSwapModal({
                   </div>
                   <div>
                     <label className="text-[11px] font-semibold text-muted-foreground block mb-1">
-                      Calories per 100g
+                      {t('scanner.calPer100')}
                     </label>
                     <input
                       type="number"
-                      placeholder="Calories per 100g"
+                      placeholder={t('scanner.calPer100')}
                       value={manualCalories}
                       onChange={(e) => setManualCalories(e.target.value)}
                       min="0"
@@ -462,11 +464,11 @@ export function HitlVerificationSwapModal({
                 <div className="grid grid-cols-3 gap-2">
                   <div>
                     <label className="text-[10px] font-medium text-muted-foreground block mb-1">
-                      Protein / 100g
+                      {t('scanner.proteinPer100')}
                     </label>
                     <input
                       type="number"
-                      placeholder="Protein"
+                      placeholder={t('common.protein')}
                       value={manualProtein}
                       onChange={(e) => setManualProtein(e.target.value)}
                       step="0.1"
@@ -475,11 +477,11 @@ export function HitlVerificationSwapModal({
                   </div>
                   <div>
                     <label className="text-[10px] font-medium text-muted-foreground block mb-1">
-                      Carbs / 100g
+                      {t('scanner.carbsPer100')}
                     </label>
                     <input
                       type="number"
-                      placeholder="Carbs"
+                      placeholder={t('common.carbs')}
                       value={manualCarbs}
                       onChange={(e) => setManualCarbs(e.target.value)}
                       step="0.1"
@@ -488,11 +490,11 @@ export function HitlVerificationSwapModal({
                   </div>
                   <div>
                     <label className="text-[10px] font-medium text-muted-foreground block mb-1">
-                      Fat / 100g
+                      {t('scanner.fatPer100')}
                     </label>
                     <input
                       type="number"
-                      placeholder="Fat"
+                      placeholder={t('common.fat')}
                       value={manualFat}
                       onChange={(e) => setManualFat(e.target.value)}
                       step="0.1"
@@ -508,7 +510,7 @@ export function HitlVerificationSwapModal({
                     className="macro-spring active:scale-95 w-full py-2.5 rounded-full bg-foreground text-background font-semibold text-xs hover:opacity-90 disabled:opacity-50 flex items-center justify-center gap-1.5"
                   >
                     <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Add to Meal</span>
+                    <span>{t('scanner.addToMeal')}</span>
                   </button>
                 </div>
               </form>

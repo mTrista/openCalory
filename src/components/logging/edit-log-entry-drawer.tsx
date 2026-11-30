@@ -28,6 +28,7 @@ import {
 } from '@/lib/motion';
 import { ShakeOnError } from '@/components/motion/motion-primitives';
 import { useLoggerStore } from '@/stores/logger-store';
+import { useT } from '@/i18n/provider';
 import type {
   CustomRecipe,
   FoodItem,
@@ -252,6 +253,7 @@ function EditLogEntryContent({
   entry: FoodLogEntry;
   onClose: () => void;
 }) {
+  const t = useT();
   const showUndoToast = useLoggerStore((s) => s.showUndoToast);
 
   const [amount, setAmount] = useState<string>(() => String(entry.amount ?? 0));
@@ -607,7 +609,7 @@ function EditLogEntryContent({
       onClose();
     } catch (err) {
       console.error('Failed to update log entry:', err);
-      setErrorMessage('Unable to save changes offline. Please check storage and try again.');
+      setErrorMessage(t('editLog.saveFailed'));
     } finally {
       setIsSaving(false);
     }
@@ -631,7 +633,7 @@ function EditLogEntryContent({
     <motion.div
       role="dialog"
       aria-modal="true"
-      aria-label="Edit Log Entry"
+      aria-label={t('editLog.title')}
       data-testid="edit-log-entry-drawer"
       initial={isTestEnvironment() ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -668,7 +670,7 @@ function EditLogEntryContent({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close edit drawer"
+            aria-label={t('editLog.closeAria')}
             className="touch-target tactile-press p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub shrink-0"
           >
             <X className="w-5 h-5" aria-hidden="true" />
@@ -684,7 +686,7 @@ function EditLogEntryContent({
           <div className="bg-surface-sub border border-border rounded-2xl p-3.5 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <label htmlFor="edit-entry-amount" className="text-xs font-semibold text-foreground">
-                Portion Amount
+                {t('editLog.portionAmount')}
               </label>
               {activeServingOption && !isMetricMode && computedScaled.effectiveGrams !== undefined && (
                 <span className="text-[11px] text-muted-foreground tabular-nums">
@@ -696,7 +698,7 @@ function EditLogEntryContent({
             {servingOptions.length > 1 && (
               <div
                 role="group"
-                aria-label="Serving unit options"
+                aria-label={t('editLog.servingUnitOptions')}
                 className="flex flex-wrap items-center gap-1.5"
               >
                 {servingOptions.map((opt) => {
@@ -794,7 +796,7 @@ function EditLogEntryContent({
           {!directMacroEdit && (
             <div className="space-y-2">
               <div className="flex items-center justify-between px-1">
-                <span className="text-xs font-semibold text-foreground">Scaled Nutrition</span>
+                <span className="text-xs font-semibold text-foreground">{t('editLog.scaledNutrition')}</span>
                 <span className="text-xs font-bold text-[var(--macro-calories)] tabular-nums">
                   {previewNutrition.macros.calories} kcal
                 </span>
@@ -802,7 +804,7 @@ function EditLogEntryContent({
               <div className="grid grid-cols-4 gap-2 text-center">
                 <div className="bg-surface-sub border border-border rounded-xl p-2">
                   <span className="text-[10px] text-[var(--macro-protein)] font-semibold block">
-                    Protein
+                    {t('common.protein')}
                   </span>
                   <span className="text-xs font-semibold tabular-nums text-foreground">
                     {previewNutrition.macros.protein}g
@@ -810,7 +812,7 @@ function EditLogEntryContent({
                 </div>
                 <div className="bg-surface-sub border border-border rounded-xl p-2">
                   <span className="text-[10px] text-[var(--macro-carbs)] font-semibold block">
-                    Carbs
+                    {t('common.carbs')}
                   </span>
                   <span className="text-xs font-semibold tabular-nums text-foreground">
                     {previewNutrition.macros.carbs}g
@@ -818,7 +820,7 @@ function EditLogEntryContent({
                 </div>
                 <div className="bg-surface-sub border border-border rounded-xl p-2">
                   <span className="text-[10px] text-[var(--macro-fat)] font-semibold block">
-                    Fat
+                    {t('common.fat')}
                   </span>
                   <span className="text-xs font-semibold tabular-nums text-foreground">
                     {previewNutrition.macros.fat}g
@@ -826,7 +828,7 @@ function EditLogEntryContent({
                 </div>
                 <div className="bg-surface-sub border border-border rounded-xl p-2">
                   <span className="text-[10px] text-[var(--macro-fiber)] font-semibold block">
-                    Fiber
+                    {t('common.fiber')}
                   </span>
                   <span className="text-xs font-semibold tabular-nums text-foreground">
                     {previewNutrition.macros.fiber}g
@@ -844,7 +846,7 @@ function EditLogEntryContent({
             >
               <span className="flex items-center gap-2 text-xs font-semibold text-foreground">
                 <SlidersHorizontal className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
-                <span>Edit macros directly</span>
+                <span>{t('editLog.editMacros')}</span>
               </span>
               <span className="relative inline-flex items-center shrink-0">
                 <input
@@ -886,21 +888,21 @@ function EditLogEntryContent({
                       htmlFor="edit-entry-calories"
                       className="text-[11px] font-semibold text-[var(--macro-calories)]"
                     >
-                      Calories (kcal)
+                      {t('common.calories')} (kcal)
                     </label>
                     <button
                       type="button"
                       onClick={handleSyncToMacros}
-                      aria-label="Sync to macros"
+                      aria-label={t('editLog.syncToMacros')}
                       className="tactile-press inline-flex items-center gap-1 text-[10px] text-muted-foreground hover:text-foreground px-2.5 py-1 rounded-full bg-card border border-border"
                     >
                       <RefreshCw className="w-2.5 h-2.5" aria-hidden="true" />
-                      <span>Sync to macros</span>
+                      <span>{t('editLog.syncToMacros')}</span>
                     </button>
                   </div>
                   <input
                     id="edit-entry-calories"
-                    aria-label="Calories"
+                    aria-label={t('common.calories')}
                     type="number"
                     step="any"
                     min="0"
@@ -916,11 +918,11 @@ function EditLogEntryContent({
                       htmlFor="edit-entry-protein"
                       className="block text-[10px] font-semibold text-[var(--macro-protein)] mb-1"
                     >
-                      Protein (g)
+                      {t('common.protein')} (g)
                     </label>
                     <input
                       id="edit-entry-protein"
-                      aria-label="Protein"
+                      aria-label={t('common.protein')}
                       type="number"
                       step="any"
                       min="0"
@@ -934,11 +936,11 @@ function EditLogEntryContent({
                       htmlFor="edit-entry-carbs"
                       className="block text-[10px] font-semibold text-[var(--macro-carbs)] mb-1"
                     >
-                      Carbs (g)
+                      {t('common.carbs')} (g)
                     </label>
                     <input
                       id="edit-entry-carbs"
-                      aria-label="Carbs"
+                      aria-label={t('common.carbs')}
                       type="number"
                       step="any"
                       min="0"
@@ -952,11 +954,11 @@ function EditLogEntryContent({
                       htmlFor="edit-entry-fat"
                       className="block text-[10px] font-semibold text-[var(--macro-fat)] mb-1"
                     >
-                      Fat (g)
+                      {t('common.fat')} (g)
                     </label>
                     <input
                       id="edit-entry-fat"
-                      aria-label="Fat"
+                      aria-label={t('common.fat')}
                       type="number"
                       step="any"
                       min="0"
@@ -970,11 +972,11 @@ function EditLogEntryContent({
                       htmlFor="edit-entry-fiber"
                       className="block text-[10px] font-semibold text-[var(--macro-fiber)] mb-1"
                     >
-                      Fiber (g)
+                      {t('common.fiber')} (g)
                     </label>
                     <input
                       id="edit-entry-fiber"
-                      aria-label="Fiber"
+                      aria-label={t('common.fiber')}
                       type="number"
                       step="any"
                       min="0"
@@ -996,7 +998,7 @@ function EditLogEntryContent({
                 className="flex items-center gap-2 text-xs font-semibold text-foreground shrink-0"
               >
                 <Calendar className="w-3.5 h-3.5 text-[var(--macro-calories)]" aria-hidden="true" />
-                <span>Log Date</span>
+                <span>{t('editLog.logDate')}</span>
               </label>
               <input
                 id="edit-entry-date"
@@ -1014,15 +1016,15 @@ function EditLogEntryContent({
                 className="flex items-center gap-1.5 text-xs font-semibold text-foreground"
               >
                 <StickyNote className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
-                <span>Note (Optional)</span>
+                <span>{t('editLog.noteOptional')}</span>
               </label>
               <textarea
                 id="edit-entry-note"
-                aria-label="Note"
+                aria-label={t('editLog.noteOptional')}
                 rows={2}
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                placeholder="Add context (e.g. post-workout, air-fried, brand variant)..."
+                placeholder={t('editLog.notePlaceholder')}
                 className="w-full px-3 py-2 text-base sm:text-xs rounded-xl bg-card border border-border focus:outline-none focus:ring-2 focus:ring-ring text-foreground placeholder:text-muted-foreground/55 resize-none"
               />
             </div>
@@ -1047,7 +1049,7 @@ function EditLogEntryContent({
             className="tactile-press w-full py-2.5 px-4 rounded-full bg-foreground text-background font-semibold text-xs hover:opacity-90 disabled:opacity-50 flex items-center justify-center gap-1.5 shadow-xs"
           >
             <Check className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Save Changes</span>
+            <span>{t('editLog.saveChanges')}</span>
           </button>
         </form>
       </motion.div>

@@ -4,6 +4,7 @@ import React, { useId, useState } from 'react';
 import { KeyRound, Lock } from 'lucide-react';
 import { useLoggerStore } from '@/stores/logger-store';
 import { ShakeOnError } from '@/components/motion/motion-primitives';
+import { useT } from '@/i18n/provider';
 
 export interface SyncUnlockCardProps {
   onUnlocked?: () => void;
@@ -14,6 +15,7 @@ export function SyncUnlockCard({
   onUnlocked,
   compact = false,
 }: SyncUnlockCardProps) {
+  const t = useT();
   const inputId = useId();
   const [passphrase, setPassphrase] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -41,7 +43,7 @@ export function SyncUnlockCard({
       };
 
       if (!res.ok || data.authenticated === false) {
-        setError(data.error || 'Incorrect passphrase. Please try again.');
+        setError(data.error || t('auth.incorrect'));
         return;
       }
 
@@ -50,7 +52,7 @@ export function SyncUnlockCard({
       onUnlocked?.();
     } catch (err: unknown) {
       setError(
-        err instanceof Error ? err.message : 'Unable to verify passphrase.'
+        err instanceof Error ? err.message : t('auth.unableVerify')
       );
     } finally {
       setIsSubmitting(false);
@@ -77,17 +79,17 @@ export function SyncUnlockCard({
         </div>
         <div className="min-w-0 flex-1">
           <p className={compact ? 'text-xs font-semibold text-foreground' : 'text-sm font-bold text-foreground'}>
-            Cloud Sync &amp; AI Locked
+            {t('auth.lockedTitle')}
           </p>
           <p className="text-[11px] text-muted-foreground leading-relaxed">
-            Enter your server passphrase to unlock Turso sync and AI features. Local offline logging stays active.
+            {t('auth.lockedBody')}
           </p>
         </div>
       </div>
 
       <div className="flex flex-col sm:flex-row gap-2">
         <label htmlFor={inputId} className="sr-only">
-          Sync access passphrase
+          {t('auth.passphraseLabel')}
         </label>
         <div className="relative flex-1 min-w-0">
           <KeyRound
@@ -99,7 +101,7 @@ export function SyncUnlockCard({
             type="password"
             value={passphrase}
             onChange={(e) => setPassphrase(e.target.value)}
-            placeholder="Enter sync passphrase"
+            placeholder={t('auth.passphrasePlaceholder')}
             autoComplete="current-password"
             disabled={isSubmitting}
             className="w-full h-9 pl-8 pr-3 rounded-xl bg-card border border-border/60 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-border-focus"
@@ -110,7 +112,7 @@ export function SyncUnlockCard({
           disabled={isSubmitting || !passphrase.trim()}
           className="touch-target tactile-press h-9 px-4 rounded-full text-xs font-semibold bg-primary text-primary-foreground hover:opacity-90 disabled:opacity-50 shrink-0"
         >
-          {isSubmitting ? 'Unlocking...' : 'Unlock'}
+          {isSubmitting ? t('auth.unlocking') : t('auth.unlock')}
         </button>
       </div>
 

@@ -19,6 +19,7 @@ import {
 import { SyncUnlockCard } from '@/components/auth/sync-unlock-modal';
 import { useLoggerStore, getTodayIsoDate } from '@/stores/logger-store';
 import { triggerHaptic } from '@/lib/motion';
+import { useT } from '@/i18n/provider';
 import type {
   FoodItem,
   FoodLogEntry,
@@ -146,6 +147,7 @@ export function CustomFoodModal({
   onClose,
   onSaved,
 }: CustomFoodModalProps) {
+  const t = useT();
   const storeDate = useLoggerStore((s) => s.activeDate);
   const storeMealSlot = useLoggerStore((s) => s.activeMealSlot);
   const syncAuthLocked = useLoggerStore((s) => s.syncAuthLocked);
@@ -386,7 +388,7 @@ export function CustomFoodModal({
 
       if (res.status === 401) {
         useLoggerStore.getState().setSyncAuthLocked(true);
-        setOcrError('Sync & AI locked. Unlock below to scan nutrition labels.');
+        setOcrError(t('scanner.syncLocked'));
         return;
       }
 
@@ -510,7 +512,7 @@ export function CustomFoodModal({
       }
     } catch (err: unknown) {
       setOcrError(
-        err instanceof Error ? err.message : 'Failed to scan nutrition label.'
+        err instanceof Error ? err.message : t('barcode.failedOcr')
       );
     } finally {
       setIsOcrLoading(false);
@@ -727,7 +729,7 @@ export function CustomFoodModal({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={initialFood ? 'Edit Custom Food' : 'Create Custom Food'}
+      aria-label={initialFood ? t('recipeModal.editCustom') : t('recipeModal.createCustom')}
       className="modal-viewport-overlay z-50 flex flex-col justify-end sm:items-center sm:justify-center sm:p-6 bg-black/72 animate-backdrop-in"
       onClick={onClose}
     >
@@ -743,7 +745,7 @@ export function CustomFoodModal({
         <div className="flex items-center justify-between pb-3 border-b border-border">
           <div>
             <h2 className="text-sm font-semibold text-foreground">
-              {initialFood ? 'Edit Custom Food' : 'New Custom Food'}
+              {initialFood ? t('recipeModal.editCustom') : t('recipeModal.createCustom')}
             </h2>
             <p className="text-[11px] text-muted-foreground">
               {barcode.trim()
@@ -754,7 +756,7 @@ export function CustomFoodModal({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close custom food modal"
+            aria-label={t('common.close')}
             className="touch-target tactile-press p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub"
           >
             <X className="w-5 h-5" aria-hidden="true" />
@@ -768,7 +770,7 @@ export function CustomFoodModal({
             data-testid="ocr-file-input"
             type="file"
             accept="image/*"
-            aria-label="Upload nutrition label"
+            aria-label={t('recipeModal.uploadLabel')}
             className="hidden"
             onChange={handleOcrFile}
           />
@@ -833,11 +835,11 @@ export function CustomFoodModal({
               htmlFor="custom-food-name"
               className="text-xs font-semibold text-foreground"
             >
-              Food Name *
+              {t('recipeModal.foodName')} *
             </label>
             <input
               id="custom-food-name"
-              aria-label="Food Name"
+              aria-label={t('recipeModal.foodName')}
               type="text"
               required
               autoFocus
@@ -861,11 +863,11 @@ export function CustomFoodModal({
                 htmlFor="custom-food-brand"
                 className="text-xs font-semibold text-foreground"
               >
-                Brand
+                {t('barcode.brand')}
               </label>
               <input
                 id="custom-food-brand"
-                aria-label="Brand"
+                aria-label={t('barcode.brand')}
                 type="text"
                 value={brand}
                 onChange={(e) => setBrand(e.target.value)}
@@ -886,7 +888,7 @@ export function CustomFoodModal({
                 type="text"
                 value={barcode}
                 onChange={(e) => setBarcode(e.target.value)}
-                placeholder="Optional UPC / EAN..."
+                placeholder={t('recipeModal.optionalBarcode')}
                 className="w-full px-3 py-2 text-base sm:text-xs rounded-xl bg-surface-sub border border-border focus:border-border-focus focus:outline-none text-foreground placeholder:text-muted-foreground/50 font-mono"
               />
             </div>
@@ -895,7 +897,7 @@ export function CustomFoodModal({
           {/* Basis Toggle */}
           <div className="space-y-1">
             <span className="text-xs font-semibold text-foreground block">
-              Nutrition Basis
+              {t('recipeModal.nutritionBasis')}
             </span>
             <div className="grid grid-cols-2 gap-1.5 p-1 bg-surface-sub rounded-full border border-border/60">
               <button
@@ -908,7 +910,7 @@ export function CustomFoodModal({
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
-                Per Serving
+                {t('recipeModal.perServing')}
               </button>
               <button
                 type="button"
@@ -920,7 +922,7 @@ export function CustomFoodModal({
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
-                Per 100g
+                {t('recipeModal.per100g')}
               </button>
             </div>
           </div>
@@ -945,11 +947,11 @@ export function CustomFoodModal({
                   htmlFor="custom-food-serving-size"
                   className="text-xs font-semibold text-foreground"
                 >
-                  Serving Size *
+                  {t('recipeModal.servingSize')} *
                 </label>
                 <input
                   id="custom-food-serving-size"
-                  aria-label="Serving Size"
+                  aria-label={t('recipeModal.servingSize')}
                   type="number"
                   step="any"
                   min="0.001"
@@ -981,11 +983,11 @@ export function CustomFoodModal({
                   htmlFor="custom-food-serving-unit"
                   className="text-xs font-semibold text-foreground"
                 >
-                  Serving Unit *
+                  {t('recipeModal.servingUnit')} *
                 </label>
                 <input
                   id="custom-food-serving-unit"
-                  aria-label="Serving Unit"
+                  aria-label={t('recipeModal.servingUnit')}
                   type="text"
                   list="custom-food-unit-options"
                   value={servingUnit}
@@ -1039,11 +1041,11 @@ export function CustomFoodModal({
                   htmlFor="custom-food-serving-weight"
                   className="text-xs font-semibold text-foreground"
                 >
-                  Serving Weight ({basis === 'per100g' ? effectiveMetricUnit : 'g'})
+                  {t('recipeModal.servingWeight').replace(/\(g\)|（g）/, `(${basis === 'per100g' ? effectiveMetricUnit : 'g'})`)}
                 </label>
                 <input
                   id="custom-food-serving-weight"
-                  aria-label="Serving Weight (g)"
+                  aria-label={t('recipeModal.servingWeight')}
                   type="number"
                   step="any"
                   min="0"
@@ -1085,11 +1087,11 @@ export function CustomFoodModal({
                 htmlFor="custom-food-calories"
                 className="text-xs font-semibold text-foreground"
               >
-                Calories (kcal) *
+                {t('common.calories')} (kcal) *
               </label>
               <input
                 id="custom-food-calories"
-                aria-label="Calories"
+                aria-label={t('common.calories')}
                 type="number"
                 step="any"
                 min="0"
@@ -1105,11 +1107,11 @@ export function CustomFoodModal({
                 htmlFor="custom-food-protein"
                 className="text-xs font-semibold text-foreground"
               >
-                Protein (g) *
+                {t('common.protein')} (g) *
               </label>
               <input
                 id="custom-food-protein"
-                aria-label="Protein"
+                aria-label={t('common.protein')}
                 type="number"
                 step="any"
                 min="0"
@@ -1129,11 +1131,11 @@ export function CustomFoodModal({
                 htmlFor="custom-food-carbs"
                 className="text-xs font-semibold text-foreground"
               >
-                Carbs (g)
+                {t('common.carbs')} (g)
               </label>
               <input
                 id="custom-food-carbs"
-                aria-label="Carbs"
+                aria-label={t('common.carbs')}
                 type="number"
                 step="any"
                 min="0"
@@ -1148,11 +1150,11 @@ export function CustomFoodModal({
                 htmlFor="custom-food-fat"
                 className="text-xs font-semibold text-foreground"
               >
-                Fat (g)
+                {t('common.fat')} (g)
               </label>
               <input
                 id="custom-food-fat"
-                aria-label="Fat"
+                aria-label={t('common.fat')}
                 type="number"
                 step="any"
                 min="0"
@@ -1167,11 +1169,11 @@ export function CustomFoodModal({
                 htmlFor="custom-food-fiber"
                 className="text-xs font-semibold text-foreground"
               >
-                Fiber (g)
+                {t('common.fiber')} (g)
               </label>
               <input
                 id="custom-food-fiber"
-                aria-label="Fiber"
+                aria-label={t('common.fiber')}
                 type="number"
                 step="any"
                 min="0"
@@ -1295,7 +1297,7 @@ export function CustomFoodModal({
               onClick={() => setShowExtended((prev) => !prev)}
               className="tactile-press w-full py-1.5 flex items-center justify-between text-xs font-semibold text-muted-foreground hover:text-foreground"
             >
-              <span>Extended Nutrients (Sugar, Sat Fat, Caffeine, Alcohol)</span>
+              <span>{t('recipeModal.extendedNutrients')}</span>
               {showExtended ? (
                 <ChevronUp className="w-4 h-4" aria-hidden="true" />
               ) : (
@@ -1329,11 +1331,11 @@ export function CustomFoodModal({
                     htmlFor="custom-food-added-sugar"
                     className="text-[11px] font-medium text-foreground"
                   >
-                    Added Sugar (g)
+                    {t('recipeModal.addedSugar')} (g)
                   </label>
                   <input
                     id="custom-food-added-sugar"
-                    aria-label="Added Sugar"
+                    aria-label={t('recipeModal.addedSugar')}
                     type="number"
                     step="any"
                     min="0"
@@ -1348,11 +1350,11 @@ export function CustomFoodModal({
                     htmlFor="custom-food-saturated-fat"
                     className="text-[11px] font-medium text-foreground"
                   >
-                    Saturated Fat (g)
+                    {t('recipeModal.satFat')} (g)
                   </label>
                   <input
                     id="custom-food-saturated-fat"
-                    aria-label="Saturated Fat"
+                    aria-label={t('recipeModal.satFat')}
                     type="number"
                     step="any"
                     min="0"
@@ -1438,7 +1440,7 @@ export function CustomFoodModal({
               ) : (
                 <Save className="w-3.5 h-3.5" aria-hidden="true" />
               )}
-              <span>{logOnSave ? 'Save & Log' : 'Save Food'}</span>
+              <span>{logOnSave ? t('barcode.saveAndLog') : t('recipeModal.saveFood')}</span>
             </button>
           </div>
         </form>

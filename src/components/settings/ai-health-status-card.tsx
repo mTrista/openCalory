@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { Sparkles, RefreshCw, CheckCircle2, AlertTriangle, ShieldCheck } from 'lucide-react';
 import { useLoggerStore } from '@/stores/logger-store';
 import { SyncUnlockCard } from '@/components/auth/sync-unlock-modal';
+import { useT } from '@/i18n/provider';
 
 interface AiHealthStatus {
   configured: boolean;
@@ -13,6 +14,7 @@ interface AiHealthStatus {
 }
 
 export function AiHealthStatusCard() {
+  const t = useT();
   const [status, setStatus] = useState<AiHealthStatus | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [hasTested, setHasTested] = useState(false);
@@ -88,8 +90,8 @@ export function AiHealthStatusCard() {
             <Sparkles className="w-4 h-4" aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <h2 className="text-base font-bold text-foreground tracking-tight">AI Meal &amp; Label Scanning</h2>
-            <p className="text-xs text-muted-foreground">Optional server-hosted vision model</p>
+            <h2 className="text-base font-bold text-foreground tracking-tight">{t('settingsCards.aiTitle')}</h2>
+            <p className="text-xs text-muted-foreground">{t('settingsCards.aiSubtitle')}</p>
           </div>
         </div>
 
@@ -100,7 +102,7 @@ export function AiHealthStatusCard() {
           className="touch-target tactile-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-surface-sub text-foreground hover:bg-surface-elevated disabled:opacity-50 shrink-0"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} aria-hidden="true" />
-          <span>{isLoading ? 'Checking...' : 'Test AI Connection'}</span>
+          <span>{isLoading ? t('settingsCards.checking') : t('settingsCards.testAi')}</span>
         </button>
       </div>
 
@@ -119,7 +121,7 @@ export function AiHealthStatusCard() {
       {!(authLocked || syncAuthLocked) && status && (
         <div className="bg-surface-sub rounded-xl p-3 space-y-2 text-xs">
           <div className="flex items-center justify-between">
-            <span className="text-muted-foreground">Configured in Server:</span>
+            <span className="text-muted-foreground">{t('settingsCards.configuredInServer')}</span>
             {status.configured ? (
               <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--macro-carbs)]">
                 <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -128,7 +130,7 @@ export function AiHealthStatusCard() {
             ) : (
               <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--neutral-over)]">
                 <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Not configured</span>
+                <span>{t('settingsCards.notConfigured')}</span>
               </span>
             )}
           </div>
@@ -143,19 +145,19 @@ export function AiHealthStatusCard() {
           )}
 
           <div className="flex items-center justify-between">
-            <span className="text-muted-foreground">Endpoint Reachability:</span>
+            <span className="text-muted-foreground">{t('settingsCards.endpointReachability')}</span>
             {status.reachable ? (
               <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--macro-carbs)]">
                 <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Reachable</span>
+                <span>{t('settingsCards.reachable')}</span>
               </span>
             ) : hasTested ? (
               <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--neutral-over)]">
                 <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Unreachable</span>
+                <span>{t('settingsCards.unreachable')}</span>
               </span>
             ) : (
-              <span className="text-[11px] text-muted-foreground">Untested</span>
+              <span className="text-[11px] text-muted-foreground">{t('settingsCards.untested')}</span>
             )}
           </div>
 

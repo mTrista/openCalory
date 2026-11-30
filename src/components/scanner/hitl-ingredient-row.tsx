@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { Trash2, CheckCircle2, HelpCircle, RefreshCw } from 'lucide-react';
 import type { AiDraftItem } from '@/stores/logger-store';
 import { scaleNutrition } from '@/lib/nutrition/scaling';
+import { useT } from '@/i18n/provider';
 
 export interface HitlIngredientRowProps {
   item: AiDraftItem;
@@ -22,6 +23,7 @@ export const HitlIngredientRow = React.memo(function HitlIngredientRow({
   onDeleteItem,
   onOpenVerifySwap,
 }: HitlIngredientRowProps) {
+  const t = useT();
   // Baseline initial grams for non-compounding multiplier calculation
   const [tracking, setTracking] = useState({
     id: item.id,
@@ -88,7 +90,7 @@ export const HitlIngredientRow = React.memo(function HitlIngredientRow({
               title={`Verified against ${item.verifiedSource}`}
             >
               <CheckCircle2 className="w-3 h-3" aria-hidden="true" />
-              <span>Verified</span>
+              <span>{t('scanner.verified')}</span>
             </span>
           ) : (
             <span
@@ -96,7 +98,7 @@ export const HitlIngredientRow = React.memo(function HitlIngredientRow({
               title="Estimated by AI vision"
             >
               <HelpCircle className="w-3 h-3" aria-hidden="true" />
-              <span>AI Estimated</span>
+              <span>{t('scanner.aiEstimated')}</span>
             </span>
           )}
         </div>
@@ -108,13 +110,13 @@ export const HitlIngredientRow = React.memo(function HitlIngredientRow({
             className="macro-spring active:scale-95 px-2.5 py-1 text-[11px] font-medium rounded-full bg-surface-elevated border border-border text-foreground hover:bg-card flex items-center gap-1 shadow-xs"
           >
             <RefreshCw className="w-3 h-3 text-[var(--macro-calories)]" aria-hidden="true" />
-            <span>Verify / Swap</span>
+            <span>{t('scanner.verifySwapBtn')}</span>
           </button>
           <button
             type="button"
             onClick={() => onDeleteItem(item.id)}
             className="touch-target macro-spring active:scale-90 p-1.5 text-muted-foreground hover:text-foreground rounded-full hover:bg-surface-elevated"
-            aria-label={`Delete ${item.name}`}
+            aria-label={`${t('common.delete')} ${item.name}`}
           >
             <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
@@ -171,7 +173,7 @@ export const HitlIngredientRow = React.memo(function HitlIngredientRow({
 
       {/* Quick Multiplier Chips (Row-specific) */}
       <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-        <span className="text-[10px] text-muted-foreground font-medium mr-1">Scale:</span>
+        <span className="text-[10px] text-muted-foreground font-medium mr-1">{t('scanner.scale')}</span>
         {MULTIPLIERS.map((m) => {
           const targetGrams = Math.round((baselineGrams || 100) * m);
           const isSelected = item.grams === targetGrams;

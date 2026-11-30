@@ -17,8 +17,10 @@ import {
 } from '@/lib/db/cloud-sync';
 import { useLoggerStore } from '@/stores/logger-store';
 import { SyncUnlockCard } from '@/components/auth/sync-unlock-modal';
+import { useT } from '@/i18n/provider';
 
 export function CentralDbStatusCard() {
+  const t = useT();
   const [status, setStatus] = useState<CentralSyncResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isSyncing, setIsSyncing] = useState(false);
@@ -35,13 +37,13 @@ export function CentralDbStatusCard() {
       if (err instanceof SyncAuthError) {
         setError(null);
       } else {
-        const msg = err instanceof Error ? err.message : 'Central sync failed';
+        const msg = err instanceof Error ? err.message : t('settingsCards.syncFailed');
         setError(msg);
       }
     } finally {
       setIsSyncing(false);
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     if (!isCloudSyncEnabled()) return;
@@ -64,11 +66,11 @@ export function CentralDbStatusCard() {
 
   const modeDisplay = (() => {
     if (!status) return null;
-    if (status.mode === 'turso-cloud') return 'Turso Cloud (libSQL)';
+    if (status.mode === 'turso-cloud') return t('settingsCards.tursoCloud');
     if (status.mode === 'vercel-ephemeral') {
-      return 'Ephemeral (/tmp) â€” Set TURSO_DATABASE_URL';
+      return 'Ephemeral (/tmp) — Set TURSO_DATABASE_URL';
     }
-    return status.label || 'Local SQLite (opencalory.db)';
+    return status.label || t('settingsCards.localSqlite');
   })();
 
   return (
@@ -81,10 +83,10 @@ export function CentralDbStatusCard() {
           </div>
           <div className="min-w-0">
             <h2 className="text-base font-bold text-foreground tracking-tight">
-              Cloud Sync &amp; Storage
+              {t('settingsCards.cloudSyncTitle')}
             </h2>
             <p className="text-xs text-muted-foreground">
-              Optional cross-device sync &amp; instant offline storage
+              {t('settingsCards.cloudSyncSubtitle')}
             </p>
           </div>
         </div>
@@ -99,7 +101,7 @@ export function CentralDbStatusCard() {
             className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin' : ''}`}
             aria-hidden="true"
           />
-          <span>{isSyncing ? 'Syncing...' : 'Sync Now'}</span>
+          <span>{isSyncing ? t('settingsCards.syncing') : t('settingsCards.syncNow')}</span>
         </button>
       </div>
 
@@ -119,7 +121,7 @@ export function CentralDbStatusCard() {
           {status && (
             <>
               <div className="flex items-center justify-between gap-2">
-                <span className="text-muted-foreground">Storage Engine:</span>
+                <span className="text-muted-foreground">{t('settingsCards.storageEngine')}</span>
                 {status.configured ? (
                   <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--macro-carbs)] text-right">
                     <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />

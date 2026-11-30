@@ -10,10 +10,12 @@ import {
   isTestEnvironment,
   triggerHaptic,
 } from "@/lib/motion";
+import { useT } from "@/i18n/provider";
 
 const AUTO_DISMISS_MS = 5000;
 
 export function UndoToast() {
+  const t = useT();
   const pathname = usePathname() ?? "/";
   const undoToast = useLoggerStore((s) => s.undoToast);
   const dismissUndoToast = useLoggerStore((s) => s.dismissUndoToast);
@@ -112,7 +114,7 @@ export function UndoToast() {
   return (
     <div
       role="region"
-      aria-label="Notifications"
+      aria-label={t("undo.notifications")}
       className={`fixed inset-x-0 lg:left-[220px] z-50 flex justify-center px-4 pointer-events-none ${
         hasQuickSearchBar
           ? "bottom-[calc(8.75rem+env(safe-area-inset-bottom))] lg:bottom-6"
@@ -152,17 +154,17 @@ export function UndoToast() {
                 <button
                   type="button"
                   onClick={() => void handleUndo()}
-                  aria-label="Undo"
+                  aria-label={t("undo.undo")}
                   className="touch-target inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full liquid-pill-primary text-xs font-semibold"
                 >
                   <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Undo</span>
+                  <span>{t("undo.undo")}</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={dismissUndoToast}
-                  aria-label="Dismiss notification"
+                  aria-label={t("undo.dismiss")}
                   className="touch-target tactile-press p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub"
                 >
                   <X className="w-3.5 h-3.5" aria-hidden="true" />

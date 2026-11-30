@@ -206,7 +206,7 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
 
     // Add missing ingredient
     fireEvent.click(screen.getByRole('button', { name: /add missing ingredient/i }));
-    expect(screen.getByRole('dialog', { name: /verify or swap food|add ingredient/i })).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: /verify or swap food|add missing ingredient/i })).toBeInTheDocument();
 
     // Type manual ingredient if not searching, or select food
     const nameInput = screen.getByPlaceholderText(/ingredient name/i);

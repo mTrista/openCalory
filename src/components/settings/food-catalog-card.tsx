@@ -18,6 +18,7 @@ import {
   type CatalogSyncState,
 } from '@/lib/foods/client-catalog';
 import { parseFoodCsv, parseFoodJson } from '@/lib/foods/csv-food-parser';
+import { useT } from '@/i18n/provider';
 
 interface ImportFeedback {
   importedCount: number;
@@ -48,6 +49,7 @@ interface FoodCatalogCardProps {
 }
 
 export function FoodCatalogCard({ className }: FoodCatalogCardProps) {
+  const t = useT();
   const [catalogState, setCatalogState] = useState<CatalogSyncState>(() =>
     getCatalogSyncState()
   );
@@ -138,10 +140,10 @@ export function FoodCatalogCard({ className }: FoodCatalogCardProps) {
         </div>
         <div className="min-w-0">
           <h2 className="text-base font-bold text-foreground tracking-tight">
-            Food Database Catalog
+            {t('settingsCards.catalogTitle')}
           </h2>
           <p className="text-xs text-muted-foreground">
-            Offline SQLite FTS5 catalog, CSV/JSON food importer &amp; licenses
+            {t('settingsCards.catalogSubtitle')}
           </p>
         </div>
       </div>
@@ -153,14 +155,14 @@ export function FoodCatalogCard({ className }: FoodCatalogCardProps) {
           {catalogState.status === 'ready' && (
             <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--macro-carbs)] text-right">
               <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>Offline Ready (OPFS)</span>
+              <span>{t('settingsCards.offlineReady')}</span>
             </span>
           )}
           {catalogState.status === 'syncing' && (
             <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-foreground text-right">
               <RefreshCw className="w-3.5 h-3.5 animate-spin shrink-0" aria-hidden="true" />
               <span>
-                Syncing...
+                {t('settingsCards.syncing')}
                 {typeof catalogState.progressPct === 'number'
                   ? ` (${Math.round(catalogState.progressPct)}%)`
                   : ''}
@@ -170,7 +172,7 @@ export function FoodCatalogCard({ className }: FoodCatalogCardProps) {
           {catalogState.status === 'fallback' && (
             <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--neutral-over)] text-right">
               <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>Server Fallback</span>
+              <span>{t('settingsCards.serverFallback')}</span>
             </span>
           )}
           {catalogState.status === 'idle' && (
@@ -180,11 +182,11 @@ export function FoodCatalogCard({ className }: FoodCatalogCardProps) {
 
         <div className="grid grid-cols-2 gap-2 pt-1">
           <div className="bg-card rounded-lg px-2.5 py-1.5 text-center">
-            <div className="text-[10px] text-muted-foreground">Catalog Tier</div>
+            <div className="text-[10px] text-muted-foreground">{t('settingsCards.catalogTier')}</div>
             <div className="text-xs font-semibold text-foreground">{tierLabel}</div>
           </div>
           <div className="bg-card rounded-lg px-2.5 py-1.5 text-center">
-            <div className="text-[10px] text-muted-foreground">Indexed Foods</div>
+            <div className="text-[10px] text-muted-foreground">{t('settingsCards.indexedFoods')}</div>
             <div className="text-xs font-semibold tabular-nums text-foreground">
               {foodCountLabel}
             </div>
@@ -202,7 +204,7 @@ export function FoodCatalogCard({ className }: FoodCatalogCardProps) {
       <div className="bg-surface-sub rounded-xl p-3 space-y-2.5">
         <div className="space-y-0.5">
           <div className="text-xs font-semibold text-foreground">
-            Import Custom Foods (CSV / JSON)
+            {t('settingsCards.importCustom')}
           </div>
           <div className="text-[11px] text-muted-foreground leading-relaxed">
             Upload a <code className="font-mono text-[10px]">.csv</code> or{' '}
@@ -229,7 +231,7 @@ export function FoodCatalogCard({ className }: FoodCatalogCardProps) {
           className="touch-target tactile-press w-full bg-card hover:bg-surface-elevated border border-border/50 text-foreground font-semibold px-3.5 py-2 rounded-full text-xs flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
         >
           <Upload className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
-          <span>{isImporting ? 'Importing...' : 'Import CSV / JSON Food Table'}</span>
+          <span>{isImporting ? t('settingsCards.importing') : t('settingsCards.importCsv')}</span>
         </button>
 
         {feedback && (
@@ -250,7 +252,7 @@ export function FoodCatalogCard({ className }: FoodCatalogCardProps) {
               visibleErrors.length === 0 && (
                 <div className="p-2.5 rounded-xl flex items-center gap-2 text-xs bg-card text-muted-foreground">
                   <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>No foods found in file.</span>
+                  <span>{t('settingsCards.noFoodsInFile')}</span>
                 </div>
               )}
 
@@ -292,7 +294,7 @@ export function FoodCatalogCard({ className }: FoodCatalogCardProps) {
             className="w-3.5 h-3.5 text-[var(--macro-carbs)] shrink-0"
             aria-hidden="true"
           />
-          <span>Data Sources &amp; Licenses (ODbL-1.0)</span>
+          <span>{t('settingsCards.dataLicenses')}</span>
         </div>
         <p>
           Compiled <code className="font-mono text-[10px] text-foreground">food-catalog.db</code>{' '}

@@ -25,6 +25,7 @@ import {
 import { startBarcodeVideoScan } from '@/lib/scanner/barcode-decoder';
 import { useLoggerStore, getTodayIsoDate, formatHumanDate } from '@/stores/logger-store';
 import { CustomFoodModal } from '@/components/recipes/custom-food-modal';
+import { useT } from '@/i18n/provider';
 import { AddBarcodeProductModal } from './add-barcode-product-modal';
 import type { FoodItem, FoodLogEntry, FoodServingOption } from '@/types/nutrition';
 
@@ -59,6 +60,7 @@ function BarcodeScannerContent({
   mealSlot?: string;
   onClose: () => void;
 }) {
+  const t = useT();
   const storeDate = useLoggerStore((s) => s.activeDate);
   const storeMealSlot = useLoggerStore((s) => s.activeMealSlot);
 
@@ -280,7 +282,7 @@ function BarcodeScannerContent({
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Barcode Scanner"
+        aria-label={t('barcode.title')}
         data-testid="barcode-scanner-drawer"
         className="fixed inset-0 z-50 flex flex-col justify-end sm:items-center sm:justify-center sm:p-6 bg-black/72 animate-backdrop-in"
         onClick={onClose}
@@ -300,7 +302,7 @@ function BarcodeScannerContent({
                 <button
                   type="button"
                   onClick={handleResetScanner}
-                  aria-label="Back to camera scanner"
+                  aria-label={t('barcode.backCamera')}
                   className="touch-target macro-spring active:scale-90 p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub mr-0.5"
                 >
                   <ArrowLeft className="w-4 h-4" aria-hidden="true" />
@@ -314,7 +316,7 @@ function BarcodeScannerContent({
                 <h2 className="text-sm font-semibold text-foreground">
                   {lookupResult?.status === 'hit'
                     ? lookupResult.item.name
-                    : 'Scan Food Barcode'}
+                    : t('barcode.title')}
                 </h2>
                 <p className="text-[11px] text-muted-foreground">
                   Logging for {formatHumanDate(effectiveDate)}
@@ -324,7 +326,7 @@ function BarcodeScannerContent({
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close barcode scanner"
+              aria-label={t('barcode.closeAria')}
               className="touch-target macro-spring active:scale-90 p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub"
             >
               <X className="w-5 h-5" aria-hidden="true" />
@@ -338,7 +340,7 @@ function BarcodeScannerContent({
               <div className="flex items-center justify-between gap-2">
                 {lookupResult.item.brand ? (
                   <p className="text-xs text-muted-foreground">
-                    Brand:{' '}
+                    {t('barcode.brand')}:{' '}
                     <span className="text-foreground font-medium">
                       {lookupResult.item.brand}
                     </span>
@@ -355,7 +357,7 @@ function BarcodeScannerContent({
                     className="tactile-press inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-sub border border-border text-xs font-semibold text-foreground hover:bg-card"
                   >
                     <Edit className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Edit Product</span>
+                    <span>{t('barcode.editProduct')}</span>
                   </button>
                 )}
               </div>
@@ -364,7 +366,7 @@ function BarcodeScannerContent({
               <div className="bg-surface-sub border border-border rounded-2xl p-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold text-foreground">
-                    Portion Amount
+                    {t('barcode.portionAmount')}
                   </span>
                   <span className="text-[10px] text-muted-foreground font-mono tabular-nums">
                     {activeServingOption &&
@@ -380,7 +382,7 @@ function BarcodeScannerContent({
                 {servingOptions.length > 1 && (
                   <div
                     role="group"
-                    aria-label="Serving unit options"
+                    aria-label={t('barcode.servingUnitOptions')}
                     className="flex flex-wrap items-center gap-1.5"
                   >
                     {servingOptions.map((opt) => {
@@ -407,7 +409,7 @@ function BarcodeScannerContent({
                 <div className="flex items-center gap-2">
                   <div className="flex-1">
                     <input
-                      aria-label="Portion amount"
+                      aria-label={t('barcode.portionAmount')}
                       type="number"
                       step="any"
                       min="0"
@@ -418,7 +420,7 @@ function BarcodeScannerContent({
                   </div>
                   <div className="w-24">
                     <input
-                      aria-label="Portion unit"
+                      aria-label={t('barcode.portionUnit')}
                       type="text"
                       value={unit}
                       onChange={(e) => setUnit(e.target.value)}
@@ -509,7 +511,7 @@ function BarcodeScannerContent({
                 <div className="space-y-2">
                   <div className="flex items-center justify-between px-1">
                     <span className="text-xs font-semibold text-foreground">
-                      Scaled Nutrition
+                      {t('barcode.scaledNutrition')}
                     </span>
                     <span className="text-xs font-bold text-[var(--macro-calories)] tabular-nums">
                       {scaledNutrition.macros.calories} kcal
@@ -518,7 +520,7 @@ function BarcodeScannerContent({
                   <div className="grid grid-cols-4 gap-2 text-center">
                     <div className="bg-surface-sub border border-border rounded-xl p-2">
                       <span className="text-[10px] text-[var(--macro-protein)] font-semibold block">
-                        Protein
+                        {t('common.protein')}
                       </span>
                       <span className="text-xs font-semibold tabular-nums text-foreground">
                         {scaledNutrition.macros.protein}g
@@ -526,7 +528,7 @@ function BarcodeScannerContent({
                     </div>
                     <div className="bg-surface-sub border border-border rounded-xl p-2">
                       <span className="text-[10px] text-[var(--macro-carbs)] font-semibold block">
-                        Carbs
+                        {t('common.carbs')}
                       </span>
                       <span className="text-xs font-semibold tabular-nums text-foreground">
                         {scaledNutrition.macros.carbs}g
@@ -534,7 +536,7 @@ function BarcodeScannerContent({
                     </div>
                     <div className="bg-surface-sub border border-border rounded-xl p-2">
                       <span className="text-[10px] text-[var(--macro-fat)] font-semibold block">
-                        Fat
+                        {t('common.fat')}
                       </span>
                       <span className="text-xs font-semibold tabular-nums text-foreground">
                         {scaledNutrition.macros.fat}g
@@ -542,7 +544,7 @@ function BarcodeScannerContent({
                     </div>
                     <div className="bg-surface-sub border border-border rounded-xl p-2">
                       <span className="text-[10px] text-[var(--macro-fiber)] font-semibold block">
-                        Fiber
+                        {t('common.fiber')}
                       </span>
                       <span className="text-xs font-semibold tabular-nums text-foreground">
                         {scaledNutrition.macros.fiber}g
@@ -577,7 +579,7 @@ function BarcodeScannerContent({
                   ) : (
                     <Check className="w-3.5 h-3.5" aria-hidden="true" />
                   )}
-                  <span>Log Food</span>
+                  <span>{t('barcode.logFood')}</span>
                 </button>
               </div>
             </div>
@@ -589,7 +591,7 @@ function BarcodeScannerContent({
               </div>
               <div className="space-y-1">
                 <h3 className="text-sm font-semibold text-foreground">
-                  Network Offline
+                  {t('barcode.networkOffline')}
                 </h3>
                 <p className="text-xs text-muted-foreground max-w-xs">
                   Barcode{' '}
@@ -607,7 +609,7 @@ function BarcodeScannerContent({
                   className="macro-spring active:scale-95 w-full py-2.5 px-4 rounded-full bg-foreground text-background font-semibold text-xs hover:opacity-90 flex items-center justify-center gap-1.5"
                 >
                   <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Add Product Offline</span>
+                  <span>{t('barcode.addOffline')}</span>
                 </button>
                 <button
                   type="button"
@@ -643,7 +645,7 @@ function BarcodeScannerContent({
                   className="macro-spring active:scale-95 w-full py-2.5 px-4 rounded-full bg-foreground text-background font-semibold text-xs hover:opacity-90 flex items-center justify-center gap-1.5"
                 >
                   <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Add Product Details</span>
+                  <span>{t('barcode.addDetails')}</span>
                 </button>
                 <button
                   type="button"
@@ -701,7 +703,7 @@ function BarcodeScannerContent({
 
                     <div className="absolute bottom-2 inset-x-0 text-center pointer-events-none">
                       <span className="text-[10px] bg-black/60 backdrop-blur-sm text-foreground/80 px-2.5 py-1 rounded-full border border-white/10 font-medium">
-                        Point camera at a barcode
+                        {t('barcode.pointCamera')}
                       </span>
                     </div>
                   </>
@@ -721,14 +723,14 @@ function BarcodeScannerContent({
                   className="flex items-center gap-2"
                 >
                   <label htmlFor="manual-barcode-input" className="sr-only">
-                    Barcode
+                    {t('nav.barcode')}
                   </label>
                   <div className="flex-1">
                     <input
                       id="manual-barcode-input"
-                      aria-label="Barcode"
+                      aria-label={t('nav.barcode')}
                       type="text"
-                      placeholder="Enter barcode digits..."
+                      placeholder={t('barcode.enterDigits')}
                       value={manualBarcode}
                       onChange={(e) => setManualBarcode(e.target.value)}
                       className="w-full px-3 py-2 text-base sm:text-xs rounded-xl bg-surface-sub border border-border focus:outline-none focus:ring-2 focus:ring-ring text-foreground placeholder:text-muted-foreground/50 font-mono"
@@ -744,7 +746,7 @@ function BarcodeScannerContent({
                     ) : (
                       <Search className="w-3.5 h-3.5" />
                     )}
-                    <span>Look Up</span>
+                    <span>{t('barcode.lookUp')}</span>
                   </button>
                 </form>
               </div>
