@@ -7,6 +7,7 @@ import { SegmentedControl } from '@/components/ui/segmented-control';
 import { NutrientContributorsSheet } from './nutrient-contributors-sheet';
 import { triggerHaptic } from '@/lib/motion';
 import { useT } from '@/i18n/provider';
+import { translateMicroName } from '@/i18n/micro-names';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 
 export interface MicronutrientPanelProps {
@@ -28,11 +29,13 @@ type WindowMode = 'today' | '7d';
 
 function MicroRow({
   item,
+  displayName,
   onSelect,
   hidden = false,
   rdaProgressLabel,
 }: {
   item: MicroMetric;
+  displayName: string;
   onSelect: (metric: MicroMetric) => void;
   hidden?: boolean;
   rdaProgressLabel: string;
@@ -59,7 +62,7 @@ function MicroRow({
     >
       <div className="flex items-center justify-between text-xs gap-2">
         <span className="font-medium text-foreground truncate flex items-center gap-1">
-          <span className="truncate">{item.name}</span>
+          <span className="truncate">{displayName}</span>
           <ChevronRight
             className="w-3 h-3 text-muted-foreground/60 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity shrink-0"
             aria-hidden="true"
@@ -100,7 +103,7 @@ function MicroRow({
           className="macro-progress w-full h-1.5 block"
           max={100}
           value={safePercent}
-          aria-label={`${item.name} ${rdaProgressLabel}`}
+          aria-label={`${displayName} ${rdaProgressLabel}`}
           style={
             {
               '--progress-bar-fill': fillColor,
@@ -173,6 +176,8 @@ export function MicronutrientPanel({
     effectiveWindow === '7d' ? (weeklyLogs ?? todayLogs) : todayLogs;
 
   const rdaProgressLabel = t('dashboard.rdaProgress');
+  const microDisplayName = (item: MicroMetric) =>
+    translateMicroName(t, item.key, item.name);
 
   return (
     <section
@@ -247,6 +252,7 @@ export function MicronutrientPanel({
                 <MicroRow
                   key={item.key}
                   item={item}
+                  displayName={microDisplayName(item)}
                   onSelect={setSelectedMetric}
                   rdaProgressLabel={rdaProgressLabel}
                 />
@@ -270,6 +276,7 @@ export function MicronutrientPanel({
                     <MicroRow
                       key={item.key}
                       item={item}
+                      displayName={microDisplayName(item)}
                       onSelect={setSelectedMetric}
                       hidden={!isExpanded}
                       rdaProgressLabel={rdaProgressLabel}
@@ -309,7 +316,11 @@ export function MicronutrientPanel({
       <NutrientContributorsSheet
         open={Boolean(selectedMetric)}
         nutrientKey={selectedMetric?.key ?? ''}
-        nutrientLabel={selectedMetric?.name ?? ''}
+        nutrientLabel={
+          selectedMetric
+            ? microDisplayName(selectedMetric)
+            : ''
+        }
         unit={selectedMetric?.unit ?? ''}
         windowLabel={
           effectiveWindow === '7d' ? t('dashboard.last7Days') : t('common.today')

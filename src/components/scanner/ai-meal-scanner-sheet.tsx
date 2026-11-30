@@ -26,6 +26,7 @@ import { loadStaples } from '@/lib/foods/staples-search';
 import { SyncUnlockCard } from '@/components/auth/sync-unlock-modal';
 import { RecipeBuilderModal } from '@/components/recipes/recipe-builder-modal';
 import { useT } from '@/i18n/provider';
+import { translateMicroName } from '@/i18n/micro-names';
 import { HitlIngredientRow } from './hitl-ingredient-row';
 import { HitlVerificationSwapModal } from './hitl-verification-swap-modal';
 import type {
@@ -1400,7 +1401,9 @@ export function AiMealScannerSheet({
                         const val = Math.round((totalMicros[meta.key] ?? 0) * 10) / 10;
                         return (
                           <div key={meta.key} className="flex items-center justify-between gap-1">
-                            <span className="text-muted-foreground truncate">{meta.name}</span>
+                            <span className="text-muted-foreground truncate">
+                              {translateMicroName(t, meta.key, meta.name)}
+                            </span>
                             <span className="font-semibold text-foreground shrink-0">
                               {val}{meta.unit}
                             </span>
@@ -1411,7 +1414,9 @@ export function AiMealScannerSheet({
                         const val = Math.round((totalMicros[meta.key] ?? 0) * 10) / 10;
                         return (
                           <div key={meta.key} className="flex items-center justify-between gap-1">
-                            <span className="text-muted-foreground truncate">{meta.name}</span>
+                            <span className="text-muted-foreground truncate">
+                              {translateMicroName(t, meta.key, meta.name)}
+                            </span>
                             <span className="font-semibold text-foreground shrink-0">
                               {val}{meta.unit}
                             </span>

@@ -31,6 +31,7 @@ import {
 } from '@/lib/nutrition/daily-summary';
 import { triggerHaptic } from '@/lib/motion';
 import { useT } from '@/i18n/provider';
+import { translateMicroName } from '@/i18n/micro-names';
 import type {
   DailyMacroTargets,
   UserGoals,
@@ -1227,17 +1228,19 @@ export function GoalsCalculatorForm() {
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                {Object.values(RDA_MICRONUTRIENT_METADATA).map((meta) => (
+                {Object.values(RDA_MICRONUTRIENT_METADATA).map((meta) => {
+                  const label = translateMicroName(t, meta.key, meta.name);
+                  return (
                   <div key={meta.key}>
                     <label
                       htmlFor={`micro-target-${meta.key}`}
                       className="block text-[11px] font-medium text-muted-foreground mb-1"
                     >
-                      {meta.name} ({meta.unit})
+                      {label} ({meta.unit})
                     </label>
                     <input
                       id={`micro-target-${meta.key}`}
-                      aria-label={`${meta.name} (${meta.unit})`}
+                      aria-label={`${label} (${meta.unit})`}
                       type="number"
                       step="any"
                       min={0}
@@ -1248,7 +1251,8 @@ export function GoalsCalculatorForm() {
                       className="w-full h-9 px-2.5 text-xs tabular-nums rounded-xl bg-card border border-border/50 focus:outline-none focus:ring-1 focus:ring-ring text-foreground"
                     />
                   </div>
-                ))}
+                  );
+                })}
               </div>
 
               <div className="pt-2 border-t border-border/40 space-y-2">
@@ -1258,17 +1262,18 @@ export function GoalsCalculatorForm() {
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                   {EXTENDED_BOUND_KEYS.map((key) => {
                     const meta = EXTENDED_NUTRIENT_METADATA[key];
+                    const label = translateMicroName(t, meta.key, meta.name);
                     return (
                       <div key={key}>
                         <label
                           htmlFor={`micro-target-${key}`}
                           className="block text-[11px] font-medium text-muted-foreground mb-1"
                         >
-                          {meta.name} ({meta.unit})
+                          {label} ({meta.unit})
                         </label>
                         <input
                           id={`micro-target-${key}`}
-                          aria-label={`${meta.name} (${meta.unit})`}
+                          aria-label={`${label} (${meta.unit})`}
                           type="number"
                           step="any"
                           min={0}

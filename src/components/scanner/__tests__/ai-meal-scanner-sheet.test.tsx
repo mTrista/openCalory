@@ -806,7 +806,7 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
     const microsGrid = screen.getByTestId('hitl-micronutrients-grid');
     expect(microsGrid).toHaveTextContent('Sugar');
     expect(microsGrid).toHaveTextContent('Added Sugar');
-    expect(microsGrid).toHaveTextContent('Sat. Fat');
+    expect(microsGrid).toHaveTextContent('Saturated Fat');
     expect(microsGrid).toHaveTextContent('Cholesterol');
     expect(microsGrid).toHaveTextContent('373mg');
     expect(microsGrid).toHaveTextContent('Caffeine');

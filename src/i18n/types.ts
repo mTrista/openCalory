@@ -632,4 +632,24 @@ export type Messages = {
     undo: string;
     dismiss: string;
   };
+  micros: {
+    sodiumMg: string;
+    potassiumMg: string;
+    calciumMg: string;
+    ironMg: string;
+    magnesiumMg: string;
+    zincMg: string;
+    vitaminAMcg: string;
+    vitaminCMg: string;
+    vitaminDMcg: string;
+    vitaminB6Mg: string;
+    vitaminB12Mcg: string;
+    folateMcg: string;
+    sugarG: string;
+    addedSugarG: string;
+    saturatedFatG: string;
+    cholesterolMg: string;
+    caffeineMg: string;
+    alcoholG: string;
+  };
 };
