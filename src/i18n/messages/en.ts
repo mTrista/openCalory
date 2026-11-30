@@ -262,6 +262,18 @@ export const en: Messages = {
     intakeModeAria: "Intake chart display mode",
     weightHistory: "Weight History",
     noWeighIns: "No weigh-ins logged yet",
+    noWeighInsInRange:
+      "No weigh-ins in this range yet. Add one and your trend will appear here.",
+    noIntakeInRange:
+      "No logged days in this range yet. Your intake columns will appear once you log food.",
+    tdeeUnlockHint:
+      "A few more days of food logs and weigh-ins will unlock your observed TDEE. No rush.",
+    notEnoughTdeeHistory: "Not enough history to chart your TDEE yet.",
+    weighInsLogged: "{count} weigh-ins logged",
+    weighInLoggedOne: "1 weigh-in logged",
+    weightHistoryHint:
+      "Record periodic scale weights to smooth daily fluctuations and unlock adaptive TDEE tracking.",
+    removedWeighIn: "Removed weigh-in ({weight})",
     logFirstWeighIn: "Log First Weigh-In",
     addWeighIn: "Add Weigh-In",
     checkInAria: "Weekly Adaptive Check-In",

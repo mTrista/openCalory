@@ -61,7 +61,7 @@ export function WeightTrendChart({ points, unit, onLogFirst, className = '' }: W
         className={`flex-1 min-h-[156px] rounded-xl bg-surface-sub/40 border border-dashed border-border/60 p-5 flex flex-col items-center justify-center text-center gap-3 ${className}`}
       >
         <p className="text-sm text-muted-foreground max-w-xs">
-          No weigh-ins in this range yet. Add one and your trend will appear here.
+          {t('trends.noWeighInsInRange')}
         </p>
         {onLogFirst && (
           <button

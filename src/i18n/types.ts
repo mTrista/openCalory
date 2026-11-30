@@ -277,6 +277,14 @@ export type Messages = {
     intakeModeAria: string;
     weightHistory: string;
     noWeighIns: string;
+    noWeighInsInRange: string;
+    noIntakeInRange: string;
+    tdeeUnlockHint: string;
+    notEnoughTdeeHistory: string;
+    weighInsLogged: string;
+    weighInLoggedOne: string;
+    weightHistoryHint: string;
+    removedWeighIn: string;
     logFirstWeighIn: string;
     addWeighIn: string;
     checkInAria: string;

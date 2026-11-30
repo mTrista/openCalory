@@ -53,7 +53,9 @@ export function WeightHistoryList({
       await db.weightLogs.delete(entry.id);
       triggerHaptic(12);
       showUndoToast({
-        message: `Removed weigh-in (${formatWeight(entry.weightKg, unit)})`,
+        message: t('trends.removedWeighIn', {
+          weight: formatWeight(entry.weightKg, unit),
+        }),
         onUndo: async () => {
           await db.weightLogs.put(snapshot);
         },
@@ -79,7 +81,9 @@ export function WeightHistoryList({
               {t('trends.weightHistory')}
             </h2>
             <p className="text-xs text-muted-foreground tabular-nums">
-              {sortedEntries.length} {sortedEntries.length === 1 ? 'weigh-in' : 'weigh-ins'} logged
+              {sortedEntries.length === 1
+                ? t('trends.weighInLoggedOne')
+                : t('trends.weighInsLogged', { count: sortedEntries.length })}
             </p>
           </div>
         </div>
@@ -89,7 +93,7 @@ export function WeightHistoryList({
         <div className="rounded-xl bg-surface-sub/60 border border-border/40 p-6 text-center space-y-2.5">
           <p className="text-sm font-semibold text-foreground">{t('trends.noWeighIns')}</p>
           <p className="text-xs text-muted-foreground max-w-[34ch] mx-auto leading-relaxed">
-            Record periodic scale weights to smooth daily fluctuations and unlock adaptive TDEE tracking.
+            {t('trends.weightHistoryHint')}
           </p>
           <button
             type="button"

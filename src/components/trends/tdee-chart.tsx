@@ -76,7 +76,7 @@ export function TdeeChart({ result, className = '' }: TdeeChartProps) {
             {t('trends.calibratingTdee')}
           </h3>
           <p className="text-xs text-muted-foreground">
-            A few more days of food logs and weigh-ins will unlock your observed TDEE. No rush.
+            {t('trends.tdeeUnlockHint')}
           </p>
         </div>
         <ProgressRow
@@ -101,7 +101,7 @@ export function TdeeChart({ result, className = '' }: TdeeChartProps) {
   if (series.length === 0) {
     return (
       <p className={`text-sm text-muted-foreground ${className}`}>
-        Not enough history to chart your TDEE yet.
+        {t('trends.notEnoughTdeeHistory')}
       </p>
     );
   }

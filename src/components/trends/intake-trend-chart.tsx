@@ -3,6 +3,7 @@
 import { useMemo } from 'react';
 import type { ReactNode } from 'react';
 import type { RangeDay } from '@/lib/nutrition/analytics';
+import { useT } from '@/i18n/provider';
 import { VB_H, VB_W, formatInt, isFiniteNum, niceRange, scale, useScrub } from './chart-utils';
 
 export interface IntakeTrendChartProps {
@@ -23,6 +24,7 @@ function num(v: unknown): number {
 }
 
 export function IntakeTrendChart({ days, mode, className = '' }: IntakeTrendChartProps) {
+  const t = useT();
   const clean = useMemo(() => (days ?? []).filter((d) => d && typeof d.date === 'string'), [days]);
   const anyLogged = clean.some((d) => d.logged);
 
@@ -51,7 +53,7 @@ export function IntakeTrendChart({ days, mode, className = '' }: IntakeTrendChar
   if (!anyLogged) {
     return (
       <p className={`text-sm text-muted-foreground ${className}`}>
-        No logged days in this range yet. Your intake columns will appear once you log food.
+        {t('trends.noIntakeInRange')}
       </p>
     );
   }
