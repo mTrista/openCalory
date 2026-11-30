@@ -22,6 +22,7 @@ import { DEFAULT_RDA_MICROS } from "@/lib/nutrition/goals";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { triggerHaptic } from "@/lib/motion";
 import type { UserGoals } from "@/types/nutrition";
+import { useT } from "@/i18n/provider";
 
 type CsvExportKind = "food-logs" | "daily-summary" | "weight-logs";
 
@@ -61,47 +62,12 @@ interface CsvExportOption {
   build: () => Promise<string>;
 }
 
-const CSV_EXPORT_OPTIONS: CsvExportOption[] = [
-  {
-    kind: "food-logs",
-    label: "Food Logs CSV",
-    filenamePrefix: "opencalory-food-logs",
-    successMessage: "Food Logs CSV exported!",
-    build: async () => {
-      const logs = await db.foodLogs.toArray();
-      return buildFoodLogsCsv(logs);
-    },
-  },
-  {
-    kind: "daily-summary",
-    label: "Daily Summary CSV",
-    filenamePrefix: "opencalory-daily-summary",
-    successMessage: "Daily Summary CSV exported!",
-    build: async () => {
-      const [logs, goals] = await Promise.all([
-        db.foodLogs.toArray(),
-        db.userGoals.get("active"),
-      ]);
-      return buildDailySummaryCsv(logs, goals ?? FALLBACK_USER_GOALS);
-    },
-  },
-  {
-    kind: "weight-logs",
-    label: "Weigh-Ins CSV",
-    filenamePrefix: "opencalory-weigh-ins",
-    successMessage: "Weigh-Ins CSV exported!",
-    build: async () => {
-      const weights = await db.weightLogs.toArray();
-      return buildWeightLogsCsv(weights);
-    },
-  },
-];
-
 interface BackupPanelProps {
   className?: string;
 }
 
 export function BackupPanel({ className }: BackupPanelProps) {
+  const t = useT();
   const [importMode, setImportMode] = useState<"merge" | "replace">("merge");
   const [isExporting, setIsExporting] = useState(false);
   const [exportingCsvKind, setExportingCsvKind] = useState<CsvExportKind | null>(null);
@@ -117,6 +83,42 @@ export function BackupPanel({ className }: BackupPanelProps) {
   } | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const csvExportOptions: CsvExportOption[] = [
+    {
+      kind: "food-logs",
+      label: t("settingsBackup.csvFoodLogs"),
+      filenamePrefix: "opencalory-food-logs",
+      successMessage: t("settingsBackup.csvFoodLogsSuccess"),
+      build: async () => {
+        const logs = await db.foodLogs.toArray();
+        return buildFoodLogsCsv(logs);
+      },
+    },
+    {
+      kind: "daily-summary",
+      label: t("settingsBackup.csvDailySummary"),
+      filenamePrefix: "opencalory-daily-summary",
+      successMessage: t("settingsBackup.csvDailySummarySuccess"),
+      build: async () => {
+        const [logs, goals] = await Promise.all([
+          db.foodLogs.toArray(),
+          db.userGoals.get("active"),
+        ]);
+        return buildDailySummaryCsv(logs, goals ?? FALLBACK_USER_GOALS);
+      },
+    },
+    {
+      kind: "weight-logs",
+      label: t("settingsBackup.csvWeighIns"),
+      filenamePrefix: "opencalory-weigh-ins",
+      successMessage: t("settingsBackup.csvWeighInsSuccess"),
+      build: async () => {
+        const weights = await db.weightLogs.toArray();
+        return buildWeightLogsCsv(weights);
+      },
+    },
+  ];
 
   useEffect(() => {
     if (!pendingReplaceFile) return;
@@ -158,10 +160,12 @@ export function BackupPanel({ className }: BackupPanelProps) {
       );
 
       setStatusType("success");
-      setStatusMessage("Backup exported successfully!");
+      setStatusMessage(t("settingsBackup.exportSuccess"));
     } catch (err) {
       setStatusType("error");
-      setStatusMessage(err instanceof Error ? err.message : "Failed to export backup");
+      setStatusMessage(
+        err instanceof Error ? err.message : t("settingsBackup.exportFailed")
+      );
     } finally {
       setIsExporting(false);
     }
@@ -186,7 +190,9 @@ export function BackupPanel({ className }: BackupPanelProps) {
       setStatusMessage(option.successMessage);
     } catch (err) {
       setStatusType("error");
-      setStatusMessage(err instanceof Error ? err.message : "Failed to export CSV");
+      setStatusMessage(
+        err instanceof Error ? err.message : t("settingsBackup.csvFailed")
+      );
     } finally {
       setExportingCsvKind(null);
     }
@@ -203,26 +209,40 @@ export function BackupPanel({ className }: BackupPanelProps) {
 
       const counts = result.importedCounts;
       const parts = [
-        `${counts.foodLogs} log${counts.foodLogs === 1 ? "" : "s"}`,
-        `${counts.foodsCache} food${counts.foodsCache === 1 ? "" : "s"}`,
-        `${counts.customRecipes} recipe${counts.customRecipes === 1 ? "" : "s"}`,
-        `${counts.userGoals} goal${counts.userGoals === 1 ? "" : "s"}`,
+        counts.foodLogs === 1
+          ? t("settingsBackup.unitLog", { count: counts.foodLogs })
+          : t("settingsBackup.unitLogs", { count: counts.foodLogs }),
+        counts.foodsCache === 1
+          ? t("settingsBackup.unitFood", { count: counts.foodsCache })
+          : t("settingsBackup.unitFoods", { count: counts.foodsCache }),
+        counts.customRecipes === 1
+          ? t("settingsBackup.unitRecipe", { count: counts.customRecipes })
+          : t("settingsBackup.unitRecipes", { count: counts.customRecipes }),
+        counts.userGoals === 1
+          ? t("settingsBackup.unitGoal", { count: counts.userGoals })
+          : t("settingsBackup.unitGoals", { count: counts.userGoals }),
       ];
       if (typeof counts.weightLogs === "number") {
-        parts.push(`${counts.weightLogs} weigh-in${counts.weightLogs === 1 ? "" : "s"}`);
+        parts.push(
+          counts.weightLogs === 1
+            ? t("settingsBackup.unitWeighIn", { count: counts.weightLogs })
+            : t("settingsBackup.unitWeighIns", { count: counts.weightLogs })
+        );
       }
       if (typeof counts.pinnedFoods === "number") {
-        parts.push(`${counts.pinnedFoods} pinned`);
+        parts.push(t("settingsBackup.unitPinned", { count: counts.pinnedFoods }));
       }
 
       setStatusType("success");
-      const syncNote = result.syncPending
-        ? " (cloud replace queued until unlock/reconnect)"
-        : "";
-      setStatusMessage(`Imported: ${parts.join(", ")}${syncNote}`);
+      const syncNote = result.syncPending ? t("settingsBackup.syncPendingNote") : "";
+      setStatusMessage(
+        `${t("settingsBackup.importedPrefix")} ${parts.join(", ")}${syncNote}`
+      );
     } catch (err) {
       setStatusType("error");
-      setStatusMessage(err instanceof Error ? err.message : "Failed to import backup");
+      setStatusMessage(
+        err instanceof Error ? err.message : t("settingsBackup.importFailed")
+      );
     } finally {
       setIsImporting(false);
       if (fileInputRef.current) {
@@ -278,17 +298,21 @@ export function BackupPanel({ className }: BackupPanelProps) {
           <Database className="w-4 h-4" aria-hidden="true" />
         </div>
         <div className="min-w-0">
-          <h2 className="text-base font-bold text-foreground tracking-tight">Data Backup & Restore</h2>
-          <p className="text-xs text-muted-foreground">Versioned JSON backup, CSV exports & atomic import</p>
+          <h2 className="text-base font-bold text-foreground tracking-tight">
+            {t("settingsBackup.title")}
+          </h2>
+          <p className="text-xs text-muted-foreground">{t("settingsBackup.subtitle")}</p>
         </div>
       </div>
 
       {/* Export JSON Section */}
       <div className="bg-surface-sub rounded-xl p-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div className="space-y-0.5">
-          <div className="text-xs font-semibold text-foreground">Export Backup</div>
+          <div className="text-xs font-semibold text-foreground">
+            {t("settingsBackup.exportTitle")}
+          </div>
           <div className="text-[11px] text-muted-foreground">
-            Download a portable v2 snapshot of logs, foods, recipes, weigh-ins, pins, and goals
+            {t("settingsBackup.exportHint")}
           </div>
         </div>
         <button
@@ -298,20 +322,26 @@ export function BackupPanel({ className }: BackupPanelProps) {
           className="touch-target tactile-press w-full sm:w-auto justify-center bg-foreground text-background hover:opacity-90 font-semibold px-3.5 py-2 rounded-full text-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50 shrink-0 shadow-xs"
         >
           <Download className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>{isExporting ? "Exporting..." : "Export Backup"}</span>
+          <span>
+            {isExporting
+              ? t("settingsBackup.exporting")
+              : t("settingsBackup.exportButton")}
+          </span>
         </button>
       </div>
 
       {/* Export CSV Section */}
       <div className="bg-surface-sub rounded-xl p-3 space-y-2.5">
         <div className="space-y-0.5">
-          <div className="text-xs font-semibold text-foreground">Export CSV</div>
+          <div className="text-xs font-semibold text-foreground">
+            {t("settingsBackup.csvTitle")}
+          </div>
           <div className="text-[11px] text-muted-foreground">
-            Formula-safe spreadsheet downloads for food entries, daily summaries, and weigh-ins
+            {t("settingsBackup.csvHint")}
           </div>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          {CSV_EXPORT_OPTIONS.map((option) => {
+          {csvExportOptions.map((option) => {
             const isBusy = exportingCsvKind === option.kind;
             return (
               <button
@@ -322,7 +352,9 @@ export function BackupPanel({ className }: BackupPanelProps) {
                 className="touch-target tactile-press w-full bg-card hover:bg-surface-elevated border border-border/50 text-foreground font-semibold px-3 py-2 rounded-full text-xs flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 <FileSpreadsheet className="w-3.5 h-3.5 text-muted-foreground shrink-0" aria-hidden="true" />
-                <span className="truncate">{isBusy ? "Exporting..." : option.label}</span>
+                <span className="truncate">
+                  {isBusy ? t("settingsBackup.exporting") : option.label}
+                </span>
               </button>
             );
           })}
@@ -333,16 +365,18 @@ export function BackupPanel({ className }: BackupPanelProps) {
       <div className="bg-surface-sub rounded-xl p-3 space-y-3">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
           <div className="space-y-0.5">
-            <div className="text-xs font-semibold text-foreground">Import Backup</div>
+            <div className="text-xs font-semibold text-foreground">
+              {t("settingsBackup.importTitle")}
+            </div>
             <div className="text-[11px] text-muted-foreground">
-              Restore data from a valid <code className="font-mono text-[10px]">opencalory-backup.json</code> file
+              {t("settingsBackup.importHint")}
             </div>
           </div>
 
           {/* Mode Selector */}
           <SegmentedControl<"merge" | "replace">
             role="group"
-            ariaLabel="Backup import mode"
+            ariaLabel={t("settingsBackup.importModeAria")}
             value={importMode}
             onChange={(next) => {
               triggerHaptic(6);
@@ -351,10 +385,10 @@ export function BackupPanel({ className }: BackupPanelProps) {
             className="bg-card p-0.5 text-xs shrink-0"
             buttonClassName="px-3 py-1.5 text-[11px] cursor-pointer"
             options={[
-              { value: "merge", label: "Merge" },
+              { value: "merge", label: t("settingsBackup.merge") },
               {
                 value: "replace",
-                label: "Replace",
+                label: t("settingsBackup.replace"),
                 activeThumbClassName: "bg-[var(--neutral-over)]",
               },
             ]}
@@ -364,15 +398,13 @@ export function BackupPanel({ className }: BackupPanelProps) {
         {importMode === "replace" && (
           <div className="flex items-start gap-2 p-2.5 rounded-xl bg-card text-[var(--neutral-over)] text-[11px]">
             <ShieldAlert className="w-3.5 h-3.5 mt-0.5 shrink-0" aria-hidden="true" />
-            <div>
-              <strong className="text-foreground">Replace mode:</strong> Wipes all local nutrition logs, custom recipes, and user goals before restoring.
-            </div>
+            <div>{t("settingsBackup.replaceModeWarn")}</div>
           </div>
         )}
 
         {importMode === "merge" && (
           <div className="text-[11px] text-muted-foreground">
-            <strong className="text-foreground">Merge mode:</strong> Safely upserts logs and recipes by ID, and resolves user goals by updatedAt timestamp.
+            {t("settingsBackup.mergeModeHint")}
           </div>
         )}
 
@@ -392,7 +424,13 @@ export function BackupPanel({ className }: BackupPanelProps) {
           className="macro-spring active:scale-95 w-full bg-card hover:bg-surface-elevated text-foreground font-semibold px-3.5 py-2 rounded-full text-xs flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
         >
           <Upload className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
-          <span>{isImporting ? "Importing..." : `Select JSON File to ${importMode === "replace" ? "Replace" : "Merge"}`}</span>
+          <span>
+            {isImporting
+              ? t("settingsCards.importing")
+              : importMode === "replace"
+                ? t("settingsBackup.selectToReplace")
+                : t("settingsBackup.selectToMerge")}
+          </span>
         </button>
       </div>
 
@@ -418,7 +456,7 @@ export function BackupPanel({ className }: BackupPanelProps) {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Confirm replace backup import"
+          aria-label={t("settingsBackup.confirmAria")}
           data-testid="replace-confirm-modal"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/72 animate-backdrop-in"
           onClick={handleCancelReplace}
@@ -434,7 +472,7 @@ export function BackupPanel({ className }: BackupPanelProps) {
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-foreground">
-                    Replace all local data?
+                    {t("settingsBackup.confirmTitle")}
                   </h3>
                   <p className="text-[11px] text-muted-foreground truncate max-w-[240px]">
                     {pendingReplaceFile.name}
@@ -444,7 +482,7 @@ export function BackupPanel({ className }: BackupPanelProps) {
               <button
                 type="button"
                 onClick={handleCancelReplace}
-                aria-label="Cancel replace import"
+                aria-label={t("settingsBackup.cancelReplaceAria")}
                 className="touch-target tactile-press p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
@@ -452,25 +490,25 @@ export function BackupPanel({ className }: BackupPanelProps) {
             </div>
 
             <p className="text-xs text-muted-foreground leading-relaxed">
-              This will permanently wipe your current local records before restoring from the selected backup file.
+              {t("settingsBackup.confirmBody")}
             </p>
 
             {localRecordCounts && (
               <div className="grid grid-cols-2 gap-2 p-3 rounded-2xl bg-surface-sub border border-border/50 text-xs tabular-nums">
                 <div className="flex items-center justify-between">
-                  <span className="text-muted-foreground">Food logs</span>
+                  <span className="text-muted-foreground">{t("settingsBackup.foodLogs")}</span>
                   <strong className="text-foreground">{localRecordCounts.foodLogs.toLocaleString()}</strong>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-muted-foreground">Weigh-ins</span>
+                  <span className="text-muted-foreground">{t("settingsBackup.weighIns")}</span>
                   <strong className="text-foreground">{localRecordCounts.weightLogs.toLocaleString()}</strong>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-muted-foreground">Recipes</span>
+                  <span className="text-muted-foreground">{t("settingsBackup.recipes")}</span>
                   <strong className="text-foreground">{localRecordCounts.customRecipes.toLocaleString()}</strong>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-muted-foreground">Saved foods</span>
+                  <span className="text-muted-foreground">{t("settingsBackup.savedFoods")}</span>
                   <strong className="text-foreground">{localRecordCounts.foodsCache.toLocaleString()}</strong>
                 </div>
               </div>
@@ -482,14 +520,14 @@ export function BackupPanel({ className }: BackupPanelProps) {
                 onClick={handleCancelReplace}
                 className="touch-target tactile-press px-4 py-2 rounded-full bg-surface-sub border border-border text-xs font-semibold text-foreground hover:bg-surface-elevated"
               >
-                Cancel
+                {t("settingsBackup.cancel")}
               </button>
               <button
                 type="button"
                 onClick={() => void handleConfirmReplace()}
                 className="touch-target tactile-press px-4 py-2 rounded-full bg-foreground text-background text-xs font-semibold hover:opacity-90"
               >
-                Replace All Data
+                {t("settingsBackup.replaceAll")}
               </button>
             </div>
           </div>

@@ -68,8 +68,8 @@ export function FoodCatalogCard({ className }: FoodCatalogCardProps) {
   }, []);
 
   const tierLabel = (() => {
-    if (catalogState.tier === 'expanded') return 'Expanded';
-    if (catalogState.tier === 'core') return 'Core';
+    if (catalogState.tier === 'expanded') return t('settingsCards.tierExpanded');
+    if (catalogState.tier === 'core') return t('settingsCards.tierCore');
     return '—';
   })();
 
@@ -77,6 +77,25 @@ export function FoodCatalogCard({ className }: FoodCatalogCardProps) {
     typeof catalogState.foodCount === 'number'
       ? catalogState.foodCount.toLocaleString()
       : '—';
+
+  const localizeReason = (reason: string): string => {
+    if (
+      reason ===
+      'Offline worker initialization timed out; using fast server catalog.'
+    ) {
+      return t('settingsCards.catalogWorkerTimeout');
+    }
+    if (
+      reason ===
+      'OPFS (navigator.storage.getDirectory) is unavailable in this browser.'
+    ) {
+      return t('settingsCards.catalogOpfsUnavailable');
+    }
+    if (reason === 'Web Workers are unavailable in this environment.') {
+      return t('settingsCards.catalogWorkersUnavailable');
+    }
+    return reason;
+  };
 
   const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -109,7 +128,7 @@ export function FoodCatalogCard({ className }: FoodCatalogCardProps) {
         importedCount: 0,
         errors: [],
         fatalError:
-          err instanceof Error ? err.message : 'Failed to import food table',
+          err instanceof Error ? err.message : t('settingsCards.importFailed'),
       });
     } finally {
       setIsImporting(false);
@@ -151,7 +170,7 @@ export function FoodCatalogCard({ className }: FoodCatalogCardProps) {
       {/* Catalog Status */}
       <div className="bg-surface-sub rounded-xl p-3 space-y-2 text-xs">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-muted-foreground">Offline Status:</span>
+          <span className="text-muted-foreground">{t('settingsCards.offlineStatus')}</span>
           {catalogState.status === 'ready' && (
             <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--macro-carbs)] text-right">
               <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -176,7 +195,9 @@ export function FoodCatalogCard({ className }: FoodCatalogCardProps) {
             </span>
           )}
           {catalogState.status === 'idle' && (
-            <span className="text-[11px] text-muted-foreground">Initializing...</span>
+            <span className="text-[11px] text-muted-foreground">
+              {t('settingsCards.initializing')}
+            </span>
           )}
         </div>
 
@@ -195,7 +216,7 @@ export function FoodCatalogCard({ className }: FoodCatalogCardProps) {
 
         {catalogState.status === 'fallback' && catalogState.reason && (
           <div className="pt-1 text-[11px] text-[var(--neutral-over)] bg-card p-2.5 rounded-xl leading-relaxed">
-            {catalogState.reason}
+            {localizeReason(catalogState.reason)}
           </div>
         )}
       </div>
@@ -207,10 +228,13 @@ export function FoodCatalogCard({ className }: FoodCatalogCardProps) {
             {t('settingsCards.importCustom')}
           </div>
           <div className="text-[11px] text-muted-foreground leading-relaxed">
-            Upload a <code className="font-mono text-[10px]">.csv</code> or{' '}
-            <code className="font-mono text-[10px]">.json</code> food table
-            (required fields: <code className="font-mono text-[10px]">name, calories, protein, carbs, fat</code>)
-            to save directly into your local food cache.
+            {t('settingsCards.importHelpStart')}{' '}
+            <code className="font-mono text-[10px]">.csv</code>{' '}
+            {t('settingsCards.importHelpOr')}{' '}
+            <code className="font-mono text-[10px]">.json</code>{' '}
+            {t('settingsCards.importHelpFields')}{' '}
+            <code className="font-mono text-[10px]">name, calories, protein, carbs, fat</code>
+            {t('settingsCards.importHelpEnd')}
           </div>
         </div>
 
@@ -219,7 +243,7 @@ export function FoodCatalogCard({ className }: FoodCatalogCardProps) {
           type="file"
           accept=".csv,.json,text/csv,application/json"
           data-testid="food-catalog-file-input"
-          aria-label="Import food table CSV or JSON"
+          aria-label={t('settingsCards.importAria')}
           onChange={(e) => void handleFileSelect(e)}
           className="hidden"
         />
@@ -240,9 +264,9 @@ export function FoodCatalogCard({ className }: FoodCatalogCardProps) {
               <div className="p-2.5 rounded-xl flex items-center gap-2 text-xs bg-[var(--macro-carbs)]/15 text-[var(--macro-carbs)]">
                 <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>
-                  Imported {feedback.importedCount}{' '}
-                  {feedback.importedCount === 1 ? 'food' : 'foods'} into your local
-                  food cache.
+                  {feedback.importedCount === 1
+                    ? t('settingsCards.importedFood', { count: feedback.importedCount })
+                    : t('settingsCards.importedFoods', { count: feedback.importedCount })}
                 </span>
               </div>
             )}
@@ -268,9 +292,9 @@ export function FoodCatalogCard({ className }: FoodCatalogCardProps) {
                 <div className="flex items-center gap-1.5 font-semibold">
                   <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>
-                    {feedback.errors.length}{' '}
-                    {feedback.errors.length === 1 ? 'row skipped' : 'rows skipped'} due
-                    to validation errors:
+                    {feedback.errors.length === 1
+                      ? t('settingsCards.rowSkipped', { count: feedback.errors.length })
+                      : t('settingsCards.rowsSkipped', { count: feedback.errors.length })}
                   </span>
                 </div>
                 <ul className="list-disc pl-4 space-y-0.5 text-muted-foreground">
@@ -278,7 +302,7 @@ export function FoodCatalogCard({ className }: FoodCatalogCardProps) {
                     <li key={`${idx}-${err}`}>{err}</li>
                   ))}
                   {remainingErrors > 0 && (
-                    <li>and {remainingErrors} more validation error(s).</li>
+                    <li>{t('settingsCards.moreErrors', { count: remainingErrors })}</li>
                   )}
                 </ul>
               </div>
@@ -297,21 +321,14 @@ export function FoodCatalogCard({ className }: FoodCatalogCardProps) {
           <span>{t('settingsCards.dataLicenses')}</span>
         </div>
         <p>
-          Compiled <code className="font-mono text-[10px] text-foreground">food-catalog.db</code>{' '}
-          artifacts combine open nutrition databases including{' '}
-          <strong className="text-foreground">Open Food Facts</strong> (ODbL-1.0),{' '}
-          <strong className="text-foreground">OpenNutrition</strong> (ODbL-1.0),{' '}
-          <strong className="text-foreground">FoodRepo</strong> (CC BY 4.0), and open
-          national food composition tables (USDA FoodData Central, BLS 4.0, CNF, CoFID,
-          AUSNUT, MEXT, Ciqual, NEVO, Frida, Livsmedelsverket, TBCA/TACO, and Anuvaad
-          INDB).
+          {t('settingsCards.licenseCompiled')}{' '}
+          <code className="font-mono text-[10px] text-foreground">food-catalog.db</code>{' '}
+          {t('settingsCards.licenseSources')}
         </p>
         <p>
-          The compiled database artifact is distributed under{' '}
-          <strong className="text-foreground">ODbL-1.0</strong> while the application
-          source code retains its repository license (MIT). See{' '}
+          {t('settingsCards.licenseArtifact')}{' '}
           <code className="font-mono text-[10px] text-foreground">DATA_LICENSES.md</code>{' '}
-          for full dataset attributions.
+          {t('settingsCards.licenseSeeFile')}
         </p>
       </div>
     </section>
