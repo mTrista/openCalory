@@ -388,7 +388,7 @@ export function RecipePortionPickerModal({
               </span>
               <div className="text-base font-bold text-[var(--macro-calories)] tabular-nums mt-0.5">
                 {Math.round(liveScaled.calories)}{' '}
-                <span className="text-xs font-normal text-muted-foreground">kcal</span>
+                <span className="text-xs font-normal text-muted-foreground">{t('common.kcal')}</span>
               </div>
             </div>
             <div className="flex gap-2.5 text-right text-xs tabular-nums">

@@ -91,7 +91,7 @@ export function HabitsAnalyticsGrid({
     1
   );
 
-  // Compute distinct 7-day rolling averages (over logged days) so 7-day cards never echo today's 0 kcal
+  // Compute distinct 7-day rolling averages (over logged days) so 7-day cards never echo today's 0 {t('common.kcal')}
   const loggedWeeklyDays = weeklyDays.filter(
     (d) => d.calories > 0 || d.protein > 0 || d.fat > 0 || d.carbs > 0
   );
@@ -177,7 +177,7 @@ export function HabitsAnalyticsGrid({
             <div className="flex items-center justify-between gap-1">
               <span className="text-sm sm:text-base font-bold tabular-nums text-foreground whitespace-nowrap">
                 <AnimatedNumber value={summary.calories.consumed} />{' '}
-                <span className="text-xs font-normal text-muted-foreground">kcal</span>
+                <span className="text-xs font-normal text-muted-foreground">{t('common.kcal')}</span>
               </span>
               <ChevronRight
                 className="w-4 h-4 text-muted-foreground group-hover:text-foreground group-hover:translate-x-1 transition-all duration-200 shrink-0"
@@ -212,8 +212,8 @@ export function HabitsAnalyticsGrid({
                     key={day.date}
                     type="button"
                     onClick={() => onSelectDate?.(day.date)}
-                    title={`${day.date}: ${Math.round(day.calories)} kcal`}
-                    aria-label={`${t('dashboard.viewDay')} ${day.date} (${Math.round(day.calories)} kcal)`}
+                    title={`${day.date}: ${Math.round(day.calories)} ${t('common.kcal')}`}
+                    aria-label={`${t('dashboard.viewDay')} ${day.date} (${Math.round(day.calories)} ${t('common.kcal')})`}
                     className={`h-full flex items-end justify-center group rounded-md px-0.5 py-0.5 transition-colors ${
                       day.isSelected
                         ? 'bg-surface-sub/70 ring-1 ring-foreground/30'
@@ -321,7 +321,7 @@ export function HabitsAnalyticsGrid({
                 const intensity = resolveDotIntensity(dot, calTarget);
                 const status = dotStatusLabel(intensity, dotLabels);
                 const kcalText =
-                  dot.calories !== undefined ? `, ${Math.round(dot.calories)} kcal` : '';
+                  dot.calories !== undefined ? `, ${Math.round(dot.calories)} ${t('common.kcal')}` : '';
                 return (
                   <button
                     key={dot.date}
@@ -389,7 +389,7 @@ export function HabitsAnalyticsGrid({
                         ? `-${Math.abs(weeklyBankDelta).toLocaleString()}`
                         : '0'}
                     <span className="text-[10px] font-medium text-muted-foreground ml-0.5">
-                      kcal
+                      {t('common.kcal')}
                     </span>
                   </div>
                 </div>
@@ -493,7 +493,7 @@ export function HabitsAnalyticsGrid({
             <div className="flex items-center justify-between gap-2 pt-2 border-t border-border/50 text-xs tabular-nums">
               <span className="font-semibold text-foreground truncate">
                 {loggedWeeklyCount > 0
-                  ? `${avg7dCalories.toLocaleString()} kcal`
+                  ? `${avg7dCalories.toLocaleString()} ${t('common.kcal')}`
                   : t('dashboard.logMealsToTrack')}
               </span>
               <span className="text-[11px] text-muted-foreground shrink-0">

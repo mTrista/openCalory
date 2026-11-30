@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import { useT } from '@/i18n/provider';
 import { ChefHat, Globe, Pin, Plus } from 'lucide-react';
 import type { SearchableEntry } from '@/lib/foods/search-history';
 import {
@@ -30,6 +31,7 @@ export const FoodSearchRow = React.memo(function FoodSearchRow({
   onTogglePin,
   onQuickLog,
 }: FoodSearchRowProps) {
+  const t = useT();
   const isRecipe = entry.kind === 'recipe';
   const itemName = isRecipe ? entry.recipe.name : entry.food.name;
   const itemBrand = isRecipe ? undefined : entry.food.brand;
@@ -97,7 +99,7 @@ export const FoodSearchRow = React.memo(function FoodSearchRow({
         )}
         <div className="flex items-center flex-wrap gap-x-2 gap-y-0.5 mt-1 text-[11px] text-muted-foreground tabular-nums">
           <span className="text-[var(--macro-calories)] font-semibold">
-            {nutrients.calories} kcal
+            {nutrients.calories} {t('common.kcal')}
           </span>
           <span>&bull;</span>
           <span className="text-[var(--macro-protein)]">

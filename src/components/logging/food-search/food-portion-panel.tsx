@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import { useT } from '@/i18n/provider';
 import { Check, Layers, Loader2 } from 'lucide-react';
 import { formatPortionUnit, type scaleFoodByOption } from '@/lib/nutrition/scaling';
 import type { FoodItem, FoodServingOption } from '@/types/nutrition';
@@ -43,6 +44,7 @@ export const FoodPortionPanel = React.memo(function FoodPortionPanel({
   onStageAndAddAnother,
   onLogFood,
 }: FoodPortionPanelProps) {
+  const t = useT();
   const metricUnit =
     activeServingOption?.unit === 'ml' || selectedFood.basis === 'per100ml'
       ? 'ml'
@@ -182,7 +184,7 @@ export const FoodPortionPanel = React.memo(function FoodPortionPanel({
               Scaled Nutrition
             </span>
             <span className="text-xs font-bold text-[var(--macro-calories)] tabular-nums">
-              {scaledNutrition.macros.calories} kcal
+              {scaledNutrition.macros.calories} {t('common.kcal')}
             </span>
           </div>
           <div className="grid grid-cols-4 gap-2 text-center">

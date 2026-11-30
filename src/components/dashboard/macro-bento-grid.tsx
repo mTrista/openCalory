@@ -229,7 +229,7 @@ export function MacroBentoGrid({
               <svg
                 viewBox={`0 0 ${size} ${size}`}
                 className="w-full h-full overflow-visible"
-                aria-label={`Calorie intake ${calories.consumed} of ${calories.target} kcal`}
+                aria-label={`Calorie intake ${calories.consumed} of ${calories.target} ${t('common.kcal')}`}
               >
                 {/* Matte Track */}
                 <circle
@@ -446,7 +446,7 @@ export function MacroBentoGrid({
                     : calories.overTarget
                     ? `+${calories.delta.toLocaleString()}`
                     : calories.remaining.toLocaleString()}{' '}
-                  <span className="text-[11px] font-normal text-muted-foreground">kcal</span>
+                  <span className="text-[11px] font-normal text-muted-foreground">{t('common.kcal')}</span>
                 </div>
                 <div className="text-[11px] text-muted-foreground">
                   of {calories.target.toLocaleString()}

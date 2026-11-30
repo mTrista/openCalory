@@ -107,7 +107,7 @@ export function TdeeChart({ result, className = '' }: TdeeChartProps) {
   }
 
   const last = series[series.length - 1];
-  const summary = `Observed TDEE trend, ${series.length} point${series.length === 1 ? '' : 's'}. Latest ${formatInt(last.observedTdee)} kcal${mifflin !== null ? `; formula estimate ${formatInt(mifflin)} kcal` : ''}.`;
+  const summary = `Observed TDEE trend, ${series.length} point${series.length === 1 ? '' : 's'}. Latest ${formatInt(last.observedTdee)} ${t('common.kcal')}${mifflin !== null ? `; formula estimate ${formatInt(mifflin)} ${t('common.kcal')}` : ''}.`;
   const pts: Array<[number, number]> = series.map((p, i) => [geo.xs[i], geo.yAt(p.observedTdee)]);
   const a = scrub.active !== null ? series[scrub.active] : null;
   const ticks = [geo.y0, (geo.y0 + geo.y1) / 2, geo.y1];
@@ -190,7 +190,7 @@ export function TdeeChart({ result, className = '' }: TdeeChartProps) {
       </div>
       {a && (
         <div data-testid="scrub-readout" className="mt-1 text-xs tabular-nums text-foreground" aria-live="polite">
-          {a.date} · observed {formatInt(a.observedTdee)} kcal · avg intake {formatInt(a.avgCalories)} kcal
+          {a.date} · observed {formatInt(a.observedTdee)} {t('common.kcal')} · avg intake {formatInt(a.avgCalories)} {t('common.kcal')}
         </div>
       )}
       <div

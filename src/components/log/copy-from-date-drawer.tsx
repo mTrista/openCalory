@@ -251,7 +251,7 @@ function CopyFromDateContent({
                 <strong className="text-foreground">{selectedEntries.length}</strong> of{' '}
                 {entries.length} selected Â·{' '}
                 <strong className="text-[var(--macro-calories)]">
-                  {selectedCalories.toLocaleString()} kcal
+                  {selectedCalories.toLocaleString()} {t('common.kcal')}
                 </strong>
               </span>
 
@@ -313,7 +313,7 @@ function CopyFromDateContent({
                           className="text-xs font-bold"
                           style={{ color: 'var(--macro-calories)' }}
                         >
-                          {Math.round(snap?.calories ?? 0)} kcal
+                          {Math.round(snap?.calories ?? 0)} {t('common.kcal')}
                         </div>
                         <div className="text-[10px] text-muted-foreground">
                           <span className="text-[var(--macro-protein)]">

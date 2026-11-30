@@ -316,7 +316,7 @@ export default function TrendsPage() {
                     value={analytics.weeklyNetBalance}
                     format={formatSignedKcal}
                   />{' '}
-                  <span className="text-xs font-normal text-muted-foreground">kcal</span>
+                  <span className="text-xs font-normal text-muted-foreground">{t('common.kcal')}</span>
                 </div>
                 <span className="lg:hidden text-[11px] text-muted-foreground tabular-nums">
                   {analytics.weeklyNetBalance > 0
@@ -343,7 +343,7 @@ export default function TrendsPage() {
                   value={analytics.avgCalories}
                   format={formatInt}
                 />{' '}
-                <span className="text-xs font-normal text-muted-foreground">kcal</span>
+                <span className="text-xs font-normal text-muted-foreground">{t('common.kcal')}</span>
               </div>
               <div className="text-[11px] text-muted-foreground tabular-nums truncate">
                 {t('trends.targetKcal', {
@@ -538,7 +538,7 @@ export default function TrendsPage() {
                 <div className="text-right tabular-nums shrink-0">
                   <div className="text-sm font-bold text-foreground">
                     {formatInt(adaptive.observedTdee)}{' '}
-                    <span className="text-[11px] font-normal text-muted-foreground">kcal</span>
+                    <span className="text-[11px] font-normal text-muted-foreground">{t('common.kcal')}</span>
                   </div>
                   <div className="text-[11px] text-muted-foreground">
                     {t('trends.observed')}

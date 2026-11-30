@@ -376,7 +376,7 @@ export function MealSlotsView() {
               <div className="text-2xl sm:text-3xl font-bold tabular-nums text-foreground mt-0.5">
                 {Math.round(totalCalories).toLocaleString()}{' '}
                 <span className="text-xs font-normal text-muted-foreground">
-                  / {activeGoals.dailyCalories.toLocaleString()} kcal
+                  / {activeGoals.dailyCalories.toLocaleString()} {t('common.kcal')}
                 </span>
               </div>
             </div>
@@ -665,7 +665,7 @@ export function MealSlotsView() {
                           className="text-sm font-bold"
                           style={{ color: 'var(--macro-calories)' }}
                         >
-                          {Math.round(entry.nutritionSnapshot?.calories || 0)} kcal
+                          {Math.round(entry.nutritionSnapshot?.calories || 0)} {t('common.kcal')}
                         </div>
                         <div className="text-[11px] text-muted-foreground">
                           <span className="text-[var(--macro-protein)]">
@@ -857,7 +857,7 @@ export function MealSlotsView() {
               <span className="font-semibold text-foreground tabular-nums">
                 {activeSelectedEntries.length} selected Â·{' '}
                 <span className="text-[var(--macro-calories)]">
-                  {Math.round(selectedTotalCalories).toLocaleString()} kcal
+                  {Math.round(selectedTotalCalories).toLocaleString()} {t('common.kcal')}
                 </span>
               </span>
               <button

@@ -20,11 +20,11 @@ export interface WeeklyCheckInCardProps {
   className?: string;
 }
 
-function formatSignedDelta(delta: number): string {
+function formatSignedDelta(delta: number, kcalUnit: string): string {
   const rounded = Math.round(delta);
-  if (rounded > 0) return `+${rounded} kcal`;
-  if (rounded < 0) return `${rounded} kcal`;
-  return '0 kcal';
+  if (rounded > 0) return `+${rounded} ${kcalUnit}`;
+  if (rounded < 0) return `${rounded} ${kcalUnit}`;
+  return `0 ${kcalUnit}`;
 }
 
 function formatWeeklyRate(rateKg: number, unit: 'kg' | 'lb'): string {
@@ -110,7 +110,7 @@ export function WeeklyCheckInCard({
                 {t('trends.checkInReady')}
               </h2>
               <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums bg-surface-sub border border-border/50 text-foreground">
-                {formatSignedDelta(proposal.deltaCalories)}
+                {formatSignedDelta(proposal.deltaCalories, t('common.kcal'))}
               </span>
             </div>
             <p className="text-xs text-muted-foreground mt-0.5">
@@ -149,7 +149,7 @@ export function WeeklyCheckInCard({
           </div>
           <div className="text-lg font-bold tabular-nums text-foreground mt-0.5">
             {formatInt(proposal.observedTdee)}{' '}
-            <span className="text-xs font-normal text-muted-foreground">kcal</span>
+            <span className="text-xs font-normal text-muted-foreground">{t('common.kcal')}</span>
           </div>
         </div>
 
@@ -174,7 +174,7 @@ export function WeeklyCheckInCard({
             <span style={{ color: 'var(--macro-calories)' }}>
               {formatInt(proposal.proposedCalories)}
             </span>
-            <span className="text-xs font-normal text-muted-foreground">kcal</span>
+            <span className="text-xs font-normal text-muted-foreground">{t('common.kcal')}</span>
           </div>
         </div>
       </div>

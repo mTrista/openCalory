@@ -523,7 +523,7 @@ export function GoalsCalculatorForm() {
               className="w-3.5 h-3.5 text-[var(--macro-calories)]"
               aria-hidden="true"
             />
-            {effectiveTargets.calories.toLocaleString()} kcal
+            {effectiveTargets.calories.toLocaleString()} {t('common.kcal')}
           </span>
         </div>
 
@@ -847,7 +847,7 @@ export function GoalsCalculatorForm() {
               <div className="text-xs text-muted-foreground tabular-nums">
                 <span>{t('goals.formulaEstimate')} </span>
                 <strong className="text-foreground">
-                  {calculatedTargets.dailyCalories.toLocaleString()} kcal
+                  {calculatedTargets.dailyCalories.toLocaleString()} {t('common.kcal')}
                 </strong>{' '}
                 <span>
                   {t('goals.formulaMacros', {
@@ -992,7 +992,7 @@ export function GoalsCalculatorForm() {
             <div className="flex items-center justify-between px-3.5 py-2 rounded-xl bg-surface-sub/60 text-xs text-muted-foreground tabular-nums">
               <span>{t('goals.macroEnergySum')}</span>
               <span className="font-semibold text-foreground">
-                {macroEnergySum.toLocaleString()} kcal
+                {macroEnergySum.toLocaleString()} {t('common.kcal')}
                 {macroEnergySum !== effectiveTargets.calories && (
                   <span className="text-[var(--neutral-over)] font-normal ml-1.5">
                     {t('goals.vsTarget', {
@@ -1085,7 +1085,7 @@ export function GoalsCalculatorForm() {
                 </span>
                 <div className="flex flex-wrap items-center gap-2.5 font-semibold">
                   <span className="text-[var(--macro-calories)]">
-                    {weeklyAverage.calories.toLocaleString()} kcal
+                    {weeklyAverage.calories.toLocaleString()} {t('common.kcal')}
                   </span>
                   <span className="text-[var(--macro-protein)]">
                     {weeklyAverage.proteinG}P

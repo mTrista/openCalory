@@ -380,7 +380,7 @@ export function HitlVerificationSwapModal({
                     )}
                     <p className="text-[11px] text-muted-foreground/80 mt-1 tabular-nums">
                       <span className="text-[var(--macro-calories)] font-semibold">
-                        {Math.round(food.nutrientsPerBasis.calories)} kcal
+                        {Math.round(food.nutrientsPerBasis.calories)} {t('common.kcal')}
                       </span>{' '}
                       &bull;{' '}
                       <span className="text-[var(--macro-protein)]">{food.nutrientsPerBasis.protein}g P</span>{' '}

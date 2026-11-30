@@ -344,7 +344,7 @@ export function CustomFoodModal({
     parsedPreviewWeight > 0 &&
     Number.isFinite(parsedPreviewCal) &&
     parsedPreviewCal >= 0
-      ? `1 ${servingUnit.trim()} (${round2(parsedPreviewWeight / parsedPreviewSize)}${effectiveMetricUnit}) = ${round2((parsedPreviewCal * (parsedPreviewWeight / parsedPreviewSize)) / 100)} kcal`
+      ? `1 ${servingUnit.trim()} (${round2(parsedPreviewWeight / parsedPreviewSize)}${effectiveMetricUnit}) = ${round2((parsedPreviewCal * (parsedPreviewWeight / parsedPreviewSize)) / 100)} ${t('common.kcal')}`
       : null;
 
   const handleBasisChange = (nextBasis: 'perServing' | 'per100g') => {
@@ -1087,7 +1087,7 @@ export function CustomFoodModal({
                 htmlFor="custom-food-calories"
                 className="text-xs font-semibold text-foreground"
               >
-                {t('common.calories')} (kcal) *
+                {t('common.calories')} ({t('common.kcal')}) *
               </label>
               <input
                 id="custom-food-calories"

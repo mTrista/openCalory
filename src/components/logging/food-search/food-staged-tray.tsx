@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import { useT } from '@/i18n/provider';
 import { X } from 'lucide-react';
 import type { FoodLogEntry } from '@/types/nutrition';
 
@@ -21,6 +22,7 @@ export const FoodStagedTray = React.memo(function FoodStagedTray({
   onClearAll,
   onLogAll,
 }: FoodStagedTrayProps) {
+  const t = useT();
   if (stagedEntries.length === 0) return null;
 
   return (
@@ -60,7 +62,7 @@ export const FoodStagedTray = React.memo(function FoodStagedTray({
           {stagedEntries.length}{' '}
           {stagedEntries.length === 1 ? 'item' : 'items'} &middot;{' '}
           <span className="text-[var(--macro-calories)]">
-            {totalStagedCalories} kcal
+            {totalStagedCalories} {t('common.kcal')}
           </span>
         </div>
         <div className="flex items-center gap-1.5">

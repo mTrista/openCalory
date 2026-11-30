@@ -566,7 +566,7 @@ export default function RecipesPage() {
                               : t('recipes.per100g')}
                           </span>
                           <div className="text-base font-bold text-[var(--macro-calories)] tabular-nums truncate">
-                            {recipe.nutrientsPerBasis.calories} kcal
+                            {recipe.nutrientsPerBasis.calories} {t('common.kcal')}
                           </div>
                         </div>
                         <div className="flex gap-2.5 sm:gap-3 text-xs tabular-nums shrink-0">
@@ -821,7 +821,7 @@ export default function RecipesPage() {
                             Per {basisLabel}
                           </span>
                           <div className="text-base font-bold text-[var(--macro-calories)] tabular-nums truncate">
-                            {item.nutrientsPerBasis.calories} kcal
+                            {item.nutrientsPerBasis.calories} {t('common.kcal')}
                           </div>
                         </div>
                         <div className="flex gap-2.5 sm:gap-3 text-xs tabular-nums shrink-0">

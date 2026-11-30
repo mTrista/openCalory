@@ -515,7 +515,7 @@ function BarcodeScannerContent({
                       {t('barcode.scaledNutrition')}
                     </span>
                     <span className="text-xs font-bold text-[var(--macro-calories)] tabular-nums">
-                      {scaledNutrition.macros.calories} kcal
+                      {scaledNutrition.macros.calories} {t('common.kcal')}
                     </span>
                   </div>
                   <div className="grid grid-cols-4 gap-2 text-center">

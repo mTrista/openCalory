@@ -765,7 +765,7 @@ export default function HomePage() {
                                 className="text-sm font-bold"
                                 style={{ color: 'var(--macro-calories)' }}
                               >
-                                {Math.round(log.nutritionSnapshot?.calories ?? 0).toLocaleString(dateLocale)} kcal
+                                {Math.round(log.nutritionSnapshot?.calories ?? 0).toLocaleString(dateLocale)} {t('common.kcal')}
                               </div>
                               <div className="text-[11px] text-muted-foreground">
                                 <span className="text-[var(--macro-protein)]">

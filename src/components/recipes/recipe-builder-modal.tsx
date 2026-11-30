@@ -823,7 +823,7 @@ export function RecipeBuilderModal({
               </span>
               <div className="text-base font-bold text-[var(--macro-calories)] tabular-nums mt-0.5">
                 {previewNutrients.calories}{' '}
-                <span className="text-xs font-normal text-muted-foreground">kcal</span>
+                <span className="text-xs font-normal text-muted-foreground">{t('common.kcal')}</span>
               </div>
             </div>
             <div className="flex gap-3 text-right text-xs tabular-nums">
@@ -875,7 +875,7 @@ export function RecipeBuilderModal({
                     <div className="min-w-0 flex-1 pr-2">
                       <div className="font-medium text-foreground truncate">{ing.name}</div>
                       <div className="text-[11px] text-muted-foreground tabular-nums">
-                        {Math.round(ing.nutritionSnapshot.calories)} kcal Â·{' '}
+                        {Math.round(ing.nutritionSnapshot.calories)} {t('common.kcal')} Â·{' '}
                         {Math.round(ing.nutritionSnapshot.protein)}P Â·{' '}
                         {Math.round(ing.nutritionSnapshot.carbs)}C Â·{' '}
                         {Math.round(ing.nutritionSnapshot.fat)}F
@@ -957,7 +957,7 @@ export function RecipeBuilderModal({
                       )}
                     </div>
                     <span className="text-[11px] text-muted-foreground tabular-nums shrink-0">
-                      {food.nutrientsPerBasis.calories} kcal /{' '}
+                      {food.nutrientsPerBasis.calories} {t('common.kcal')} /{' '}
                       {food.basis === 'perServing' ? 'srv' : '100g'}
                     </span>
                   </button>

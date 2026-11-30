@@ -83,6 +83,7 @@ export type Messages = {
     carbsLetter: string;
     fatLetter: string;
     calories: string;
+    kcal: string;
     macros: string;
     consumed: string;
     remaining: string;

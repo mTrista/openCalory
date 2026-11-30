@@ -272,11 +272,11 @@ export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProp
               </span>
               {calories.overTarget ? (
                 <span className="text-[11px] font-medium text-[var(--neutral-over)] tabular-nums">
-                  +{calories.delta} kcal surplus
+                  +{calories.delta} {t('common.kcal')} surplus
                 </span>
               ) : (
                 <span className="text-[11px] text-muted-foreground tabular-nums">
-                  {calories.consumed} / {calories.target} kcal logged
+                  {calories.consumed} / {calories.target} {t('common.kcal')} logged
                 </span>
               )}
             </div>
@@ -290,7 +290,7 @@ export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProp
                   {calories.remaining}
                 </span>
                 <span className="text-[10px] text-muted-foreground uppercase">
-                  kcal
+                  {t('common.kcal')}
                 </span>
               </div>
 
@@ -462,7 +462,7 @@ export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProp
                           {totals.calories}
                         </span>
                         <span className="text-[10px] font-semibold text-muted-foreground ml-0.5">
-                          kcal
+                          {t('common.kcal')}
                         </span>
                       </div>
                     </div>

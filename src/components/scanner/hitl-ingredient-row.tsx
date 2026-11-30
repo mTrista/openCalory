@@ -129,7 +129,7 @@ export const HitlIngredientRow = React.memo(function HitlIngredientRow({
           <span className="font-bold text-sm text-[var(--macro-calories)] tabular-nums">
             {Math.round(macros.calories)}
           </span>
-          <span className="text-[11px]">kcal</span>
+          <span className="text-[11px]">{t('common.kcal')}</span>
         </div>
         <div className="flex items-center gap-2 text-[11px] tabular-nums">
           <span><strong className="text-[var(--macro-protein)]">{macros.protein}</strong>P</span>

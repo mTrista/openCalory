@@ -1345,7 +1345,7 @@ export function AiMealScannerSheet({
                       >
                         {Math.round(totalCalories)}
                       </span>
-                      <span className="text-xs font-semibold text-muted-foreground">kcal</span>
+                      <span className="text-xs font-semibold text-muted-foreground">{t('common.kcal')}</span>
                     </div>
                     <p className="text-[10px] text-muted-foreground">{t('scanner.totalEstimated')}</p>
                   </div>

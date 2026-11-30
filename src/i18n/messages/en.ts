@@ -60,6 +60,7 @@ export const en: Messages = {
     carbsLetter: "C",
     fatLetter: "F",
     calories: "Calories",
+    kcal: "kcal",
     macros: "Macros",
     consumed: "Consumed",
     remaining: "Remaining",
@@ -147,8 +148,8 @@ export const en: Messages = {
     emptyHint:
       "Search offline staples, scan a barcode, or copy yesterday's entries to build your log.",
     loggedEntries: "Logged Entries",
-    kcalLeft: "{count} left",
-    kcalSurplus: "+{count} surplus",
+    kcalLeft: "{count} kcal left",
+    kcalSurplus: "+{count} kcal surplus",
     multiSelectAria: "Multi-select actions",
     targetDate: "Target date",
     saveAsRecipe: "Save as Recipe",

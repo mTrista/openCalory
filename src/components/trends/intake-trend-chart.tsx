@@ -60,7 +60,7 @@ export function IntakeTrendChart({ days, mode, className = '' }: IntakeTrendChar
 
   const loggedDays = clean.filter((d) => d.logged);
   const avg = loggedDays.reduce((s, d) => s + num(d.calories), 0) / loggedDays.length;
-  const summary = `${mode === 'calories' ? 'Daily calories' : 'Daily macros'} over ${clean.length} days, ${loggedDays.length} logged, averaging ${formatInt(avg)} kcal on logged days.`;
+  const summary = `${mode === 'calories' ? 'Daily calories' : 'Daily macros'} over ${clean.length} days, ${loggedDays.length} logged, averaging ${formatInt(avg)} ${t('common.kcal')} on logged days.`;
   const a = scrub.active !== null ? clean[scrub.active] : null;
   const ticks = [0, geo.yMax / 2, geo.yMax];
   const baseY = VB_H - geo.plotB;
@@ -200,11 +200,11 @@ export function IntakeTrendChart({ days, mode, className = '' }: IntakeTrendChar
           {a.date} ·{' '}
           {a.logged ? (
             <>
-              {formatInt(num(a.calories))} kcal (target {formatInt(num(a.targetCalories))}) · P{' '}
+              {formatInt(num(a.calories))} {t('common.kcal')} (target {formatInt(num(a.targetCalories))}) · P{' '}
               {Math.round(num(a.protein))}g · C {Math.round(num(a.carbs))}g · F {Math.round(num(a.fat))}g
             </>
           ) : (
-            <>not logged (target {formatInt(num(a.targetCalories))} kcal)</>
+            <>not logged (target {formatInt(num(a.targetCalories))} {t('common.kcal')})</>
           )}
         </div>
       )}

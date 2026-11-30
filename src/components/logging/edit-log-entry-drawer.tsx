@@ -798,7 +798,7 @@ function EditLogEntryContent({
               <div className="flex items-center justify-between px-1">
                 <span className="text-xs font-semibold text-foreground">{t('editLog.scaledNutrition')}</span>
                 <span className="text-xs font-bold text-[var(--macro-calories)] tabular-nums">
-                  {previewNutrition.macros.calories} kcal
+                  {previewNutrition.macros.calories} {t('common.kcal')}
                 </span>
               </div>
               <div className="grid grid-cols-4 gap-2 text-center">
@@ -888,7 +888,7 @@ function EditLogEntryContent({
                       htmlFor="edit-entry-calories"
                       className="text-[11px] font-semibold text-[var(--macro-calories)]"
                     >
-                      {t('common.calories')} (kcal)
+                      {t('common.calories')} ({t('common.kcal')})
                     </label>
                     <button
                       type="button"

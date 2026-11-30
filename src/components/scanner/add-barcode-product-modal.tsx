@@ -483,7 +483,7 @@ export function AddBarcodeProductModal({
                 htmlFor="calories"
                 className="text-xs font-semibold text-foreground"
               >
-                {t('common.calories')} (kcal) *
+                {t('common.calories')} ({t('common.kcal')}) *
               </label>
               <input
                 id="calories"
