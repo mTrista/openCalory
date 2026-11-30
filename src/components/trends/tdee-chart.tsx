@@ -2,6 +2,7 @@
 
 import { useMemo } from 'react';
 import type { AdaptiveTdeeResult } from '@/lib/nutrition/adaptive-tdee';
+import { useT } from '@/i18n/provider';
 import {
   PAD,
   VB_H,
@@ -48,6 +49,7 @@ function ProgressRow({ label, value, max }: { label: string; value: number; max:
 }
 
 export function TdeeChart({ result, className = '' }: TdeeChartProps) {
+  const t = useT();
   const series = useMemo(
     () => (result?.tdeeSeries ?? []).filter((p) => p && isFiniteNum(p.observedTdee)),
     [result],
@@ -70,23 +72,25 @@ export function TdeeChart({ result, className = '' }: TdeeChartProps) {
     return (
       <div className={`space-y-3 ${className}`}>
         <div>
-          <h3 className="text-sm font-semibold text-foreground">Calibrating your TDEE</h3>
+          <h3 className="text-sm font-semibold text-foreground">
+            {t('trends.calibratingTdee')}
+          </h3>
           <p className="text-xs text-muted-foreground">
             A few more days of food logs and weigh-ins will unlock your observed TDEE. No rush.
           </p>
         </div>
         <ProgressRow
-          label="Logged food days"
+          label={t('trends.loggedFoodDays')}
           value={result?.loggedFoodDays ?? 0}
           max={result?.requiredFoodDays ?? 10}
         />
         <ProgressRow
-          label="Weigh-in days"
+          label={t('trends.weighInDays')}
           value={result?.weighInDays ?? 0}
           max={result?.requiredWeighInDays ?? 4}
         />
         <ProgressRow
-          label="Days spanned"
+          label={t('trends.daysSpanned')}
           value={result?.spanDays ?? 0}
           max={result?.requiredSpanDays ?? 10}
         />
@@ -171,7 +175,8 @@ export function TdeeChart({ result, className = '' }: TdeeChartProps) {
       </svg>
       <div className="mt-1 flex items-center gap-3 text-[11px] text-muted-foreground">
         <span className="inline-flex items-center gap-1">
-          <span className="inline-block h-0.5 w-3" style={{ background: 'var(--macro-calories)' }} /> Observed
+          <span className="inline-block h-0.5 w-3" style={{ background: 'var(--macro-calories)' }} />{' '}
+          {t('trends.observed')}
         </span>
         {mifflin !== null && (
           <span className="inline-flex items-center gap-1">

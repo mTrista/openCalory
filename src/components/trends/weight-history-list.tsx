@@ -7,6 +7,7 @@ import type { DailyWeightPoint } from '@/lib/nutrition/adaptive-tdee';
 import { useLoggerStore } from '@/stores/logger-store';
 import { triggerHaptic } from '@/lib/motion';
 import { formatWeight } from '@/components/trends/chart-utils';
+import { useT } from '@/i18n/provider';
 import type { WeightLogEntry } from '@/types/nutrition';
 
 export interface WeightHistoryListProps {
@@ -26,6 +27,7 @@ export function WeightHistoryList({
   onLogFirst,
   className = '',
 }: WeightHistoryListProps) {
+  const t = useT();
   const showUndoToast = useLoggerStore((s) => s.showUndoToast);
 
   const sortedEntries = useMemo(() => {
@@ -63,7 +65,7 @@ export function WeightHistoryList({
 
   return (
     <section
-      aria-label="Weight History"
+      aria-label={t('trends.weightHistory')}
       data-testid="weight-history-list"
       className={`bg-card border border-border/50 rounded-2xl p-4 sm:p-5 space-y-3.5 ${className}`}
     >
@@ -74,7 +76,7 @@ export function WeightHistoryList({
           </div>
           <div className="min-w-0">
             <h2 className="text-base font-bold tracking-tight text-foreground">
-              Weight History
+              {t('trends.weightHistory')}
             </h2>
             <p className="text-xs text-muted-foreground tabular-nums">
               {sortedEntries.length} {sortedEntries.length === 1 ? 'weigh-in' : 'weigh-ins'} logged
@@ -85,7 +87,7 @@ export function WeightHistoryList({
 
       {sortedEntries.length === 0 ? (
         <div className="rounded-xl bg-surface-sub/60 border border-border/40 p-6 text-center space-y-2.5">
-          <p className="text-sm font-semibold text-foreground">No weigh-ins logged yet</p>
+          <p className="text-sm font-semibold text-foreground">{t('trends.noWeighIns')}</p>
           <p className="text-xs text-muted-foreground max-w-[34ch] mx-auto leading-relaxed">
             Record periodic scale weights to smooth daily fluctuations and unlock adaptive TDEE tracking.
           </p>
@@ -98,7 +100,7 @@ export function WeightHistoryList({
             className="tactile-press mt-1 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-foreground text-background text-xs font-semibold hover:opacity-90"
           >
             <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Log First Weigh-In</span>
+            <span>{t('trends.logFirstWeighIn')}</span>
           </button>
         </div>
       ) : (

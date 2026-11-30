@@ -785,7 +785,7 @@ export default function HomePage() {
                             <button
                               type="button"
                               onClick={() => void handleDeleteEntry(log)}
-                              aria-label={`Delete ${log.name}`}
+                              aria-label={`${t('common.delete')} ${log.name}`}
                               className="touch-target tactile-press ml-0.5 w-8 h-8 rounded-full border border-transparent hover:border-border/60 flex items-center justify-center text-muted-foreground/75 hover:text-foreground hover:bg-surface-sub transition-colors"
                             >
                               <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />

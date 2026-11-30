@@ -3,6 +3,7 @@
 import { useMemo } from 'react';
 import { Plus } from 'lucide-react';
 import type { DailyWeightPoint } from '@/lib/nutrition/adaptive-tdee';
+import { useT } from '@/i18n/provider';
 import {
   PAD,
   VB_H,
@@ -29,6 +30,7 @@ function dayNumber(date: string): number {
 }
 
 export function WeightTrendChart({ points, unit, onLogFirst, className = '' }: WeightTrendChartProps) {
+  const t = useT();
   const clean = useMemo(
     () =>
       (points ?? []).filter(
@@ -68,7 +70,7 @@ export function WeightTrendChart({ points, unit, onLogFirst, className = '' }: W
             className="touch-target tactile-press inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-foreground text-background text-xs font-semibold hover:opacity-90 transition-opacity"
           >
             <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Add Weigh-In</span>
+            <span>{t('trends.addWeighIn')}</span>
           </button>
         )}
       </div>

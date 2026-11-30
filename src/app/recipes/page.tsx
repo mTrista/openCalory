@@ -137,10 +137,11 @@ export default function RecipesPage() {
     );
   }, [customFoods, customFoodSearchQuery]);
 
-  const markFeedback = (id: string, text = 'Logged!') => {
+  const markFeedback = (id: string, text?: string) => {
+    const feedbackText = text ?? t('recipes.logged');
     setLoggedFeedback((prev) => ({
       ...prev,
-      [id]: text,
+      [id]: feedbackText,
     }));
     if (feedbackTimersRef.current[id]) {
       clearTimeout(feedbackTimersRef.current[id]);
@@ -254,7 +255,7 @@ export default function RecipesPage() {
 
       await db.foodLogs.put(entry);
       triggerHaptic(10);
-      markFeedback(food.id, 'Logged!');
+      markFeedback(food.id);
       showUndoToast({
         message: `Logged "${food.name}"`,
         onUndo: async () => {
@@ -496,8 +497,8 @@ export default function RecipesPage() {
                             <span>Â·</span>
                             <span>
                               {recipe.basis === 'perServing'
-                                ? `${recipe.defaultServings} serving${recipe.defaultServings > 1 ? 's' : ''}`
-                                : 'per 100g'}
+                                ? `${recipe.defaultServings} ${t('recipes.serving')}`
+                                : t('recipes.per100g')}
                             </span>
                             <span>Â·</span>
                             <span>{recipe.totalGrams}g raw</span>
@@ -523,8 +524,8 @@ export default function RecipesPage() {
                             aria-pressed={isPinned}
                             aria-label={
                               isPinned
-                                ? `Unpin ${recipe.name}`
-                                : `Pin ${recipe.name}`
+                                ? `${t('recipes.unpin')} ${recipe.name}`
+                                : `${t('recipes.pin')} ${recipe.name}`
                             }
                             onClick={() => void handleTogglePinRecipe(recipe)}
                             className={`touch-target macro-spring active:scale-90 p-2 rounded-full transition-colors ${
@@ -560,7 +561,9 @@ export default function RecipesPage() {
                         <div className="min-w-0">
                           <span className="text-[11px] text-muted-foreground font-medium">
                             Per{' '}
-                            {recipe.basis === 'perServing' ? 'Serving' : '100g'}
+                            {recipe.basis === 'perServing'
+                              ? t('recipes.serving')
+                              : t('recipes.per100g')}
                           </span>
                           <div className="text-base font-bold text-[var(--macro-calories)] tabular-nums truncate">
                             {recipe.nutrientsPerBasis.calories} kcal
@@ -626,11 +629,11 @@ export default function RecipesPage() {
                           <button
                             type="button"
                             onClick={() => setPortionPickerRecipe(recipe)}
-                            aria-label={`Log ${recipe.name}`}
+                            aria-label={`${t('recipes.log')} ${recipe.name}`}
                             className="touch-target tactile-press flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-foreground hover:opacity-90 text-background text-xs font-semibold shadow-xs"
                           >
                             <Utensils className="w-3.5 h-3.5" aria-hidden="true" />
-                            <span>Log</span>
+                            <span>{t('recipes.log')}</span>
                           </button>
                         </div>
                       </div>
@@ -686,7 +689,9 @@ export default function RecipesPage() {
                 </svg>
                 <div>
                   <h2 className="text-base sm:text-lg font-bold text-foreground">
-                    {searchQuery ? 'No matching recipes' : 'Recipe Book Empty'}
+                    {searchQuery
+                      ? t('recipes.emptyRecipesSearch')
+                      : t('recipes.emptyRecipes')}
                   </h2>
                   <p className="text-xs sm:text-sm text-muted-foreground max-w-md mx-auto mt-1.5 leading-relaxed">
                     {searchQuery
@@ -719,16 +724,16 @@ export default function RecipesPage() {
                   const feedback = loggedFeedback[item.id];
                   const isBarcode =
                     item.source === 'custom_barcode' || Boolean(item.barcode);
+                  const servingUnitLabel = item.servingUnit || t('recipes.serving');
+                  const servingWeightSuffix = item.servingWeightGrams
+                    ? ` (${item.servingWeightGrams}g)`
+                    : '';
                   const basisLabel =
                     item.basis === 'perServing'
-                      ? `${item.servingSize || 1} ${item.servingUnit || 'serving'}${
-                          item.servingWeightGrams
-                            ? ` (${item.servingWeightGrams}g)`
-                            : ''
-                        }`
+                      ? `${item.servingSize || 1} ${servingUnitLabel}${servingWeightSuffix}`
                       : item.basis === 'per100ml'
                         ? '100ml'
-                        : '100g';
+                        : t('recipes.per100g');
 
                   return (
                     <div
@@ -763,7 +768,7 @@ export default function RecipesPage() {
                                     className="w-3 h-3 text-muted-foreground"
                                     aria-hidden="true"
                                   />
-                                  <span>Custom Food</span>
+                                  <span>{t('recipes.customFood')}</span>
                                 </>
                               )}
                             </span>
@@ -776,8 +781,8 @@ export default function RecipesPage() {
                             aria-pressed={isPinned}
                             aria-label={
                               isPinned
-                                ? `Unpin ${item.name}`
-                                : `Pin ${item.name}`
+                                ? `${t('recipes.unpin')} ${item.name}`
+                                : `${t('recipes.pin')} ${item.name}`
                             }
                             onClick={() =>
                               void handleTogglePinCustomFood(item)
@@ -866,11 +871,11 @@ export default function RecipesPage() {
                         <button
                           type="button"
                           onClick={() => void handleLogCustomFood(item)}
-                          aria-label={`Log ${item.name}`}
+                          aria-label={`${t('recipes.log')} ${item.name}`}
                           className="touch-target tactile-press flex items-center gap-1.5 px-4 py-2 rounded-full bg-foreground hover:opacity-90 text-background text-xs font-semibold shadow-xs"
                         >
                           <Utensils className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>Log</span>
+                          <span>{t('recipes.log')}</span>
                         </button>
                       </div>
                     </div>
@@ -882,8 +887,8 @@ export default function RecipesPage() {
                 <div>
                   <h2 className="text-base sm:text-lg font-bold text-foreground">
                     {customFoodSearchQuery
-                      ? 'No matching custom foods'
-                      : 'No Custom Foods or Barcodes Yet'}
+                      ? t('recipes.emptyCustomSearch')
+                      : t('recipes.emptyCustomFoods')}
                   </h2>
                   <p className="text-xs sm:text-sm text-muted-foreground max-w-md mx-auto mt-1.5 leading-relaxed">
                     {customFoodSearchQuery
@@ -921,7 +926,7 @@ export default function RecipesPage() {
           onClose={() => setPortionPickerRecipe(null)}
           onLogged={() => {
             if (portionPickerRecipe) {
-              markFeedback(portionPickerRecipe.id, 'Logged!');
+              markFeedback(portionPickerRecipe.id);
             }
           }}
         />

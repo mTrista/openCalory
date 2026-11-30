@@ -250,7 +250,7 @@ export default function TrendsPage() {
           <div className="flex flex-wrap items-center gap-2">
             <SegmentedControl
               role="group"
-              ariaLabel="Analytics time range"
+              ariaLabel={t('trends.analyticsRangeAria')}
               value={rangeStr}
               onChange={(next) => {
                 triggerHaptic(6);
@@ -290,18 +290,20 @@ export default function TrendsPage() {
 
           {/* Summary Telemetry Strip */}
           <StaggerItem className="md:col-span-12 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            {/* Weekly Calorie Bank â€” full-width on mobile so title never wraps */}
+            {/* Weekly Calorie Bank — full-width on mobile so title never wraps */}
             <div className="col-span-2 lg:col-span-1 macro-card-interactive bg-card border border-border/50 rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between gap-2">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground whitespace-nowrap">
-                  <span>Weekly Calorie Bank</span>
+                  <span>{t('trends.weeklyBank')}</span>
                   <InfoPopover
-                    label="Weekly Calorie Bank"
-                    description="Tracks your cumulative calorie balance across the week so higher- and lower-intake days average out naturally."
+                    label={t('trends.weeklyBank')}
+                    description={t('trends.weeklyBankDesc')}
                   />
                 </div>
                 <span className="lg:hidden text-[11px] font-medium text-muted-foreground tabular-nums whitespace-nowrap">
-                  Last 7D Â· {analytics.rolling7dSummary.loggedDays}/7 logged
+                  {t('trends.last7dLoggedShort', {
+                    logged: analytics.rolling7dSummary.loggedDays,
+                  })}
                 </span>
               </div>
               <div className="flex items-baseline justify-between gap-2">
@@ -314,21 +316,23 @@ export default function TrendsPage() {
                 </div>
                 <span className="lg:hidden text-[11px] text-muted-foreground tabular-nums">
                   {analytics.weeklyNetBalance > 0
-                    ? 'Net surplus'
+                    ? t('trends.netSurplus')
                     : analytics.weeklyNetBalance < 0
-                      ? 'Net deficit'
-                      : 'On target'}
+                      ? t('trends.netDeficit')
+                      : t('trends.onTarget')}
                 </span>
               </div>
               <div className="hidden lg:block text-[11px] text-muted-foreground tabular-nums">
-                Last 7D ({analytics.rolling7dSummary.loggedDays}/7 logged)
+                {t('trends.last7dLogged', {
+                  logged: analytics.rolling7dSummary.loggedDays,
+                })}
               </div>
             </div>
 
             {/* Daily Avg Intake */}
             <div className="col-span-1 macro-card-interactive bg-card border border-border/50 rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between gap-1.5 min-w-0">
               <div className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground truncate">
-                Daily Avg Intake
+                {t('trends.dailyAvgIntake')}
               </div>
               <div className="text-lg sm:text-xl font-bold tabular-nums text-foreground whitespace-nowrap">
                 <AnimatedNumber
@@ -338,37 +342,40 @@ export default function TrendsPage() {
                 <span className="text-xs font-normal text-muted-foreground">kcal</span>
               </div>
               <div className="text-[11px] text-muted-foreground tabular-nums truncate">
-                Target {formatInt(analytics.avgTargetCalories)} kcal
+                {t('trends.targetKcal', {
+                  count: formatInt(analytics.avgTargetCalories),
+                })}
               </div>
             </div>
 
-            {/* Density & Protein â€” paired cleanly beside Daily Avg Intake on mobile */}
+            {/* Density & Protein — paired cleanly beside Daily Avg Intake on mobile */}
             <div className="col-span-1 macro-card-interactive bg-card border border-border/50 rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between gap-1.5 min-w-0">
               <div className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground truncate">
-                Density &amp; Protein
+                {t('trends.densityProtein')}
               </div>
               <div className="text-lg sm:text-xl font-bold tabular-nums text-foreground whitespace-nowrap">
                 {analytics.proteinPerKg !== null
                   ? `${analytics.proteinPerKg.toFixed(2)}`
-                  : 'â€”'}{' '}
+                  : '—'}{' '}
                 <span className="text-xs font-normal text-muted-foreground">g/kg</span>
               </div>
               <div className="text-[11px] text-muted-foreground tabular-nums truncate">
-                Fiber{' '}
                 {analytics.fiberPer1000Kcal !== null
-                  ? `${analytics.fiberPer1000Kcal.toFixed(1)} g / 1k`
-                  : 'â€”'}
+                  ? t('trends.fiberPer1k', {
+                      count: analytics.fiberPer1000Kcal.toFixed(1),
+                    })
+                  : `${t('common.fiber')} —`}
               </div>
             </div>
 
-            {/* Macro Split % â€” full-width on mobile with proportional bar & spacious 3-column breakdown */}
+            {/* Macro Split % — full-width on mobile with proportional bar & spacious 3-column breakdown */}
             <div className="col-span-2 lg:col-span-1 macro-card-interactive bg-card border border-border/50 rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between gap-2.5 min-w-0">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                  Macro Split
+                  {t('trends.macroSplit')}
                 </span>
                 <span className="lg:hidden text-[11px] text-muted-foreground tabular-nums">
-                  Daily avg ({rangeDays}D)
+                  {t('trends.dailyAvgRange', { days: rangeDays })}
                 </span>
               </div>
 
@@ -455,15 +462,15 @@ export default function TrendsPage() {
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
                     <h2 className="text-base font-bold text-foreground tracking-tight">
-                      Weight &amp; EMA Trend
+                      {t('trends.weightEmaTitle')}
                     </h2>
                     <InfoPopover
-                      label="EMA Trend"
-                      description="Exponential Moving Average smooths daily water-weight swings to reveal your true body-weight trajectory."
+                      label={t('trends.emaTrend')}
+                      description={t('trends.emaTrendDesc')}
                     />
                   </div>
                   <p className="text-xs text-muted-foreground">
-                    Smoothed trend line &amp; scale weigh-ins ({rangeDays}D)
+                    {t('trends.weightEmaSubtitle', { days: rangeDays })}
                   </p>
                 </div>
               </div>
@@ -475,7 +482,9 @@ export default function TrendsPage() {
                   >
                     {formatWeight(adaptive.latestTrendKg, weightUnit)}
                   </div>
-                  <div className="text-[11px] text-muted-foreground">EMA trend</div>
+                  <div className="text-[11px] text-muted-foreground">
+                    {t('trends.emaTrend')}
+                  </div>
                 </div>
               )}
             </div>
@@ -499,16 +508,16 @@ export default function TrendsPage() {
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
                     <h2 className="text-base font-bold text-foreground tracking-tight">
-                      Observed TDEE
+                      {t('trends.observedTdee')}
                     </h2>
                     <InfoPopover
-                      label="Observed TDEE"
-                      description="Your real-world daily calorie burn calculated from your logged intake and body-weight trend over time."
+                      label={t('trends.observedTdee')}
+                      description={t('trends.observedTdeeDesc')}
                       align="right"
                     />
                   </div>
                   <p className="text-xs text-muted-foreground">
-                    Rolling 21-day expenditure estimate
+                    {t('trends.rolling21d')}
                   </p>
                 </div>
               </div>
@@ -518,7 +527,9 @@ export default function TrendsPage() {
                     {formatInt(adaptive.observedTdee)}{' '}
                     <span className="text-[11px] font-normal text-muted-foreground">kcal</span>
                   </div>
-                  <div className="text-[11px] text-muted-foreground">Observed</div>
+                  <div className="text-[11px] text-muted-foreground">
+                    {t('trends.observed')}
+                  </div>
                 </div>
               )}
             </div>
@@ -537,17 +548,17 @@ export default function TrendsPage() {
                 </div>
                 <div className="min-w-0">
                   <h2 className="text-base font-bold text-foreground tracking-tight">
-                    Intake History
+                    {t('trends.intakeHistory')}
                   </h2>
                   <p className="text-xs text-muted-foreground">
-                    Daily intake vs cycling-aware target ({rangeDays}D)
+                    {t('trends.intakeHistorySubtitle', { days: rangeDays })}
                   </p>
                 </div>
               </div>
 
               <SegmentedControl
                 role="group"
-                ariaLabel="Intake chart display mode"
+                ariaLabel={t('trends.intakeModeAria')}
                 value={intakeMode}
                 onChange={(next) => {
                   triggerHaptic(6);
