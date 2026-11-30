@@ -423,10 +423,13 @@ export default function TrendsPage() {
                     className="text-sm font-bold whitespace-nowrap"
                     style={{ color: 'var(--macro-protein)' }}
                   >
-                    <AnimatedNumber value={analytics.macroPct.protein} />% P
+                    <AnimatedNumber value={analytics.macroPct.protein} />%{' '}
+                    {t('trends.proteinAbbrev')}
                   </div>
                   <div className="text-[11px] text-muted-foreground whitespace-nowrap">
-                    {Math.round(analytics.avgProtein)}g/d
+                    {t('trends.gramsPerDay', {
+                      count: Math.round(analytics.avgProtein),
+                    })}
                   </div>
                 </div>
                 <div className="min-w-0">
@@ -434,10 +437,13 @@ export default function TrendsPage() {
                     className="text-sm font-bold whitespace-nowrap"
                     style={{ color: 'var(--macro-carbs)' }}
                   >
-                    <AnimatedNumber value={analytics.macroPct.carbs} />% C
+                    <AnimatedNumber value={analytics.macroPct.carbs} />%{' '}
+                    {t('trends.carbsAbbrev')}
                   </div>
                   <div className="text-[11px] text-muted-foreground whitespace-nowrap">
-                    {Math.round(analytics.avgCarbs)}g/d
+                    {t('trends.gramsPerDay', {
+                      count: Math.round(analytics.avgCarbs),
+                    })}
                   </div>
                 </div>
                 <div className="min-w-0">
@@ -445,10 +451,13 @@ export default function TrendsPage() {
                     className="text-sm font-bold whitespace-nowrap"
                     style={{ color: 'var(--macro-fat)' }}
                   >
-                    <AnimatedNumber value={analytics.macroPct.fat} />% F
+                    <AnimatedNumber value={analytics.macroPct.fat} />%{' '}
+                    {t('trends.fatAbbrev')}
                   </div>
                   <div className="text-[11px] text-muted-foreground whitespace-nowrap">
-                    {Math.round(analytics.avgFat)}g/d
+                    {t('trends.gramsPerDay', {
+                      count: Math.round(analytics.avgFat),
+                    })}
                   </div>
                 </div>
               </div>

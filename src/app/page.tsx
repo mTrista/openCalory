@@ -769,15 +769,18 @@ export default function HomePage() {
                               </div>
                               <div className="text-[11px] text-muted-foreground">
                                 <span className="text-[var(--macro-protein)]">
-                                  {Math.round(log.nutritionSnapshot?.protein ?? 0).toLocaleString(dateLocale)}P
+                                  {Math.round(log.nutritionSnapshot?.protein ?? 0).toLocaleString(dateLocale)}
+                                  {t('common.proteinLetter')}
                                 </span>
                                 {' · '}
                                 <span className="text-[var(--macro-carbs)]">
-                                  {Math.round(log.nutritionSnapshot?.carbs ?? 0).toLocaleString(dateLocale)}C
+                                  {Math.round(log.nutritionSnapshot?.carbs ?? 0).toLocaleString(dateLocale)}
+                                  {t('common.carbsLetter')}
                                 </span>
                                 {' · '}
                                 <span className="text-[var(--macro-fat)]">
-                                  {Math.round(log.nutritionSnapshot?.fat ?? 0).toLocaleString(dateLocale)}F
+                                  {Math.round(log.nutritionSnapshot?.fat ?? 0).toLocaleString(dateLocale)}
+                                  {t('common.fatLetter')}
                                 </span>
                               </div>
                             </div>

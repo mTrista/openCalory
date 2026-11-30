@@ -79,6 +79,9 @@ export type Messages = {
     fat: string;
     carbs: string;
     fiber: string;
+    proteinLetter: string;
+    carbsLetter: string;
+    fatLetter: string;
     calories: string;
     macros: string;
     consumed: string;
@@ -269,6 +272,10 @@ export type Messages = {
     densityProtein: string;
     fiberPer1k: string;
     macroSplit: string;
+    proteinAbbrev: string;
+    carbsAbbrev: string;
+    fatAbbrev: string;
+    gramsPerDay: string;
     dailyAvgRange: string;
     weightEmaTitle: string;
     emaTrend: string;
