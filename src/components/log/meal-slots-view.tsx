@@ -388,8 +388,12 @@ export function MealSlotsView() {
               }`}
             >
               {remainingCal < 0
-                ? `+${Math.abs(remainingCal).toLocaleString()} surplus`
-                : `${remainingCal.toLocaleString()} left`}
+                ? t('log.kcalSurplus', {
+                    count: Math.abs(remainingCal).toLocaleString(),
+                  })
+                : t('log.kcalLeft', {
+                    count: remainingCal.toLocaleString(),
+                  })}
             </span>
           </div>
 
@@ -470,11 +474,12 @@ export function MealSlotsView() {
               id="food-log-entries-heading"
               className="text-base font-bold tracking-tight text-foreground"
             >
-              Logged Entries
+              {t('log.loggedEntries')}
             </h2>
             {sortedLogs.length > 0 && (
               <span className="text-xs font-medium text-muted-foreground tabular-nums">
-                {sortedLogs.length} {sortedLogs.length === 1 ? 'item' : 'items'}
+                {sortedLogs.length}{' '}
+                {sortedLogs.length === 1 ? t('home.item') : t('home.items')}
               </span>
             )}
           </div>
@@ -801,7 +806,7 @@ export function MealSlotsView() {
             </svg>
             <p className="text-sm font-semibold text-foreground">{t('log.noEntries')}</p>
             <p className="text-xs text-muted-foreground mt-1 max-w-[36ch] mx-auto">
-              Search offline staples, scan a barcode, or copy yesterday&apos;s entries to build your log.
+              {t('log.emptyHint')}
             </p>
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
               <button

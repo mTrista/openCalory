@@ -138,6 +138,14 @@ export type Messages = {
     viewDay: string;
     foodLoggingHeatmap: string;
     daysLoggedOf: string;
+    adherenceNeutral: string;
+    foodLogging: string;
+    last30Days: string;
+    dayStreak: string;
+    sevenDayPace: string;
+    sevenDayBank: string;
+    kcalAvg: string;
+    gramsAvg: string;
   };
   log: {
     title: string;
@@ -154,6 +162,10 @@ export type Messages = {
     add: string;
     addFood: string;
     noEntries: string;
+    emptyHint: string;
+    loggedEntries: string;
+    kcalLeft: string;
+    kcalSurplus: string;
     multiSelectAria: string;
     targetDate: string;
     saveAsRecipe: string;

@@ -140,7 +140,7 @@ export function HabitsAnalyticsGrid({
             href="/log"
             className="touch-target py-1 px-1.5 -mr-1.5 rounded-lg text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
           >
-            See All
+            {t('home.seeAll')}
           </Link>
         </div>
 
@@ -264,7 +264,9 @@ export function HabitsAnalyticsGrid({
             <div className="flex items-center justify-between gap-1">
               <span className="text-sm sm:text-base font-bold tabular-nums text-foreground whitespace-nowrap">
                 {avg7dCalories.toLocaleString()}{' '}
-                <span className="text-xs font-normal text-muted-foreground">kcal avg</span>
+                <span className="text-xs font-normal text-muted-foreground">
+                  {t('dashboard.kcalAvg')}
+                </span>
               </span>
               <Link
                 href="/trends"
@@ -285,7 +287,7 @@ export function HabitsAnalyticsGrid({
             {t('dashboard.habitsBalance')}
           </h2>
           <span className="text-xs font-medium text-muted-foreground">
-            Adherence Neutral
+            {t('dashboard.adherenceNeutral')}
           </span>
         </div>
 
@@ -295,9 +297,11 @@ export function HabitsAnalyticsGrid({
             <div className="flex items-start justify-between gap-1">
               <div className="min-w-0">
                 <div className="text-sm font-semibold text-foreground truncate">
-                  Food Logging
+                  {t('dashboard.foodLogging')}
                 </div>
-                <div className="text-xs text-muted-foreground">Last 30 Days</div>
+                <div className="text-xs text-muted-foreground">
+                  {t('dashboard.last30Days')}
+                </div>
               </div>
               <Link
                 href="/trends"
@@ -340,7 +344,7 @@ export function HabitsAnalyticsGrid({
 
             <div className="flex items-center justify-between gap-1.5 text-xs tabular-nums">
               <span className="font-semibold text-foreground truncate">
-                {currentStreak} day streak
+                {t('dashboard.dayStreak', { count: currentStreak })}
               </span>
               <span className="font-medium text-muted-foreground shrink-0">
                 {consistencyPct}%
@@ -357,7 +361,7 @@ export function HabitsAnalyticsGrid({
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <div className="text-sm font-semibold text-foreground truncate">
-                  7-Day Pace
+                  {t('dashboard.sevenDayPace')}
                 </div>
                 <div className="text-xs text-muted-foreground truncate tabular-nums">
                   {loggedWeeklyCount > 0
@@ -368,7 +372,7 @@ export function HabitsAnalyticsGrid({
               <div className="flex items-center gap-1.5 shrink-0">
                 <div className="text-right tabular-nums">
                   <div className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground leading-none">
-                    7D Bank
+                    {t('dashboard.sevenDayBank')}
                   </div>
                   <div
                     className="text-sm font-bold whitespace-nowrap mt-0.5 leading-tight"
@@ -477,7 +481,7 @@ export function HabitsAnalyticsGrid({
                     >
                       {m.avg.toLocaleString()}
                       <span className="text-[10px] font-medium text-muted-foreground ml-0.5">
-                        g avg
+                        {t('dashboard.gramsAvg')}
                       </span>
                     </div>
                   </div>
