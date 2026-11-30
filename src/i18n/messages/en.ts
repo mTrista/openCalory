@@ -759,6 +759,23 @@ export const en: Messages = {
       "Open the Automation tab in Shortcuts → tap + → Time of Day → set your preferred daily sync time (e.g., 11:30 PM), select Daily and Run Immediately → tap Next and choose your shortcut (Run Shortcut → select the shortcut you built).",
     stepsClipboard:
       '1. Get Contents of URL: Call GET {url} with header {header}.\n\n2. Get Dictionary Value & Validate:\n   - Get Value for "id" in Contents of URL.\n   - Get Value for "weight_kg" in Contents of URL.\n   - If "weight_kg" (Dictionary Value) is less than or equal to 0 -> Stop this shortcut. (Also verify "id" has a value if no entry exists today.)\n   - End If\n\n3. Parse Date & Check Deduplication File:\n   - Get Value for "recorded_at" in Contents of URL.\n   - Get dates from "recorded_at" (Dictionary Value).\n   - Get file from Shortcuts at path "opencalory-last-weight-id.txt" (with Error If Not Found turned off).\n\n4. Log Health Sample & Save ID:\n   - If File is not "id" (Dictionary Value):\n     - Log Health Sample: Type = Weight, Value = "weight_kg" (Dictionary Value) kg, Date = Dates.\n     - Text: Set to "id" (Dictionary Value).\n     - Save Text to Shortcuts (path: "opencalory-last-weight-id.txt", with Overwrite If File Already Exists turned on).\n   - End If\n\n5. Automate Daily Sync: Open the Automation tab in Shortcuts -> tap + -> Time of Day -> set your preferred daily sync time (e.g., 11:30 PM), select Daily and Run Immediately -> tap Next and choose your shortcut (Run Shortcut -> select the shortcut you built).',
+    importTitle: "Import weight from Apple Health (Keep scale)",
+    importHint:
+      "Keep writes weight into Apple Health; this shortcut POSTs today's Body Mass into openCalory. Then tap Sync Now in the app.",
+    importEndpoint: "Import Endpoint (POST)",
+    copyImportUrl: "Copy Import URL",
+    importGuideTitle: "4-Step Import Shortcut (Health → openCalory)",
+    copyImportSteps: "Copy Import Steps",
+    importStep1:
+      "Find Health Samples: Type = Body Mass (Weight), Sort by End Date newest first, Limit 1.",
+    importStep2:
+      "Get Details of Health Sample → Value (use kg; convert if your Health unit is lb).",
+    importStep3:
+      "Get Contents of URL: Method POST, URL = import endpoint, Header Authorization: Bearer <key>, Request Body JSON: {\"weight_kg\": Value, \"tz\": \"America/New_York\"}.",
+    importStep4:
+      "Open openCalory in Safari and tap Sync Now so the imported weigh-in appears in Trends.",
+    importStepsClipboard:
+      '1. Find Health Samples: Type = Body Mass (Weight), Sort by End Date newest first, Limit 1.\n\n2. Get Details of Health Sample → Value (kg).\n\n3. Get Contents of URL: Method POST\n   URL: {url}\n   Header: {header}\n   Request Body (JSON): {"weight_kg": <Health Value in kg>, "tz": "{tz}"}\n\n4. Open openCalory and tap Sync Now to pull the weigh-in into the app.',
   },
   settingsBackup: {
     title: "Data Backup & Restore",

@@ -734,6 +734,23 @@ export const zhCN: Messages = {
       "打开「快捷指令」的「自动化」标签 → 点 + →「一天中的时间」→ 设置偏好的每日同步时间（如 23:30），选择「每天」和「立即运行」→ 点「下一步」并选择你的快捷指令（运行快捷指令 → 选择刚建好的快捷指令）。",
     stepsClipboard:
       '1. 获取 URL 内容：使用请求头 {header} 调用 GET {url}。\n\n2. 获取字典值并校验：\n   - 从「URL 内容」中获取 "id"。\n   - 从「URL 内容」中获取 "weight_kg"。\n   - 若 "weight_kg"（字典值）小于或等于 0 → 停止此快捷指令。（若今日无记录，也请确认 "id" 有值。）\n   - 结束如果\n\n3. 解析日期并检查去重文件：\n   - 从「URL 内容」中获取 "recorded_at"。\n   - 从 "recorded_at"（字典值）获取日期。\n   - 从「快捷指令」获取文件，路径为 "opencalory-last-weight-id.txt"（关闭「未找到时报错」）。\n\n4. 记录健康样本并保存 ID：\n   - 若「文件」不等于 "id"（字典值）：\n     - 记录健康样本：类型 = 体重，数值 = "weight_kg"（字典值）kg，日期 = 日期。\n     - 文本：设为 "id"（字典值）。\n     - 将「文本」保存到「快捷指令」（路径："opencalory-last-weight-id.txt"，开启「若文件已存在则覆盖」）。\n   - 结束如果\n\n5. 自动化每日同步：打开「快捷指令」的「自动化」标签 → 点 + →「一天中的时间」→ 设置偏好的每日同步时间（如 23:30），选择「每天」和「立即运行」→ 点「下一步」并选择你的快捷指令（运行快捷指令 → 选择刚建好的快捷指令）。',
+    importTitle: "从苹果健康导入体重（Keep 秤）",
+    importHint:
+      "Keep 把体重写入苹果健康后，用此快捷指令 POST 到 openCalory；再到 app 点「立即同步」。",
+    importEndpoint: "导入接口（POST）",
+    copyImportUrl: "复制导入 URL",
+    importGuideTitle: "四步导入快捷指令（健康 → openCalory）",
+    copyImportSteps: "复制导入步骤",
+    importStep1:
+      "Find Health Samples：Type = Body Mass（体重），按 End Date 最新优先，Limit 1。",
+    importStep2:
+      "Get Details of Health Sample → Value（请用 kg；若健康里是 lb 先换算）。",
+    importStep3:
+      "Get Contents of URL：Method POST，URL = 导入接口，Header Authorization: Bearer <密钥>，Request Body JSON：{\"weight_kg\": Value, \"tz\": \"America/New_York\"}。",
+    importStep4:
+      "打开 openCalory，点「立即同步」，导入的称重会出现在趋势里。",
+    importStepsClipboard:
+      '1. Find Health Samples：Type = Body Mass（体重），按 End Date 最新优先，Limit 1。\n\n2. Get Details of Health Sample → Value（kg）。\n\n3. Get Contents of URL：Method POST\n   URL：{url}\n   Header：{header}\n   Request Body（JSON）：{"weight_kg": <健康体重 kg>, "tz": "{tz}"}\n\n4. 打开 openCalory 并点「立即同步」拉入称重。',
   },
   settingsBackup: {
     title: "数据备份与恢复",

@@ -1,5 +1,5 @@
-import crypto from 'node:crypto';
 import { NextResponse } from 'next/server';
+import { requireShortcutAuth } from '@/lib/auth/shortcut-auth';
 import { NO_STORE_HEADERS } from '@/lib/auth/sync-auth';
 import {
   getLatestWeightLog,
@@ -9,7 +9,7 @@ import {
 export const dynamic = 'force-dynamic';
 
 const KG_TO_LB = 2.20462;
-const DEFAULT_TIMEZONE = 'Asia/Manila';
+const DEFAULT_TIMEZONE = 'America/New_York';
 
 const EMPTY_WEIGHT_RESPONSE = {
   id: null,
@@ -51,36 +51,9 @@ function getTodayDateInTimezone(timeZone: string, now: Date = new Date()): strin
   }
 }
 
-function extractBearerToken(authHeader: string | null): string | null {
-  if (!authHeader) return null;
-  const match = /^Bearer\s+(.+)$/i.exec(authHeader.trim());
-  return match ? match[1].trim() : null;
-}
-
-function verifyShortcutApiKey(candidate: string, secret: string): boolean {
-  if (!secret || !candidate) return false;
-  const digestA = crypto.createHmac('sha256', secret).update(candidate, 'utf8').digest();
-  const digestB = crypto.createHmac('sha256', secret).update(secret, 'utf8').digest();
-  return crypto.timingSafeEqual(digestA, digestB);
-}
-
 export async function GET(request: Request) {
-  const configuredSecret = process.env.SHORTCUT_API_KEY?.trim() ?? '';
-
-  if (!configuredSecret) {
-    return NextResponse.json(
-      { error: 'SHORTCUT_API_KEY is not configured on the server.' },
-      { status: 503, headers: NO_STORE_HEADERS }
-    );
-  }
-
-  const token = extractBearerToken(request.headers.get('authorization'));
-  if (!token || !verifyShortcutApiKey(token, configuredSecret)) {
-    return NextResponse.json(
-      { error: 'Unauthorized' },
-      { status: 401, headers: NO_STORE_HEADERS }
-    );
-  }
+  const auth = requireShortcutAuth(request);
+  if ('response' in auth) return auth.response;
 
   const { searchParams } = new URL(request.url);
   const dateParam = searchParams.get('date')?.trim() ?? '';
@@ -100,7 +73,10 @@ export async function GET(request: Request) {
     const resolvedDate = getTodayDateInTimezone(timeZone);
     if (!resolvedDate) {
       return NextResponse.json(
-        { error: 'Invalid tz parameter. Expected a valid IANA timezone (e.g. Asia/Manila).' },
+        {
+          error:
+            'Invalid tz parameter. Expected a valid IANA timezone (e.g. America/New_York).',
+        },
         { status: 400, headers: NO_STORE_HEADERS }
       );
     }

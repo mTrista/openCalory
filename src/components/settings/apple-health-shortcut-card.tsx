@@ -23,9 +23,9 @@ export function AppleHealthShortcutCard() {
   const [connected, setConnected] = useState(false);
   const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
   const [isChecking, setIsChecking] = useState(false);
-  const [copiedField, setCopiedField] = useState<'url' | 'header' | 'steps' | null>(
-    null
-  );
+  const [copiedField, setCopiedField] = useState<
+    'url' | 'header' | 'steps' | 'importUrl' | 'importSteps' | null
+  >(null);
   const [origin, setOrigin] = useState('https://your-opencalory.vercel.app');
   const [timeZone, setTimeZone] = useState('America/New_York');
 
@@ -42,6 +42,7 @@ export function AppleHealthShortcutCard() {
   }, []);
 
   const endpointUrl = `${origin}/api/weight/latest?tz=${encodeURIComponent(timeZone)}`;
+  const importEndpointUrl = `${origin}/api/weight/import`;
   const authHeaderSnippet = 'Authorization: Bearer YOUR_SHORTCUT_API_KEY';
 
   const latestEntry = useLiveQuery(async () => {
@@ -95,7 +96,7 @@ export function AppleHealthShortcutCard() {
   }, [checkShortcutStatus]);
 
   const handleCopy = async (
-    field: 'url' | 'header' | 'steps',
+    field: 'url' | 'header' | 'steps' | 'importUrl' | 'importSteps',
     text: string
   ) => {
     triggerHaptic(8);
@@ -130,6 +131,12 @@ export function AppleHealthShortcutCard() {
   const shortcutStepsText = t('settingsApple.stepsClipboard', {
     url: endpointUrl,
     header: authHeaderSnippet,
+  });
+
+  const importStepsText = t('settingsApple.importStepsClipboard', {
+    url: importEndpointUrl,
+    header: authHeaderSnippet,
+    tz: timeZone,
   });
 
   return (
@@ -392,6 +399,75 @@ export function AppleHealthShortcutCard() {
             </span>{' '}
             {t('settingsApple.step5Body')}
           </li>
+        </ol>
+      </div>
+
+      {/* Import from Apple Health (Keep → Health → openCalory) */}
+      <div className="bg-surface-sub rounded-xl p-3 space-y-2.5 text-xs mt-2.5">
+        <div className="space-y-0.5">
+          <div className="font-semibold text-foreground">
+            {t('settingsApple.importTitle')}
+          </div>
+          <p className="text-[11px] text-muted-foreground leading-relaxed">
+            {t('settingsApple.importHint')}
+          </p>
+        </div>
+
+        <div className="space-y-1">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] text-muted-foreground">
+              {t('settingsApple.importEndpoint')}
+            </span>
+            <button
+              type="button"
+              onClick={() => void handleCopy('importUrl', importEndpointUrl)}
+              className="tactile-press inline-flex items-center gap-1 text-[11px] font-semibold text-foreground hover:opacity-80"
+            >
+              {copiedField === 'importUrl' ? (
+                <>
+                  <Check className="w-3 h-3 text-[var(--macro-carbs)]" aria-hidden="true" />
+                  <span>{t('settingsApple.copied')}</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="w-3 h-3" aria-hidden="true" />
+                  <span>{t('settingsApple.copyImportUrl')}</span>
+                </>
+              )}
+            </button>
+          </div>
+          <div className="font-mono text-[11px] text-foreground bg-card border border-border rounded-lg px-2.5 py-1.5 break-all">
+            {importEndpointUrl}
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between gap-2 pt-1">
+          <span className="font-semibold text-foreground">
+            {t('settingsApple.importGuideTitle')}
+          </span>
+          <button
+            type="button"
+            onClick={() => void handleCopy('importSteps', importStepsText)}
+            className="tactile-press inline-flex items-center gap-1 text-[11px] font-semibold text-foreground hover:opacity-80"
+          >
+            {copiedField === 'importSteps' ? (
+              <>
+                <Check className="w-3 h-3 text-[var(--macro-carbs)]" aria-hidden="true" />
+                <span>{t('settingsApple.copiedGuide')}</span>
+              </>
+            ) : (
+              <>
+                <Copy className="w-3 h-3" aria-hidden="true" />
+                <span>{t('settingsApple.copyImportSteps')}</span>
+              </>
+            )}
+          </button>
+        </div>
+        <ol className="list-decimal list-inside space-y-2 text-[11px] text-muted-foreground leading-relaxed">
+          <li>{t('settingsApple.importStep1')}</li>
+          <li>{t('settingsApple.importStep2')}</li>
+          <li>{t('settingsApple.importStep3')}</li>
+          <li>{t('settingsApple.importStep4')}</li>
         </ol>
       </div>
       </details>

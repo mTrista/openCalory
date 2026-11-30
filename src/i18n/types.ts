@@ -739,6 +739,17 @@ export type Messages = {
     step5Title: string;
     step5Body: string;
     stepsClipboard: string;
+    importTitle: string;
+    importHint: string;
+    importEndpoint: string;
+    copyImportUrl: string;
+    importGuideTitle: string;
+    copyImportSteps: string;
+    importStep1: string;
+    importStep2: string;
+    importStep3: string;
+    importStep4: string;
+    importStepsClipboard: string;
   };
   settingsBackup: {
     title: string;
