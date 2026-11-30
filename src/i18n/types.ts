@@ -255,6 +255,10 @@ export type Messages = {
     observedTdeeDesc: string;
     rangeAria: string;
     analyticsRangeAria: string;
+    range7d: string;
+    range14d: string;
+    range30d: string;
+    range90d: string;
     netSurplus: string;
     netDeficit: string;
     onTarget: string;

@@ -18,7 +18,7 @@ import { aggregateDailySummary } from '@/lib/nutrition/daily-summary';
 import { scaleNutrition } from '@/lib/nutrition/scaling';
 import { SyncUnlockCard } from '@/components/auth/sync-unlock-modal';
 import { triggerHaptic } from '@/lib/motion';
-import { useT } from '@/i18n/provider';
+import { useLocale, useT } from '@/i18n/provider';
 import type { AiMealIdea } from '@/lib/ai/schemas';
 import type { UserGoals } from '@/types/nutrition';
 
@@ -67,6 +67,7 @@ function computeIdeaTotals(idea: AiMealIdea) {
 
 export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProps) {
   const t = useT();
+  const { dateLocale } = useLocale();
   const storeDate = useLoggerStore((s) => s.activeDate);
   const syncAuthLocked = useLoggerStore((s) => s.syncAuthLocked);
   const effectiveDate = date || storeDate;
@@ -243,7 +244,7 @@ export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProp
                 {t('scanner.mealIdeas')}
               </h2>
               <p className="text-[11px] text-muted-foreground">
-                Fill remaining macros for {formatHumanDate(effectiveDate)}
+                Fill remaining macros for {formatHumanDate(effectiveDate, dateLocale)}
               </p>
             </div>
           </div>

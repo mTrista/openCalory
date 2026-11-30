@@ -13,7 +13,7 @@ import {
   isTestEnvironment,
   triggerHaptic,
 } from '@/lib/motion';
-import { useT } from '@/i18n/provider';
+import { useLocale, useT } from '@/i18n/provider';
 
 export interface CopyFromDateDrawerProps {
   open: boolean;
@@ -34,6 +34,7 @@ function CopyFromDateContent({
   onClose: () => void;
 }) {
   const t = useT();
+  const { dateLocale } = useLocale();
   const yesterdayIso = useMemo(() => offsetIsoDate(targetDate, -1), [targetDate]);
   const twoDaysAgoIso = useMemo(() => offsetIsoDate(targetDate, -2), [targetDate]);
   const lastWeekIso = useMemo(() => offsetIsoDate(targetDate, -7), [targetDate]);
@@ -180,7 +181,7 @@ function CopyFromDateContent({
                 {t('copyDate.title')}
               </h2>
               <p className="text-[11px] text-muted-foreground tabular-nums truncate">
-                {t('copyDate.copyInto')} {formatHumanDate(targetDate)}
+                {t('copyDate.copyInto')} {formatHumanDate(targetDate, dateLocale)}
               </p>
             </div>
           </div>

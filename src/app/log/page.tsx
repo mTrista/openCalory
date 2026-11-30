@@ -40,10 +40,13 @@ function formatDisplayDate(
   const [y, m, day] = parts;
   const dateObj = new Date(y, m - 1, day);
   const dayName = dateObj.toLocaleDateString(dateLocale, { weekday: 'short' });
-  const monthName = dateObj.toLocaleDateString(dateLocale, { month: 'short' });
+  const monthDay = dateObj.toLocaleDateString(dateLocale, {
+    month: 'short',
+    day: 'numeric',
+  });
 
   return {
-    label: isToday ? `${todayPrefix}, ${monthName} ${day}` : `${dayName}, ${monthName} ${day}`,
+    label: isToday ? `${todayPrefix}, ${monthDay}` : `${dayName}, ${monthDay}`,
     isToday,
   };
 }

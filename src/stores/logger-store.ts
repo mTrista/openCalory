@@ -76,24 +76,28 @@ export function getTodayIsoDate(): string {
   return `${year}-${month}-${day}`;
 }
 
-export function formatHumanDate(iso: string): string {
+export function formatHumanDate(iso: string, dateLocale = 'en-US'): string {
   const parts = (iso || '').split('-').map(Number);
   if (parts.length !== 3 || parts.some(isNaN)) return iso;
   const [y, m, day] = parts;
   const dateObj = new Date(y, m - 1, day);
-  const monthName = dateObj.toLocaleDateString('en-US', { month: 'short' });
+  const monthDay = dateObj.toLocaleDateString(dateLocale, {
+    month: 'short',
+    day: 'numeric',
+  });
+  const isZh = dateLocale.toLowerCase().startsWith('zh');
   const todayIso = getTodayIsoDate();
   if (iso === todayIso) {
-    return `Today, ${monthName} ${day}`;
+    return `${isZh ? '今天' : 'Today'}, ${monthDay}`;
   }
   const yest = new Date();
   yest.setDate(yest.getDate() - 1);
   const yestIso = `${yest.getFullYear()}-${String(yest.getMonth() + 1).padStart(2, '0')}-${String(yest.getDate()).padStart(2, '0')}`;
   if (iso === yestIso) {
-    return `Yesterday, ${monthName} ${day}`;
+    return `${isZh ? '昨天' : 'Yesterday'}, ${monthDay}`;
   }
-  const dayName = dateObj.toLocaleDateString('en-US', { weekday: 'short' });
-  return `${dayName}, ${monthName} ${day}`;
+  const dayName = dateObj.toLocaleDateString(dateLocale, { weekday: 'short' });
+  return `${dayName}, ${monthDay}`;
 }
 
 export const useLoggerStore = create<LoggerState>((set) => ({

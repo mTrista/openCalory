@@ -25,7 +25,7 @@ import {
 import { startBarcodeVideoScan } from '@/lib/scanner/barcode-decoder';
 import { useLoggerStore, getTodayIsoDate, formatHumanDate } from '@/stores/logger-store';
 import { CustomFoodModal } from '@/components/recipes/custom-food-modal';
-import { useT } from '@/i18n/provider';
+import { useLocale, useT } from '@/i18n/provider';
 import { AddBarcodeProductModal } from './add-barcode-product-modal';
 import type { FoodItem, FoodLogEntry, FoodServingOption } from '@/types/nutrition';
 
@@ -61,6 +61,7 @@ function BarcodeScannerContent({
   onClose: () => void;
 }) {
   const t = useT();
+  const { dateLocale } = useLocale();
   const storeDate = useLoggerStore((s) => s.activeDate);
   const storeMealSlot = useLoggerStore((s) => s.activeMealSlot);
 
@@ -319,7 +320,7 @@ function BarcodeScannerContent({
                     : t('barcode.title')}
                 </h2>
                 <p className="text-[11px] text-muted-foreground">
-                  Logging for {formatHumanDate(effectiveDate)}
+                  Logging for {formatHumanDate(effectiveDate, dateLocale)}
                 </p>
               </div>
             </div>

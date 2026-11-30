@@ -26,7 +26,7 @@ import {
 import { useLoggerStore, formatHumanDate } from "@/stores/logger-store";
 import { useOptionalTheme } from "@/components/theme/theme-provider";
 import { useFocusTrap } from "@/hooks/use-focus-trap";
-import { useT } from "@/i18n/provider";
+import { useLocale, useT } from "@/i18n/provider";
 import { db } from "@/lib/db/opencalory-db";
 import { copyLogsFromDate, offsetIsoDate } from "@/lib/recipes/recipe-builder";
 import { searchStaples } from "@/lib/foods/staples-search";
@@ -97,6 +97,7 @@ function CommandPaletteDialog() {
   const setSearchInitialQuery = useLoggerStore((s) => s.setSearchInitialQuery);
   const showUndoToast = useLoggerStore((s) => s.showUndoToast);
   const t = useT();
+  const { dateLocale } = useLocale();
 
   const themeCtx = useOptionalTheme();
   const [query, setQuery] = useState("");
@@ -215,7 +216,7 @@ function CommandPaletteDialog() {
         id: "action-copy-yesterday",
         section: "Log & Actions",
         label: t("commands.copyYesterday"),
-        hint: `Duplicate previous day into ${formatHumanDate(activeDate)}`,
+        hint: `Duplicate previous day into ${formatHumanDate(activeDate, dateLocale)}`,
         icon: RotateCcw,
         onSelect: closeAnd(async () => {
           try {

@@ -14,7 +14,7 @@ import {
 } from '@/lib/motion';
 import { ShakeOnError } from '@/components/motion/motion-primitives';
 import { useFocusTrap } from '@/hooks/use-focus-trap';
-import { useT } from '@/i18n/provider';
+import { useLocale, useT } from '@/i18n/provider';
 import type { FoodLogEntry } from '@/types/nutrition';
 
 const QUICK_ADD_DRAFT_KEY = 'macro_quick_add_draft_v1';
@@ -56,6 +56,7 @@ interface QuickAddContentProps {
 
 function QuickAddContent({ date, mealSlot, onClose }: QuickAddContentProps) {
   const t = useT();
+  const { dateLocale } = useLocale();
   const defaultName = t('quickAdd.defaultName');
   const storeDate = useLoggerStore((s) => s.activeDate);
   const storeMealSlot = useLoggerStore((s) => s.activeMealSlot);
@@ -277,7 +278,7 @@ function QuickAddContent({ date, mealSlot, onClose }: QuickAddContentProps) {
             <div>
               <h2 className="text-sm font-semibold text-foreground">{t('quickAdd.title')}</h2>
               <p className="text-[11px] text-muted-foreground">
-                {t('quickAdd.loggingFor', { date: formatHumanDate(effectiveDate) })}
+                {t('quickAdd.loggingFor', { date: formatHumanDate(effectiveDate, dateLocale) })}
               </p>
             </div>
           </div>

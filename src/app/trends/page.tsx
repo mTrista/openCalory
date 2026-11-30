@@ -35,12 +35,13 @@ import { triggerHaptic } from '@/lib/motion';
 import { useT } from '@/i18n/provider';
 import type { FoodLogEntry, UserGoals, WeightLogEntry } from '@/types/nutrition';
 
-const RANGE_OPTIONS = [
-  { value: '7', label: '7D' },
-  { value: '14', label: '14D' },
-  { value: '30', label: '30D' },
-  { value: '90', label: '90D' },
-] as const;
+const RANGE_VALUES = ['7', '14', '30', '90'] as const;
+const RANGE_LABEL_KEYS = {
+  '7': 'trends.range7d',
+  '14': 'trends.range14d',
+  '30': 'trends.range30d',
+  '90': 'trends.range90d',
+} as const;
 
 function offsetIsoDate(iso: string, dayOffset: number): string {
   const [y, m, d] = iso.split('-').map(Number);
@@ -258,7 +259,10 @@ export default function TrendsPage() {
               }}
               className="bg-card border border-border/50 p-0.5"
               buttonClassName="px-3 py-2 sm:py-1 text-xs"
-              options={RANGE_OPTIONS}
+              options={RANGE_VALUES.map((value) => ({
+                value,
+                label: t(RANGE_LABEL_KEYS[value]),
+              }))}
             />
 
             <button
