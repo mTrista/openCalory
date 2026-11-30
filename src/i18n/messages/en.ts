@@ -304,6 +304,14 @@ export const en: Messages = {
     emptyCustomFoods: "No Custom Foods or Barcodes Yet",
     emptyRecipesSearch: "No matching recipes",
     emptyCustomSearch: "No matching custom foods",
+    emptyRecipesBody:
+      "Build custom composite meals with calculated macro targets and serving portions. Stored 100% offline in IndexedDB.",
+    emptyRecipesSearchBody:
+      "Try a different recipe name or create a new recipe with this title.",
+    emptyCustomFoodsBody:
+      "Create standalone custom foods or barcode products with optional AI Nutrition Label OCR.",
+    emptyCustomSearchBody:
+      "Try a different search term or create a new custom food.",
     pin: "Pin",
     unpin: "Unpin",
     log: "Log",

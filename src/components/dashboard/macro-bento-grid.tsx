@@ -334,7 +334,7 @@ export function MacroBentoGrid({
           {/* Fiber subtle secondary line */}
           <div className="flex items-center justify-center text-xs text-muted-foreground tabular-nums">
             <span>
-              Fiber:{' '}
+              {t('common.fiber')}:{' '}
               <strong className="text-foreground font-semibold">
                 {mode === 'consumed'
                   ? fiber.consumed.toLocaleString()

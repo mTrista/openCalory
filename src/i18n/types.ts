@@ -314,6 +314,10 @@ export type Messages = {
     emptyCustomFoods: string;
     emptyRecipesSearch: string;
     emptyCustomSearch: string;
+    emptyRecipesBody: string;
+    emptyRecipesSearchBody: string;
+    emptyCustomFoodsBody: string;
+    emptyCustomSearchBody: string;
     pin: string;
     unpin: string;
     log: string;

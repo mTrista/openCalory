@@ -295,6 +295,12 @@ export const zhCN: Messages = {
     emptyCustomFoods: "还没有自定义食物或条码",
     emptyRecipesSearch: "没有匹配的食谱",
     emptyCustomSearch: "没有匹配的自定义食物",
+    emptyRecipesBody:
+      "用计算出的宏量目标与份量，组合自定义餐食。数据 100% 离线保存在 IndexedDB。",
+    emptyRecipesSearchBody: "试试其他食谱名称，或用这个标题新建一份食谱。",
+    emptyCustomFoodsBody:
+      "创建独立自定义食物或条码商品，也可选用 AI 营养标签识别。",
+    emptyCustomSearchBody: "试试其他搜索词，或新建一份自定义食物。",
     pin: "置顶",
     unpin: "取消置顶",
     log: "记录",

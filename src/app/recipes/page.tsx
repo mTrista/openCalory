@@ -695,8 +695,8 @@ export default function RecipesPage() {
                   </h2>
                   <p className="text-xs sm:text-sm text-muted-foreground max-w-md mx-auto mt-1.5 leading-relaxed">
                     {searchQuery
-                      ? 'Try a different recipe name or create a new recipe with this title.'
-                      : 'Build custom composite meals with calculated macro targets and serving portions. Stored 100% offline in IndexedDB.'}
+                      ? t('recipes.emptyRecipesSearchBody')
+                      : t('recipes.emptyRecipesBody')}
                   </p>
                 </div>
                 <div>
@@ -892,8 +892,8 @@ export default function RecipesPage() {
                   </h2>
                   <p className="text-xs sm:text-sm text-muted-foreground max-w-md mx-auto mt-1.5 leading-relaxed">
                     {customFoodSearchQuery
-                      ? 'Try a different search term or create a new custom food.'
-                      : 'Create standalone custom foods or barcode products with optional AI Nutrition Label OCR.'}
+                      ? t('recipes.emptyCustomSearchBody')
+                      : t('recipes.emptyCustomFoodsBody')}
                   </p>
                 </div>
                 <div>
