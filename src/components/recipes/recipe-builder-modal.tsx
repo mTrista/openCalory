@@ -672,7 +672,7 @@ export function RecipeBuilderModal({
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="sm:col-span-2 space-y-1">
               <label htmlFor="recipe-title" className="font-semibold text-foreground">
-                Recipe Name
+                {t('recipeModal.recipeName')}
               </label>
               <input
                 id="recipe-title"
@@ -756,7 +756,7 @@ export function RecipeBuilderModal({
                   {t('recipeModal.overrideCooked')}
                 </span>
                 <span className="text-[11px] text-muted-foreground block">
-                  Scale per-100g macros by final cooked batch weight
+                  {t('recipeModal.overrideCookedHint')}
                 </span>
               </div>
               <button
@@ -795,7 +795,7 @@ export function RecipeBuilderModal({
                     type="number"
                     min="1"
                     step="any"
-                    placeholder="e.g. 750"
+                    placeholder={t('recipeModal.cookedWeightPlaceholder')}
                     value={cookedWeightInput}
                     onChange={(e) => setCookedWeightInput(e.target.value)}
                     className="w-28 bg-card rounded-xl px-2.5 py-1.5 text-base sm:text-xs text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-ring tabular-nums"
@@ -804,11 +804,20 @@ export function RecipeBuilderModal({
                 <div className="text-[11px] text-muted-foreground tabular-nums font-medium">
                   {effectiveCookedWeightGrams && totals.totalGrams > 0 ? (
                     <span>
-                      {effectiveCookedWeightGrams}g cooked / {totals.totalGrams}g raw Â·{' '}
-                      {Math.round((effectiveCookedWeightGrams / totals.totalGrams) * 100)}% yield
+                      {t('recipeModal.cookedRawYield', {
+                        cooked: effectiveCookedWeightGrams,
+                        raw: totals.totalGrams,
+                        pct: Math.round(
+                          (effectiveCookedWeightGrams / totals.totalGrams) * 100
+                        ),
+                      })}
                     </span>
                   ) : (
-                    <span>Raw batch weight: {totals.totalGrams}g</span>
+                    <span>
+                      {t('recipeModal.rawBatchWeight', {
+                        grams: totals.totalGrams,
+                      })}
+                    </span>
                   )}
                 </div>
               </div>
@@ -858,10 +867,10 @@ export function RecipeBuilderModal({
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <span className="font-semibold text-foreground">
-                Ingredients ({ingredients.length})
+                {t('recipeModal.ingredientsCount', { count: ingredients.length })}
               </span>
               <span className="text-muted-foreground tabular-nums text-[11px]">
-                {totals.totalGrams}g total weight
+                {t('recipeModal.totalWeight', { grams: totals.totalGrams })}
               </span>
             </div>
 
@@ -875,10 +884,13 @@ export function RecipeBuilderModal({
                     <div className="min-w-0 flex-1 pr-2">
                       <div className="font-medium text-foreground truncate">{ing.name}</div>
                       <div className="text-[11px] text-muted-foreground tabular-nums">
-                        {Math.round(ing.nutritionSnapshot.calories)} {t('common.kcal')} Â·{' '}
-                        {Math.round(ing.nutritionSnapshot.protein)}P Â·{' '}
-                        {Math.round(ing.nutritionSnapshot.carbs)}C Â·{' '}
-                        {Math.round(ing.nutritionSnapshot.fat)}F
+                        {Math.round(ing.nutritionSnapshot.calories)} {t('common.kcal')} ·{' '}
+                        {Math.round(ing.nutritionSnapshot.protein)}
+                        {t('common.proteinLetter')} ·{' '}
+                        {Math.round(ing.nutritionSnapshot.carbs)}
+                        {t('common.carbsLetter')} ·{' '}
+                        {Math.round(ing.nutritionSnapshot.fat)}
+                        {t('common.fatLetter')}
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
@@ -896,7 +908,7 @@ export function RecipeBuilderModal({
                       <button
                         type="button"
                         onClick={() => handleRemoveIngredient(idx)}
-                        aria-label={`Remove ${ing.name}`}
+                        aria-label={t('recipeModal.removeIngredient', { name: ing.name })}
                         className="touch-target macro-spring active:scale-90 p-1 rounded-full text-muted-foreground hover:text-foreground"
                       >
                         <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -907,7 +919,7 @@ export function RecipeBuilderModal({
               </div>
             ) : (
               <div className="bg-surface-sub/50 border border-dashed border-border rounded-xl p-3 text-center text-muted-foreground text-[11px]">
-                No ingredients added yet. Search foods or enter manual values below.
+                {t('recipeModal.noIngredients')}
               </div>
             )}
           </div>
@@ -915,7 +927,7 @@ export function RecipeBuilderModal({
           {/* Search Full Food Database to Add */}
           <div className="space-y-2 pt-2 border-t border-border/60">
             <span className="font-semibold text-foreground">
-              Add from Food Database (Custom, Staples, USDA & OFF)
+              {t('recipeModal.addFromDb')}
             </span>
             <div className="relative">
               <Search
@@ -952,13 +964,15 @@ export function RecipeBuilderModal({
                       </span>
                       {food.brand && (
                         <span className="truncate text-[10px] text-muted-foreground">
-                          Â· {food.brand}
+                          · {food.brand}
                         </span>
                       )}
                     </div>
                     <span className="text-[11px] text-muted-foreground tabular-nums shrink-0">
                       {food.nutrientsPerBasis.calories} {t('common.kcal')} /{' '}
-                      {food.basis === 'perServing' ? 'srv' : '100g'}
+                      {food.basis === 'perServing'
+                        ? t('recipeModal.perServingShort')
+                        : '100g'}
                     </span>
                   </button>
                 ))}
@@ -975,14 +989,14 @@ export function RecipeBuilderModal({
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <input
                 type="text"
-                placeholder="Ingredient name (e.g. Olive Oil)"
+                placeholder={t('recipeModal.ingredientNamePlaceholder')}
                 value={manualName}
                 onChange={(e) => setManualName(e.target.value)}
                 className="sm:col-span-2 bg-surface-sub rounded-xl px-2.5 py-2 text-base sm:text-xs text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-ring"
               />
               <input
                 type="number"
-                placeholder="Weight (g)"
+                placeholder={t('recipeModal.weightGPlaceholder')}
                 value={manualGrams}
                 onChange={(e) => setManualGrams(e.target.value)}
                 className="bg-surface-sub rounded-xl px-2.5 py-2 text-base sm:text-xs text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-ring tabular-nums"
