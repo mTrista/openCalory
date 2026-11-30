@@ -32,6 +32,7 @@ import {
 } from '@/components/motion/motion-primitives';
 import { useLoggerStore } from '@/stores/logger-store';
 import { triggerHaptic } from '@/lib/motion';
+import { useT } from '@/i18n/provider';
 import type { FoodLogEntry, UserGoals, WeightLogEntry } from '@/types/nutrition';
 
 const RANGE_OPTIONS = [
@@ -39,11 +40,6 @@ const RANGE_OPTIONS = [
   { value: '14', label: '14D' },
   { value: '30', label: '30D' },
   { value: '90', label: '90D' },
-] as const;
-
-const INTAKE_MODE_OPTIONS = [
-  { value: 'calories', label: 'Calories' },
-  { value: 'macros', label: 'Macros' },
 ] as const;
 
 function offsetIsoDate(iso: string, dayOffset: number): string {
@@ -95,6 +91,11 @@ function formatSignedKcal(val: number): string {
 }
 
 export default function TrendsPage() {
+  const t = useT();
+  const intakeModeOptions = [
+    { value: 'calories' as const, label: t('trends.calories') },
+    { value: 'macros' as const, label: t('trends.macros') },
+  ];
   const [today, setToday] = useState<string>(() => toLocalIsoDate(Date.now()));
   const [nowMs, setNowMs] = useState<number>(0);
 
@@ -239,10 +240,10 @@ export default function TrendsPage() {
         <header className="flex flex-wrap items-end justify-between gap-3">
           <div className="min-w-0">
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-              Trends
+              {t('trends.title')}
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-              Weight trend, observed expenditure &amp; multi-day nutrition
+              {t('trends.subtitle')}
             </p>
           </div>
 
@@ -266,7 +267,7 @@ export default function TrendsPage() {
               className="touch-target tactile-press inline-flex items-center gap-1 px-3.5 min-h-[44px] sm:min-h-[36px] py-2 sm:py-1.5 rounded-full bg-foreground text-background text-xs font-semibold hover:opacity-90 shrink-0"
             >
               <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Weigh In</span>
+              <span>{t('trends.weighIn')}</span>
             </button>
 
             <SettingsHeaderLink />
@@ -554,7 +555,7 @@ export default function TrendsPage() {
                 }}
                 className="bg-surface-sub p-0.5"
                 buttonClassName="px-2.5 py-1 text-[11px]"
-                options={INTAKE_MODE_OPTIONS}
+                options={intakeModeOptions}
               />
             </div>
 

@@ -19,6 +19,7 @@ import {
 } from "@/lib/motion";
 import { MotionModalOverlay } from "@/components/motion/motion-primitives";
 import { useFocusTrap } from "@/hooks/use-focus-trap";
+import { useT } from "@/i18n/provider";
 
 export type QuickActionType =
   | "ai-scan"
@@ -41,37 +42,6 @@ interface ActionItem {
   accentColor: string;
 }
 
-const ACTION_ITEMS: ActionItem[] = [
-  {
-    id: "ai-scan",
-    label: "AI Meal Scan",
-    sublabel: "Photo or description estimate",
-    icon: Sparkles,
-    accentColor: "text-foreground liquid-pill-glass",
-  },
-  {
-    id: "barcode",
-    label: "Barcode Scan",
-    sublabel: "Instant packaged food lookup",
-    icon: ScanBarcode,
-    accentColor: "text-foreground liquid-pill-glass",
-  },
-  {
-    id: "search",
-    label: "Quick Search",
-    sublabel: "Verified USDA & custom foods",
-    icon: Search,
-    accentColor: "text-foreground liquid-pill-glass",
-  },
-  {
-    id: "quick-add",
-    label: "Quick Add Macros",
-    sublabel: "Direct calories and macro entry",
-    icon: Zap,
-    accentColor: "text-foreground liquid-pill-glass",
-  },
-];
-
 export function QuickActionDock({
   open = true,
   onAction,
@@ -80,7 +50,39 @@ export function QuickActionDock({
   const buttonRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const sheetRef = useRef<HTMLDivElement | null>(null);
   const isTest = isTestEnvironment();
+  const t = useT();
   useFocusTrap(sheetRef, open);
+
+  const ACTION_ITEMS: ActionItem[] = [
+    {
+      id: "ai-scan",
+      label: t("quickActions.aiScan"),
+      sublabel: t("quickActions.aiScanSub"),
+      icon: Sparkles,
+      accentColor: "text-foreground liquid-pill-glass",
+    },
+    {
+      id: "barcode",
+      label: t("quickActions.barcode"),
+      sublabel: t("quickActions.barcodeSub"),
+      icon: ScanBarcode,
+      accentColor: "text-foreground liquid-pill-glass",
+    },
+    {
+      id: "search",
+      label: t("quickActions.search"),
+      sublabel: t("quickActions.searchSub"),
+      icon: Search,
+      accentColor: "text-foreground liquid-pill-glass",
+    },
+    {
+      id: "quick-add",
+      label: t("quickActions.quickAdd"),
+      sublabel: t("quickActions.quickAddSub"),
+      icon: Zap,
+      accentColor: "text-foreground liquid-pill-glass",
+    },
+  ];
 
   useEffect(() => {
     if (!open) return;
@@ -124,7 +126,7 @@ export function QuickActionDock({
     <MotionModalOverlay
       open={open}
       onClose={onClose}
-      ariaLabel="Quick Actions"
+      ariaLabel={t("quickActions.title")}
       dataTestId="quick-action-dock"
       align="sheet"
       panelRef={sheetRef}
@@ -137,12 +139,12 @@ export function QuickActionDock({
       {/* Header */}
       <div className="flex items-center justify-between pb-3.5 sm:pb-4 border-b border-border">
         <h2 className="text-sm font-semibold tracking-tight text-foreground">
-          Log Food &amp; Nutrients
+          {t("nav.logFood")}
         </h2>
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close quick actions"
+          aria-label={t("quickActions.closeAria")}
           className="touch-target tactile-press p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub"
         >
           <X className="w-5 h-5" aria-hidden="true" />
@@ -203,7 +205,7 @@ export function QuickActionDock({
             onAction("weight");
             onClose?.();
           }}
-          aria-label="Log Weigh-In"
+          aria-label={t("quickActions.weight")}
           initial={isTest ? false : { opacity: 0, y: 18, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           whileHover={{ scale: 1.02, y: -2 }}
@@ -220,10 +222,10 @@ export function QuickActionDock({
             </div>
             <div className="min-w-0">
               <span className="block text-xs font-semibold text-foreground tracking-tight">
-                Log Weigh-In
+                {t("quickActions.weight")}
               </span>
               <span className="block text-[11px] text-muted-foreground leading-snug">
-                Record body weight &amp; trend
+                {t("quickActions.weightSub")}
               </span>
             </div>
           </div>

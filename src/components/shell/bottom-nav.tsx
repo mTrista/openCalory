@@ -15,6 +15,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useLoggerStore } from "@/stores/logger-store";
+import { useT } from "@/i18n/provider";
 import {
   EASE_EXPRESSIVE,
   SPRING_PILL,
@@ -30,24 +31,25 @@ export interface BottomNavProps {
 }
 
 interface NavItem {
-  label: string;
+  labelKey: "nav.dashboard" | "nav.foodLog" | "nav.trends" | "nav.recipes";
   href: string;
   icon: React.ComponentType<{ className?: string }>;
 }
 
 const NAV_ITEMS_LEFT: NavItem[] = [
-  { label: "Dashboard", href: "/", icon: LayoutGrid },
-  { label: "Food Log", href: "/log", icon: Apple },
+  { labelKey: "nav.dashboard", href: "/", icon: LayoutGrid },
+  { labelKey: "nav.foodLog", href: "/log", icon: Apple },
 ];
 
 const NAV_ITEMS_RIGHT: NavItem[] = [
-  { label: "Trends", href: "/trends", icon: TrendingUp },
-  { label: "Recipes", href: "/recipes", icon: UtensilsCrossed },
+  { labelKey: "nav.trends", href: "/trends", icon: TrendingUp },
+  { labelKey: "nav.recipes", href: "/recipes", icon: UtensilsCrossed },
 ];
 
 export function BottomNav({ onOpenQuickActions, onDirectAction }: BottomNavProps) {
   const pathname = usePathname() ?? "/";
   const setCommandPaletteOpen = useLoggerStore((s) => s.setCommandPaletteOpen);
+  const t = useT();
 
   const showQuickSearchBar =
     Boolean(onDirectAction) &&
@@ -83,7 +85,7 @@ export function BottomNav({ onOpenQuickActions, onDirectAction }: BottomNavProps
                   triggerHaptic(8);
                   onDirectAction("search");
                 }}
-                aria-label="Search for a food"
+                aria-label={t("nav.searchFood")}
                 className="tactile-press flex-1 flex items-center gap-2.5 text-left text-muted-foreground hover:text-foreground transition-colors h-full min-w-0 group px-1.5"
               >
                 <Search
@@ -91,7 +93,7 @@ export function BottomNav({ onOpenQuickActions, onDirectAction }: BottomNavProps
                   aria-hidden="true"
                 />
                 <span className="text-sm font-medium truncate">
-                  Search for a food
+                  {t("nav.searchFood")}
                 </span>
               </button>
 
@@ -101,7 +103,7 @@ export function BottomNav({ onOpenQuickActions, onDirectAction }: BottomNavProps
                   triggerHaptic(8);
                   setCommandPaletteOpen(true);
                 }}
-                aria-label="Open command palette"
+                aria-label={t("nav.openCommandPalette")}
                 className="hidden sm:inline-flex tactile-press items-center gap-1 px-2.5 py-1 rounded-full liquid-pill-glass text-[11px] font-mono text-muted-foreground hover:text-foreground shrink-0"
               >
                 <span>⌘K</span>
@@ -114,12 +116,12 @@ export function BottomNav({ onOpenQuickActions, onDirectAction }: BottomNavProps
                     triggerHaptic(8);
                     onDirectAction("barcode");
                   }}
-                  aria-label="Open barcode camera"
+                  aria-label={t("nav.openBarcodeCamera")}
                   className="touch-target tactile-press min-w-[44px] min-h-[44px] sm:min-w-0 sm:px-3 sm:h-8 rounded-full flex items-center justify-center gap-1.5 text-muted-foreground hover:text-foreground hover:bg-surface-sub"
                 >
                   <ScanBarcode className="w-4 h-4" aria-hidden="true" />
                   <span className="hidden sm:inline text-[11px] font-medium">
-                    Barcode
+                    {t("nav.barcode")}
                   </span>
                 </button>
                 <button
@@ -128,12 +130,12 @@ export function BottomNav({ onOpenQuickActions, onDirectAction }: BottomNavProps
                     triggerHaptic(8);
                     onDirectAction("ai-scan");
                   }}
-                  aria-label="Open photo scanner"
+                  aria-label={t("nav.openPhotoScanner")}
                   className="touch-target tactile-press min-w-[44px] min-h-[44px] sm:min-w-0 sm:px-3 sm:h-8 rounded-full flex items-center justify-center gap-1.5 text-foreground hover:bg-surface-sub"
                 >
                   <Sparkles className="w-4 h-4" aria-hidden="true" />
                   <span className="hidden sm:inline text-[11px] font-semibold">
-                    AI Scan
+                    {t("nav.aiScan")}
                   </span>
                 </button>
               </div>
@@ -147,7 +149,7 @@ export function BottomNav({ onOpenQuickActions, onDirectAction }: BottomNavProps
       <div className="pb-[max(0.6rem,env(safe-area-inset-bottom))] pt-1 pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] sm:px-6">
         <nav
           data-testid="bottom-nav"
-          aria-label="Bottom Navigation"
+          aria-label={t("nav.bottomNav")}
           className="pointer-events-auto max-w-2xl mx-auto bg-surface-card border border-border surface-floating-bar rounded-full"
         >
           <div className="h-[62px] px-2.5 sm:px-4 flex items-center justify-between gap-1">
@@ -185,7 +187,7 @@ export function BottomNav({ onOpenQuickActions, onDirectAction }: BottomNavProps
                     />
                   </span>
                   <span className="text-[10px] sm:text-[11px] tracking-tight whitespace-nowrap">
-                    {item.label}
+                    {t(item.labelKey)}
                   </span>
                 </Link>
               );
@@ -197,7 +199,7 @@ export function BottomNav({ onOpenQuickActions, onDirectAction }: BottomNavProps
             <motion.button
               type="button"
               onClick={onOpenQuickActions}
-              aria-label="Open quick actions"
+              aria-label={t("nav.openQuickActions")}
               whileHover={{ scale: 1.05, y: -1.5 }}
               whileTap={{ scale: 0.93 }}
               transition={SPRING_SNAPPY}
@@ -244,7 +246,7 @@ export function BottomNav({ onOpenQuickActions, onDirectAction }: BottomNavProps
                     />
                   </span>
                   <span className="text-[10px] sm:text-[11px] tracking-tight whitespace-nowrap">
-                    {item.label}
+                    {t(item.labelKey)}
                   </span>
                 </Link>
               );

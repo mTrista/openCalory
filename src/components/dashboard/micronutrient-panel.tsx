@@ -6,6 +6,7 @@ import type { FoodLogEntry } from '@/types/nutrition';
 import { SegmentedControl } from '@/components/ui/segmented-control';
 import { NutrientContributorsSheet } from './nutrient-contributors-sheet';
 import { triggerHaptic } from '@/lib/motion';
+import { useT } from '@/i18n/provider';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 
 export interface MicronutrientPanelProps {
@@ -29,10 +30,12 @@ function MicroRow({
   item,
   onSelect,
   hidden = false,
+  rdaProgressLabel,
 }: {
   item: MicroMetric;
   onSelect: (metric: MicroMetric) => void;
   hidden?: boolean;
+  rdaProgressLabel: string;
 }) {
   const hasTarget = item.target > 0;
   const isNear = hasTarget && item.status === 'near';
@@ -97,7 +100,7 @@ function MicroRow({
           className="macro-progress w-full h-1.5 block"
           max={100}
           value={safePercent}
-          aria-label={`${item.name} RDA progress`}
+          aria-label={`${item.name} ${rdaProgressLabel}`}
           style={
             {
               '--progress-bar-fill': fillColor,
@@ -131,6 +134,7 @@ export function MicronutrientPanel({
   columns = 1,
   className = '',
 }: MicronutrientPanelProps) {
+  const t = useT();
   const [activeTab, setActiveTab] = useState<FilterTab>('all');
   const [activeWindow, setActiveWindow] = useState<WindowMode>(defaultWindow);
   const [isExpanded, setIsExpanded] = useState(false);
@@ -168,26 +172,28 @@ export function MicronutrientPanel({
   const contributorLogs =
     effectiveWindow === '7d' ? (weeklyLogs ?? todayLogs) : todayLogs;
 
+  const rdaProgressLabel = t('dashboard.rdaProgress');
+
   return (
     <section
-      aria-label="Micronutrient Targets"
+      aria-label={t('dashboard.microsAria')}
       className={`bg-card border border-border/50 rounded-2xl p-4 sm:p-5 space-y-3.5 ${className}`}
     >
       {/* Header bar */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className="text-base font-bold tracking-tight text-foreground">
-            Micronutrient Targets
+            {t('dashboard.microsAria')}
           </h2>
           <p className="text-xs text-muted-foreground tabular-nums">
-            {metCount}/{microList.length} targets on track
+            {metCount}/{microList.length} {t('dashboard.targetsOnTrack')}
           </p>
         </div>
 
         {hasWeekly && (
           <SegmentedControl
             role="group"
-            ariaLabel="Micronutrient time window"
+            ariaLabel={t('dashboard.microsWindowAria')}
             value={effectiveWindow}
             onChange={(next) => {
               triggerHaptic(6);
@@ -196,8 +202,8 @@ export function MicronutrientPanel({
             className="bg-surface-sub p-0.5"
             buttonClassName="text-[11px] px-2.5 py-1"
             options={[
-              { value: 'today', label: 'Today' },
-              { value: '7d', label: '7D Avg' },
+              { value: 'today', label: t('common.today') },
+              { value: '7d', label: t('dashboard.sevenDayAvg') },
             ]}
           />
         )}
@@ -206,7 +212,7 @@ export function MicronutrientPanel({
       {/* Full-Width Segmented Filter Pills */}
       <SegmentedControl
         role="group"
-        ariaLabel="Micronutrient category filter"
+        ariaLabel={t('dashboard.microsFilterAria')}
         value={activeTab}
         onChange={(next) => {
           triggerHaptic(6);
@@ -215,10 +221,10 @@ export function MicronutrientPanel({
         className="w-full flex bg-surface-sub p-0.5"
         buttonClassName="flex-1 min-w-0 text-[11px] px-1.5 sm:px-2.5 py-1.5 whitespace-nowrap"
         options={[
-          { value: 'all', label: `All (${microList.length})` },
-          { value: 'minerals', label: 'Minerals' },
-          { value: 'vitamins', label: 'Vitamins' },
-          { value: 'extended', label: 'Extended' },
+          { value: 'all', label: `${t('dashboard.all')} (${microList.length})` },
+          { value: 'minerals', label: t('dashboard.minerals') },
+          { value: 'vitamins', label: t('dashboard.vitamins') },
+          { value: 'extended', label: t('dashboard.extended') },
         ]}
       />
 
@@ -226,7 +232,7 @@ export function MicronutrientPanel({
       <div key={`${activeTab}-${effectiveWindow}`} className="animate-panel-switch">
         {filteredList.length === 0 ? (
           <div className="text-center py-4 text-xs text-muted-foreground">
-            No micronutrients tracked for this category.
+            {t('dashboard.noMicrosCategory')}
           </div>
         ) : (
           <>
@@ -238,7 +244,12 @@ export function MicronutrientPanel({
               }
             >
               {primaryItems.map((item) => (
-                <MicroRow key={item.key} item={item} onSelect={setSelectedMetric} />
+                <MicroRow
+                  key={item.key}
+                  item={item}
+                  onSelect={setSelectedMetric}
+                  rdaProgressLabel={rdaProgressLabel}
+                />
               ))}
             </div>
 
@@ -261,6 +272,7 @@ export function MicronutrientPanel({
                       item={item}
                       onSelect={setSelectedMetric}
                       hidden={!isExpanded}
+                      rdaProgressLabel={rdaProgressLabel}
                     />
                   ))}
                 </div>
@@ -282,8 +294,8 @@ export function MicronutrientPanel({
         >
           <span>
             {isExpanded
-              ? 'Show Less'
-              : `Show All ${filteredList.length} Micronutrients`}
+              ? t('dashboard.showLess')
+              : t('dashboard.showAllMicros', { count: filteredList.length })}
           </span>
           <ChevronDown
             className={`w-3.5 h-3.5 transition-transform duration-200 ${
@@ -299,7 +311,9 @@ export function MicronutrientPanel({
         nutrientKey={selectedMetric?.key ?? ''}
         nutrientLabel={selectedMetric?.name ?? ''}
         unit={selectedMetric?.unit ?? ''}
-        windowLabel={effectiveWindow === '7d' ? 'Last 7 Days' : 'Today'}
+        windowLabel={
+          effectiveWindow === '7d' ? t('dashboard.last7Days') : t('common.today')
+        }
         logs={contributorLogs}
         onClose={() => setSelectedMetric(null)}
       />

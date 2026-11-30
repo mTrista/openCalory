@@ -4,6 +4,7 @@ import React, { useEffect, useMemo } from 'react';
 import { X } from 'lucide-react';
 import { computeNutrientContributors } from '@/lib/nutrition/analytics';
 import { MotionModalOverlay } from '@/components/motion/motion-primitives';
+import { useT } from '@/i18n/provider';
 import type { FoodLogEntry } from '@/types/nutrition';
 
 export interface NutrientContributorsSheetProps {
@@ -27,10 +28,13 @@ export function NutrientContributorsSheet({
   nutrientKey,
   nutrientLabel,
   unit,
-  windowLabel = 'Today',
+  windowLabel,
   logs,
   onClose,
 }: NutrientContributorsSheetProps) {
+  const t = useT();
+  const resolvedWindowLabel = windowLabel ?? t('common.today');
+
   useEffect(() => {
     if (!open) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -56,7 +60,7 @@ export function NutrientContributorsSheet({
     <MotionModalOverlay
       open={open}
       onClose={onClose}
-      ariaLabel={`Top Contributors: ${nutrientLabel}`}
+      ariaLabel={`${t('dashboard.topContributors')}: ${nutrientLabel}`}
       align="sheet"
       panelClassName="w-full max-w-md mx-auto surface-elevated-sheet rounded-t-3xl sm:rounded-3xl px-4 sm:px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:pb-5 max-h-[85dvh] flex flex-col"
     >
@@ -69,19 +73,19 @@ export function NutrientContributorsSheet({
         <div className="shrink-0 flex items-center justify-between gap-3 pb-3 border-b border-border/60">
           <div className="min-w-0">
             <h2 className="text-sm font-bold tracking-tight text-foreground truncate">
-              Top Contributors · {nutrientLabel}
+              {t('dashboard.topContributors')} · {nutrientLabel}
             </h2>
             <p className="text-xs text-muted-foreground tabular-nums mt-0.5">
-              {windowLabel}
+              {resolvedWindowLabel}
               {contributors.length > 0
-                ? ` · ${formatContributorAmount(totalAmount)} ${unit} across top ${contributors.length}`
+                ? ` · ${formatContributorAmount(totalAmount)} ${unit} ${t('dashboard.acrossTop')} ${contributors.length}`
                 : ''}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close top contributors"
+            aria-label={t('dashboard.closeContributors')}
             className="touch-target tactile-press w-8 h-8 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-surface-sub shrink-0"
           >
             <X className="w-4 h-4" aria-hidden="true" />
@@ -93,10 +97,10 @@ export function NutrientContributorsSheet({
           {contributors.length === 0 ? (
             <div className="py-8 text-center space-y-1">
               <p className="text-sm font-medium text-foreground">
-                No logged foods contributed {nutrientLabel}
+                {t('dashboard.noContributors')} {nutrientLabel}
               </p>
               <p className="text-xs text-muted-foreground">
-                Items containing {nutrientLabel.toLowerCase()} in this window will appear here ranked by contribution.
+                {t('dashboard.noContributorsHint')}
               </p>
             </div>
           ) : (

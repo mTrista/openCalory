@@ -22,6 +22,7 @@ import {
 } from '@/lib/motion';
 import { PageStagger, StaggerItem } from '@/components/motion/motion-primitives';
 import { useLoggerStore } from '@/stores/logger-store';
+import { useT } from '@/i18n/provider';
 import type { CustomRecipe, FoodItem, FoodLogEntry } from '@/types/nutrition';
 import {
   Plus,
@@ -39,6 +40,7 @@ import {
 type LibraryTab = 'recipes' | 'custom-foods';
 
 export default function RecipesPage() {
+  const t = useT();
   const [activeTab, setActiveTab] = useState<LibraryTab>('recipes');
   const [searchQuery, setSearchQuery] = useState('');
   const [customFoodSearchQuery, setCustomFoodSearchQuery] = useState('');
@@ -295,10 +297,10 @@ export default function RecipesPage() {
         <header className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground leading-tight truncate">
-              Recipes
+              {t('recipes.title')}
             </h1>
             <p className="text-xs text-muted-foreground mt-0.5 truncate">
-              Saved recipes &amp; custom foods
+              {t('recipes.subtitle')}
             </p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
@@ -309,7 +311,7 @@ export default function RecipesPage() {
                 className="touch-target tactile-press shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-foreground hover:opacity-90 text-background text-xs font-semibold shadow-xs"
               >
                 <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>New Recipe</span>
+                <span>{t('recipes.newRecipe')}</span>
               </button>
             ) : (
               <button
@@ -318,7 +320,7 @@ export default function RecipesPage() {
                 className="touch-target tactile-press shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-foreground hover:opacity-90 text-background text-xs font-semibold shadow-xs"
               >
                 <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Create Custom Food</span>
+                <span>{t('recipes.newCustomFood')}</span>
               </button>
             )}
             <SettingsHeaderLink />
@@ -330,7 +332,7 @@ export default function RecipesPage() {
         <StaggerItem className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div
             role="tablist"
-            aria-label="Recipes and Custom Foods tabs"
+            aria-label={`${t('recipes.tabRecipes')} / ${t('recipes.tabCustomFoods')}`}
             className="grid grid-cols-2 gap-1 p-1 bg-card border border-border/50 liquid-input-well rounded-full w-full md:w-auto md:min-w-[320px] shrink-0 overflow-hidden"
           >
             <button
@@ -356,7 +358,8 @@ export default function RecipesPage() {
                 />
               )}
               <span className="relative z-10 truncate">
-                Recipes{recipes ? ` (${recipes.length})` : ''}
+                {t('recipes.tabRecipes')}
+                {recipes ? ` (${recipes.length})` : ''}
               </span>
             </button>
             <button
@@ -382,7 +385,7 @@ export default function RecipesPage() {
                 />
               )}
               <span className="relative z-10 truncate">
-                Custom Foods
+                {t('recipes.tabCustomFoods')}
                 {customFoods ? ` (${customFoods.length})` : ''}
               </span>
             </button>
@@ -399,8 +402,8 @@ export default function RecipesPage() {
                 <>
                   <input
                     type="text"
-                    aria-label="Search saved recipes"
-                    placeholder="Search saved recipes..."
+                    aria-label={t('recipes.searchRecipes')}
+                    placeholder={t('recipes.searchRecipes')}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="w-full h-11 bg-card border border-border/50 rounded-2xl pl-10 pr-10 text-base sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-ring transition-shadow"
@@ -409,7 +412,7 @@ export default function RecipesPage() {
                     <button
                       type="button"
                       onClick={() => setSearchQuery('')}
-                      aria-label="Clear recipe search"
+                      aria-label={t('common.close')}
                       className="touch-target tactile-press absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub"
                     >
                       <X className="w-4 h-4" aria-hidden="true" />
@@ -420,8 +423,8 @@ export default function RecipesPage() {
                 <>
                   <input
                     type="text"
-                    aria-label="Search custom foods and barcodes"
-                    placeholder="Search custom foods or barcodes..."
+                    aria-label={t('recipes.searchCustomFoods')}
+                    placeholder={t('recipes.searchCustomFoods')}
                     value={customFoodSearchQuery}
                     onChange={(e) => setCustomFoodSearchQuery(e.target.value)}
                     className="w-full h-11 bg-card border border-border/50 rounded-2xl pl-10 pr-10 text-base sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-ring transition-shadow"
@@ -430,7 +433,7 @@ export default function RecipesPage() {
                     <button
                       type="button"
                       onClick={() => setCustomFoodSearchQuery('')}
-                      aria-label="Clear custom food search"
+                      aria-label={t('common.close')}
                       className="touch-target tactile-press absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub"
                     >
                       <X className="w-4 h-4" aria-hidden="true" />
@@ -698,7 +701,7 @@ export default function RecipesPage() {
                     className="tactile-press inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-foreground hover:opacity-90 text-background text-xs font-semibold shadow-xs"
                   >
                     <Plus className="w-4 h-4" aria-hidden="true" />
-                    <span>New Recipe</span>
+                    <span>{t('recipes.newRecipe')}</span>
                   </button>
                 </div>
               </div>
@@ -895,7 +898,7 @@ export default function RecipesPage() {
                     className="tactile-press inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-foreground hover:opacity-90 text-background text-xs font-semibold shadow-xs"
                   >
                     <Plus className="w-4 h-4" aria-hidden="true" />
-                    <span>Create Custom Food</span>
+                    <span>{t('recipes.newCustomFood')}</span>
                   </button>
                 </div>
               </div>

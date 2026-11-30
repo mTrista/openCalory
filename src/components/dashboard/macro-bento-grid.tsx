@@ -11,6 +11,7 @@ import {
   isTestEnvironment,
   triggerHaptic,
 } from '@/lib/motion';
+import { useT } from '@/i18n/provider';
 
 export interface DayNutritionPoint {
   date: string;
@@ -107,6 +108,7 @@ export function MacroBentoGrid({
   onSelectDate,
   className = '',
 }: MacroBentoGridProps) {
+  const t = useT();
   const [mode, setMode] = useState<DisplayMode>('consumed');
   const [heroView, setHeroView] = useState<HeroView>('daily');
   const swipeStartX = useRef<number | null>(null);
@@ -139,19 +141,21 @@ export function MacroBentoGrid({
 
   const centerSubLabel =
     mode === 'consumed'
-      ? 'Consumed'
+      ? t('common.consumed')
       : calories.overTarget
-      ? 'Surplus'
-      : 'Remaining';
+      ? t('common.surplus')
+      : t('common.remaining');
 
   const leftFlankText = calories.overTarget
     ? `+${calories.delta.toLocaleString()}`
     : calories.remaining.toLocaleString();
-  const leftFlankLabel = calories.overTarget ? 'Surplus' : 'Remaining';
+  const leftFlankLabel = calories.overTarget
+    ? t('common.surplus')
+    : t('common.remaining');
 
   return (
     <section
-      aria-label="Daily Nutrition Summary"
+      aria-label={t('dashboard.summaryAria')}
       onTouchStart={(e) => {
         swipeStartX.current = e.touches[0]?.clientX ?? null;
       }}
@@ -168,19 +172,21 @@ export function MacroBentoGrid({
       {/* Top Card Header + Slide Switcher Dots (Pics 1 & 4) */}
       <div className="flex items-center justify-between gap-2 min-w-0">
         <h2 className="flex-1 text-base font-bold tracking-tight text-foreground truncate min-w-0">
-          {heroView === 'daily' ? 'Daily Nutrition' : 'Nutrition & Targets'}
+          {heroView === 'daily'
+            ? t('dashboard.dailyNutrition')
+            : t('dashboard.nutritionTargets')}
         </h2>
 
         <SegmentedControl
           role="tablist"
-          ariaLabel="Nutrition hero view"
+          ariaLabel={t('dashboard.heroViewAria')}
           value={heroView}
           onChange={switchHeroView}
           className="bg-surface-sub/90 p-1 shrink-0"
           buttonClassName="px-3 py-1.5 sm:py-1 text-xs sm:text-[11px]"
           options={[
-            { value: 'daily', id: 'hero-daily-tab', label: 'Today' },
-            { value: 'weekly', id: 'hero-weekly-tab', label: '7-Day' },
+            { value: 'daily', id: 'hero-daily-tab', label: t('common.today') },
+            { value: 'weekly', id: 'hero-weekly-tab', label: t('dashboard.sevenDay') },
           ]}
         />
       </div>
@@ -295,7 +301,7 @@ export function MacroBentoGrid({
                 <AnimatedNumber value={calories.target} />
               </div>
               <div className="text-xs font-medium text-muted-foreground mt-0.5">
-                Target
+                {t('common.target')}
               </div>
             </div>
           </div>
@@ -303,21 +309,21 @@ export function MacroBentoGrid({
           {/* 3-Column Macro Slim Progress Row (Protein, Fat, Carbs) */}
           <div className="grid grid-cols-3 gap-2 sm:gap-3.5 min-w-0">
             <MacroColumnBar
-              label="Protein"
+              label={t('common.protein')}
               metric={protein}
               fillVar="var(--macro-protein)"
               mode={mode}
               delay={0.08}
             />
             <MacroColumnBar
-              label="Fat"
+              label={t('common.fat')}
               metric={fat}
               fillVar="var(--macro-fat)"
               mode={mode}
               delay={0.16}
             />
             <MacroColumnBar
-              label="Carbs"
+              label={t('common.carbs')}
               metric={carbs}
               fillVar="var(--macro-carbs)"
               mode={mode}
@@ -488,7 +494,7 @@ export function MacroBentoGrid({
       <div className="flex justify-center pt-1">
         <SegmentedControl
           role="group"
-          ariaLabel="Nutrition metric display mode"
+          ariaLabel={t('dashboard.metricModeAria')}
           value={mode}
           onChange={(next) => {
             triggerHaptic(6);
@@ -497,8 +503,8 @@ export function MacroBentoGrid({
           className="bg-surface-sub p-1"
           buttonClassName="px-4 py-2 sm:py-1.5 text-xs"
           options={[
-            { value: 'consumed', label: 'Consumed' },
-            { value: 'remaining', label: 'Remaining' },
+            { value: 'consumed', label: t('common.consumed') },
+            { value: 'remaining', label: t('common.remaining') },
           ]}
         />
       </div>

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/theme/theme-provider";
+import { LocaleProvider } from "@/i18n/provider";
 import { PwaRegister } from "@/components/shell/pwa-register";
 import { VisualViewportSync } from "@/components/shell/visual-viewport-sync";
 import { AppBootGate } from "@/components/shell/app-boot-gate";
@@ -64,21 +65,23 @@ export default function RootLayout({
 }) {
   return (
     <html
-      lang="en"
+      lang="zh-CN"
       className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans">
         <ThemeProvider defaultTheme="dark">
-          <MotionRoot>
-            <RouteDirectionProvider>
-              <PwaRegister />
-              <VisualViewportSync />
-              <AppBootGate>{children}</AppBootGate>
-            </RouteDirectionProvider>
-          </MotionRoot>
-          <Analytics />
-          <SpeedInsights />
+          <LocaleProvider defaultLocale="zh-CN">
+            <MotionRoot>
+              <RouteDirectionProvider>
+                <PwaRegister />
+                <VisualViewportSync />
+                <AppBootGate>{children}</AppBootGate>
+              </RouteDirectionProvider>
+            </MotionRoot>
+            <Analytics />
+            <SpeedInsights />
+          </LocaleProvider>
         </ThemeProvider>
       </body>
     </html>
